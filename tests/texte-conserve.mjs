@@ -3,7 +3,9 @@
  * gabarit, chaque paragraphe, élément de liste, question, cellule et titre de
  * l'ancienne page (origin/main, ou --ref) doit se retrouver, mot pour mot, dans
  * le <main> de la nouvelle. Ce qui est volontairement retiré ou corrigé est
- * listé dans tests/corrections-autorisees.json (pages.<page>.texte).
+ * listé dans tests/corrections-autorisees.json (pages.<page>.texte). Une page
+ * déjà sur le nouveau gabarit à la référence est sautée, sauf si son entrée
+ * porte "comparer": true (les trois accueils, lot du 28/11/2026).
  * Un texte d'avant qui portait un tiret long « — » se retrouve s'il ne diffère
  * que par sa réécriture (décision de Bora du 19/11/2026, tests/tiret-long.mjs).
  *
@@ -58,7 +60,8 @@ let bad = 0, n = 0;
 for (const rel of pages) {
   let old;
   try { old = execFileSync('git', ['show', `${ref}:${rel}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { continue; }
-  if (deja.has(rel) || old.includes('celya.css') || !fs.existsSync(path.join(ROOT, rel))) continue;   // page déjà nouvelle à la référence, ou retirée
+  const comparer = !!(((allow.pages || {})[rel] || {}).comparer);                     // accueils du 28/11/2026 : comparés même déjà migrés
+  if ((!comparer && (deja.has(rel) || old.includes('celya.css'))) || !fs.existsSync(path.join(ROOT, rel))) continue;   // page déjà nouvelle à la référence, ou retirée
   const now = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   if (!now.includes('celya.css')) continue;                                          // pas encore migrée
   n++;

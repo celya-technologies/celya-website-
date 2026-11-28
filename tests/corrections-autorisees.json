@@ -38,7 +38,21 @@
         "VideoObject"
       ],
       "_graph_retires": "vidéo celya-intro retirée du site le 16/11/2026 (décision de Bora : ancien C néon, une nouvelle vidéo est prévue)",
-      "desc": "« dès 49 € HT par mois » ajouté (montant lu dans data/offre.json, {{offre.min_eur}}) ; « Agent vocal, FR et NL. » retiré pour rester sous 158 caractères. Demande de Bora du 28/11/2026"
+      "desc": "« dès 49 € HT par mois » ajouté (montant lu dans data/offre.json, {{offre.min_eur}}) ; « Agent vocal, FR et NL. » retiré pour rester sous 158 caractères. Demande de Bora du 28/11/2026",
+      "comparer": true,
+      "_comparer": "lot de l'accueil du 28/11/2026 : l'accueil, déjà sur le nouveau gabarit à la référence, est comparé à origin/main (tests/texte-conserve.mjs) pour que rien ne se perde sans être listé ici",
+      "texte": [
+        "Appel entrant · Janet répond",
+        "app.celya.be Exemple",
+        "Exemple",
+        "Dépannage A12 · batterie",
+        "Rappeler au 0475 •• •• 21",
+        "Mme Claes · devis carrosserie",
+        "M. Peeters · jeudi 10h",
+        "Contrôle + pneus hiver",
+        "Compte professionnel"
+      ],
+      "_texte": "décisions de Bora du 28/11/2026 (CLAUDE.md, lot « accueil du 28 novembre 2026 ») : l'étiquette de l'ancien héros vidéo (« Appel entrant · Janet répond ») part avec lui ; plus de mention « Exemple » sur les illustrations des accueils (décision 2 : la fiche, la scène, la semaine d'agenda, les téléphones) ; « Branchée sur vos outils » perd son téléphone et son petit agenda (le fil d'exemple : urgence, à rappeler, RDV pris) ; les textes de la confirmation et des consignes restent, dans les iPhone de la section WhatsApp à deux onglets"
     },
     "prix.html": {
       "faq": {
@@ -64,7 +78,21 @@
         "VideoObject"
       ],
       "_graph_retires": "vidéo celya-intro retirée du site le 16/11/2026 (décision de Bora : ancien C néon, une nouvelle vidéo est prévue)",
-      "desc": "« vanaf 49 € excl. btw per maand » ajouté ({{offre.min_eur}}) ; « 24/7 » et « Test: +32 460 25 44 13. » retirés pour rester sous 158 caractères. Demande de Bora du 28/11/2026"
+      "desc": "« vanaf 49 € excl. btw per maand » ajouté ({{offre.min_eur}}) ; « 24/7 » et « Test: +32 460 25 44 13. » retirés pour rester sous 158 caractères. Demande de Bora du 28/11/2026",
+      "comparer": true,
+      "_comparer": "lot de l'accueil du 28/11/2026 : l'accueil, déjà sur le nouveau gabarit à la référence, est comparé à origin/main (tests/texte-conserve.mjs) pour que rien ne se perde sans être listé ici",
+      "texte": [
+        "Inkomende oproep · Janet antwoordt",
+        "app.celya.be Voorbeeld",
+        "Voorbeeld",
+        "Pechhulp A12 · batterij",
+        "Terugbellen op 0475 •• •• 21",
+        "Mevr. Claes · offerte carrosserie",
+        "Dhr. Peeters · donderdag 10u",
+        "Nazicht + winterbanden",
+        "Zakelijk account"
+      ],
+      "_texte": "décisions de Bora du 28/11/2026 (CLAUDE.md, lot « accueil du 28 novembre 2026 ») : l'étiquette de l'ancien héros vidéo (« Inkomende oproep · Janet antwoordt ») part avec lui ; plus de mention « Voorbeeld » sur les illustrations des accueils (décision 2 : la fiche, la scène, la semaine d'agenda, les téléphones) ; « Branchée sur vos outils » perd son téléphone et son petit agenda (le fil d'exemple : urgence, à rappeler, RDV pris) ; les textes de la confirmation et des consignes restent, dans les iPhone de la section WhatsApp à deux onglets"
     },
     "en/index.html": {
       "h2_retires": [
@@ -79,7 +107,21 @@
         "VideoObject"
       ],
       "_graph_retires": "vidéo celya-intro retirée du site le 16/11/2026 (décision de Bora : ancien C néon, une nouvelle vidéo est prévue)",
-      "desc": "« from €49 excl. VAT a month » ajouté ({{offre.min_eur}}) ; « FR, NL and EN » devient « FR and NL » (aucune promesse de service au-delà de FR + NL, CLAUDE.md) et « Try: +32 460 25 44 13. » retiré pour la longueur. Demande de Bora du 28/11/2026"
+      "desc": "« from €49 excl. VAT a month » ajouté ({{offre.min_eur}}) ; « FR, NL and EN » devient « FR and NL » (aucune promesse de service au-delà de FR + NL, CLAUDE.md) et « Try: +32 460 25 44 13. » retiré pour la longueur. Demande de Bora du 28/11/2026",
+      "comparer": true,
+      "_comparer": "lot de l'accueil du 28/11/2026 : l'accueil, déjà sur le nouveau gabarit à la référence, est comparé à origin/main (tests/texte-conserve.mjs) pour que rien ne se perde sans être listé ici",
+      "texte": [
+        "Incoming call · Janet answers",
+        "app.celya.be Example",
+        "Example",
+        "Breakdown A12 · battery",
+        "Call back on 0475 •• •• 21",
+        "Mrs Claes · bodywork quote",
+        "Mr Peeters · Thursday 10 am",
+        "Service + winter tyres",
+        "Business account"
+      ],
+      "_texte": "décisions de Bora du 28/11/2026 (CLAUDE.md, lot « accueil du 28 novembre 2026 ») : l'étiquette de l'ancien héros vidéo (« Incoming call · Janet answers ») part avec lui ; plus de mention « Example » sur les illustrations des accueils (décision 2 : la fiche, la scène, la semaine d'agenda, les téléphones) ; « Branchée sur vos outils » perd son téléphone et son petit agenda (le fil d'exemple : urgence, à rappeler, RDV pris) ; les textes de la confirmation et des consignes restent, dans les iPhone de la section WhatsApp à deux onglets"
     },
     "nl/prijzen.html": {
       "desc": "ancienne grille dans la description : montants lus dans data/offre.json",

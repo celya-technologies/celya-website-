@@ -618,6 +618,110 @@ garde.
   de régie ni identifiant de compte dans le code du site** : tout se règle
   dans GTM.
 
+**Lot « accueil du 28 novembre 2026 » (décisions de Bora du 28/11/2026).**
+Prototype validé par Bora le 28/11 au soir : `docs/maquettes-28-11/` (hors
+déploiement), `prototype/page.html` pour le rendu, `nouveau.css` pour les
+retouches (sections 1 à 27 ; **la 22, un héros collant sous une feuille qui
+glisse, est rejetée et remplacée par la 25**), `references/` pour la page
+entière à 390 et 1440 px et la transition du héros. Porté sur les **trois
+accueils** par le générateur : composants dans `_src/components/accueil.mjs`
+(et une variante de `scene()` et de `prices()`, appelée par les accueils
+seulement : les 298 autres pages sont identiques à l'octet), textes dans
+`data/i18n.json` (`home.nh_*`, `home.quick`, `home.wa_tabs`,
+`home.orders_tags`, `home.fait_ex`) et `data/metiers.json`
+(`<métier>.accueil`), images dans `assets/accueil/`, CSS dans `celya.css`
+(section « accueil du 28 novembre 2026 », une seule règle finale par élément).
+Les cinq décisions, et leur portée exacte :
+
+1. **Les téléphones sont des iPhone réalistes, et l'écran WhatsApp en a
+   l'interface (mode sombre).** Sur les accueils, les cadres sobres « qui
+   attendent de vraies captures » sont remplacés par des iPhone (`iphone()`,
+   `waPhone()`). Cette décision remplace, **pour les accueils seulement**,
+   « on ne reproduit pas l'interface de WhatsApp ». Elle ne permet pas
+   d'imiter Google Agenda. Les autres pages gardent leurs cadres Celya.
+2. **Plus de mention « Exemple »** sur les illustrations des accueils (scène,
+   fiche, semaine d'agenda, téléphones). Elle reste partout ailleurs.
+3. **Exception au héros « H1, une phrase et les deux boutons, rien de plus »,
+   sur les trois accueils seulement** : le héros porte aussi la carte « L'appel
+   / Le résumé » (deux onglets en boutons radio, aucun JS ; l'appel est une
+   conversation en trois temps de 6 s sur une boucle de 18 s, les trois temps
+   empilés dans la même case : la carte ne saute jamais ; en mouvement réduit,
+   le troisième seul ; en pause hors écran). **Sous 720 px**, le fond est la
+   photo `appelant` dans un cadre arrondi, visage visible, titre, carte et
+   boutons posés dessus, **pas de vidéo** (aucune ne se charge). **Au-dessus**,
+   la vidéo `hero-ordinateur-*` : héros long, vidéo à droite fondue à gauche
+   et en bas, fond peint derrière le texte, titre éparpillé sur la hauteur
+   (« Elle répond à votre place. » décalé à droite, les boutons en bas).
+4. **La transition du héros remplace l'exception d'opacité du 15/11 sur les
+   accueils.** Ordinateur (dès 1100 px), pilotée par `animation-timeline:
+   scroll(root)` : la vidéo recule (scale 1 → 0,8) et s'efface, le texte monte
+   de 90 px et s'efface, la carte monte plus vite (160 px), le fond peint
+   descend et pâlit, les badges montent en apparaissant. Téléphone et
+   tablette : le cadre s'éloigne (scale 0,9, il descend, l'opacité baisse),
+   piloté par `view()`. Conditions : CSS seul, sous `@supports
+   (animation-timeline: scroll())`, `transform` et `opacity` seulement, rien
+   sous `prefers-reduced-motion`, aucun écouteur de défilement nouveau.
+   L'ancien effet du 15/11 (la vidéo qui grossissait à 1,06, le C qui se
+   posait à 72 px, et son code dans `celya.js`) a disparu.
+5. **Le fond peint** (`assets/accueil/fond-peint.webp`, lentement animé, en
+   pause hors écran) est permis à quatre endroits : le héros sur ordinateur,
+   « Ce que Janet fait pour vous », les prix, l'appel final « Écoutez-la,
+   plutôt que de nous croire ».
+
+Ce que le lot a fixé en le portant, et qui se vérifie (`node
+tests/accueil-28-11.mjs`, `tests/heros.mjs`, `tests/scene.mjs`) :
+
+- **Le contraste reste à 4,5** sous chaque texte du héros, carte comprise,
+  mesuré sur le pixel le plus clair **et** le plus sombre sous ses lignes, à
+  1440, 1280, 390 et 360 px. Pour le tenir, deux écarts au prototype : le voile
+  crème derrière le titre, sur ordinateur, est plus couvrant (.92 → .90 au lieu
+  de .88 → .62 : sur la peinture, l'orange `--o-txt` tombait à 3,3) et le bord
+  gauche de la vidéo reste transparent sous la fin de « à votre place. » ; sur
+  téléphone, l'italique du titre passe à `#FFD5BF` (au lieu de `#FFC9AE`) et le
+  voile du haut de la photo à .78 ; les onglets de la carte sont sur un fond
+  `rgba(21,21,21,.72)`. Les phrases du prototype en 11, 12, 13 et 13,5 px sont
+  remontées à 14 px.
+- **Les boutons du héros restent dans le premier écran, et rien ne les
+  recouvre** : sur un téléphone de moins de 800 px de haut, ils passent juste
+  sous la phrase, la carte dessous ; bandeau cookies affiché, l'espace devant
+  la carte se réduit. À 390 × 844 et au-dessus, la disposition du prototype.
+- **Le résumé de la carte dit « Sur votre WhatsApp, après l'appel »** (le
+  prototype disait « 30 secondes après » : un chiffre sans source ne se
+  publie pas).
+- **Les métiers** : une bande de photos de professionnels au travail (onze
+  photos du kit, une fois chacune), dans l'ordre de Bora (cabinets médicaux,
+  restaurants, indépendants, garages, vétérinaires, plombiers, fiduciaires,
+  chauffagistes, syndics, électriciens, serruriers), chaque carte avec le nom,
+  la phrase du client et trois capacités. Aller-retour (`alternate`), jamais
+  de copie des cartes ; en pause au survol, au focus et hors écran ; en
+  mouvement réduit, une bande à défiler au doigt. En anglais, les sept métiers
+  sans page EN gardent leur carte, sans lien (nom et phrase dans
+  `data/metiers.json`).
+- **WhatsApp, une section à deux onglets** (`id="whatsapp"`) : « Vos clients
+  confirment en un clic » et « En congé ? Dites-le-lui sur WhatsApp » gardent
+  leurs deux H2, dans leur ordre ; les deux panneaux ont la même forme.
+- **« Comment ça marche »** : sur téléphone, un fil qui se remplit au
+  défilement (`view()`), **toujours sans chiffre** (le point orange du
+  23/11/2026) ; au-dessus, quatre grandes lignes éditoriales.
+- **Les sections se posent comme des feuilles** (bords hauts arrondis, statiques).
+- **Un seul écouteur nouveau dans `celya.js`**, et il est daté : le survol de
+  l'index « Ce que Janet fait pour vous » coche sa radio (délégué, sur
+  l'index ; `tests/attribution.mjs` le compte à part). Tout le reste passe par
+  des radios, du CSS ou des `IntersectionObserver` : barre d'accès rapide,
+  puces des prix (par l'écouteur de clic existant), post-it.
+- **Rendu inutile et retiré** : `heroVideo()`, l'étiquette « Appel entrant ·
+  Janet répond » et son C qui descendait, les règles `.hv-in`, `.hv-txt`,
+  `.hv-tag`, `.hv-slot`, le téléphone et le petit agenda de « Branchée sur
+  vos outils » (`home.wa_feed`, `.phone-s`, `.feed`, `.tool-cal`), la mention
+  « Exemple » de la fiche (`home.fiche_ex`), `home.hero_tag`.
+
+Les décisions de Bora du 28/11 ne touchent rien d'autre : le budget de rendu,
+le consentement et GTM (à l'octet), les tailles minimales, aucun tiret long,
+les prix lus dans `data/offre.json` seulement, les langues nommées et jamais
+comptées, rien qui dépasse de son cadre, et les autres pages (en-tête, menu,
+pied de page, FAQ et son JSON-LD, articles, pages métiers, pages
+d'atterrissage) restent ce qu'elles étaient.
+
 **Exception datée — lot « design & proportions » du 11 septembre 2026, validé
 par Bora le même jour.** Ce lot est un brief CSS : `bento.css` y est modifié
 (logo et bouton de nav, pied de page à colonnes titrées, `aside.t-answer` des
@@ -848,6 +952,8 @@ node tests/acces-app.mjs             # Se connecter / Essai gratuit, menu mobile
 node tests/acces-app.mjs --mutants   # chaque vérification ci-dessus crie sur une copie cassée
 node tests/prix-seo.mjs              # aucun montant hors grille (texte, JSON-LD, llms.txt), offers sur chaque Service (28/11/2026)
 node tests/prix-seo.mjs --mutants    # chaque vérification ci-dessus crie sur une copie cassée
+node tests/accueil-28-11.mjs         # accueils du 28/11/2026 : carte du héros, métiers, onglets WhatsApp, barre d'accès rapide, bande des étapes, rien ne dépasse, H1/H2
+node tests/accueil-28-11.mjs --mutants  # chaque vérification ci-dessus crie sur une copie cassée
 ```
 
 **Le générateur (lot du 14/11/2026).** Les pages migrées ne s'éditent plus à

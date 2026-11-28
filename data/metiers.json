@@ -1,5 +1,5 @@
 {
-  "_doc": "Textes propres à chaque métier (ruban, cases, agenda, confirmation, visuels des cartes). Partie fr extraite des maquettes par _src/tools/extraire_metiers.py ; parties nl/en traduites pour le lot du 16/11/2026 (cartes : H2 des pages NL et EN, relues contre docs/vocabulaire-be.md). « video » : null tant qu'aucune source n'existe : le composant montre alors la photo seule, sans bouton lecture. « scene » : la scène « Un appel, de bout en bout » (lot conversion du 16/11/2026), exemple daté du jeudi 19 novembre ; le jeu générique vit dans data/i18n.json (scene.generique).",
+  "_doc": "Textes propres à chaque métier (ruban, cases, agenda, confirmation, visuels des cartes). Partie fr extraite des maquettes par _src/tools/extraire_metiers.py ; parties nl/en traduites pour le lot du 16/11/2026 (cartes : H2 des pages NL et EN, relues contre docs/vocabulaire-be.md). « video » : null tant qu'aucune source n'existe : le composant montre alors la photo seule, sans bouton lecture. « scene » : la scène « Un appel, de bout en bout » (lot conversion du 16/11/2026), exemple daté du jeudi 19 novembre ; le jeu générique vit dans data/i18n.json (scene.generique). « accueil » (lot du 28/11/2026) : la carte du métier dans la bande des métiers des trois accueils, trois capacités par langue ; en anglais, pour les métiers sans page EN, le nom et la phrase de la carte (sans lien).",
   "garages": {
     "pages": {
       "fr": "garages.html",
@@ -8,6 +8,29 @@
     },
     "photo": "garages",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Rendez-vous d’atelier posés",
+          "Pannes urgentes signalées",
+          "Voiture et plaque notées"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Werkplaatsafspraken ingepland",
+          "Dringende pannes gemeld",
+          "Wagen en nummerplaat genoteerd"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Workshop bookings made",
+          "Urgent breakdowns flagged",
+          "Car and number plate noted"
+        ]
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
@@ -294,6 +317,29 @@
     },
     "photo": "restaurants",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Tables réservées",
+          "Groupes et demandes notés",
+          "Horaires et accès répondus"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Tafels gereserveerd",
+          "Groepen en wensen genoteerd",
+          "Vragen over uren en ligging beantwoord"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Tables booked",
+          "Groups and requests noted",
+          "Hours and directions answered"
+        ]
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
@@ -565,6 +611,29 @@
     },
     "photo": "cabinets",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Rendez-vous posés et déplacés",
+          "Messages pour le médecin",
+          "Rappel la veille"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Afspraken ingepland en verplaatst",
+          "Berichten voor de arts",
+          "Herinnering de dag voordien"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Appointments booked and moved",
+          "Messages for the doctor",
+          "Reminder the day before"
+        ]
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
@@ -845,6 +914,31 @@
     },
     "photo": "veterinaires",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Consultations planifiées",
+          "Urgences transmises tout de suite",
+          "Rappel la veille"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Consultaties ingepland",
+          "Spoedgevallen meteen doorgegeven",
+          "Herinnering de dag voordien"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Consultations scheduled",
+          "Emergencies passed on at once",
+          "Reminder the day before"
+        ],
+        "nom": "Vets",
+        "phrase": "Appointments and emergencies sorted during the consultation."
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
@@ -1054,6 +1148,29 @@
     },
     "photo": "independants",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Répond pendant vos rendez-vous",
+          "Demandes de devis notées",
+          "Résumé sur WhatsApp"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Neemt op tijdens uw afspraken",
+          "Offerteaanvragen genoteerd",
+          "Samenvatting op WhatsApp"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Answers during your appointments",
+          "Quote requests noted",
+          "Summary on WhatsApp"
+        ]
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
@@ -1321,6 +1438,31 @@
     },
     "photo": "plombiers",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Urgences sur le chantier",
+          "Demandes de devis notées",
+          "Passages planifiés"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Dringende oproepen op de werf",
+          "Offerteaanvragen genoteerd",
+          "Bezoeken ingepland"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Urgent calls on site",
+          "Quote requests noted",
+          "Visits scheduled"
+        ],
+        "nom": "Plumbers",
+        "phrase": "On site, the urgent calls reach you."
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
@@ -1526,6 +1668,31 @@
     },
     "photo": "chauffagistes",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Pannes de chaudière signalées",
+          "Entretiens planifiés",
+          "Adresse et accès notés"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Pannes van de ketel gemeld",
+          "Onderhoudsbeurten ingepland",
+          "Adres en toegang genoteerd"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Boiler breakdowns flagged",
+          "Servicing scheduled",
+          "Address and access noted"
+        ],
+        "nom": "Heating engineers",
+        "phrase": "Boiler breakdowns no longer slip through."
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
@@ -1728,6 +1895,31 @@
     },
     "photo": "electriciens",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Dépannages signalés",
+          "Devis notés",
+          "Passages planifiés"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Depannages gemeld",
+          "Offertes genoteerd",
+          "Bezoeken ingepland"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Call-outs flagged",
+          "Quotes noted",
+          "Visits scheduled"
+        ],
+        "nom": "Electricians",
+        "phrase": "Quotes and call-outs noted, even mid-job."
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
@@ -1931,6 +2123,31 @@
     },
     "photo": "serruriers",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Décroche la nuit",
+          "Urgences transmises",
+          "Adresse et numéro notés"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Neemt ’s nachts op",
+          "Spoedgevallen doorgegeven",
+          "Adres en nummer genoteerd"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Answers at night",
+          "Emergencies passed on",
+          "Address and number noted"
+        ],
+        "nom": "Locksmiths",
+        "phrase": "At night too, she picks up."
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
@@ -2136,6 +2353,31 @@
     },
     "photo": "syndics",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Pannes d’immeuble notées",
+          "Message au gestionnaire",
+          "Copropriétaires rappelés"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Pannes in het gebouw genoteerd",
+          "Bericht aan de beheerder",
+          "Mede-eigenaars teruggebeld"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Building faults noted",
+          "Message to the property manager",
+          "Co-owners called back"
+        ],
+        "nom": "Property managers",
+        "phrase": "Co-owners always reach someone."
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
@@ -2341,6 +2583,31 @@
     },
     "photo": "fiduciaires",
     "video": null,
+    "accueil": {
+      "fr": {
+        "capacites": [
+          "Rendez-vous clients posés",
+          "Messages pour le comptable",
+          "Échéances rappelées"
+        ]
+      },
+      "nl": {
+        "capacites": [
+          "Klantenafspraken ingepland",
+          "Berichten voor de boekhouder",
+          "Herinnering aan deadlines"
+        ]
+      },
+      "en": {
+        "capacites": [
+          "Client meetings booked",
+          "Messages for the accountant",
+          "Deadline reminders"
+        ],
+        "nom": "Accountants",
+        "phrase": "Clients called back, deadlines met."
+      }
+    },
     "fr": {
       "ruban": {
         "appelant": [
