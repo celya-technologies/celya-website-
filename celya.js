@@ -136,9 +136,12 @@
      écouteur, aucune mesure ici. */
   (function(){
     var v=document.querySelector('.nh-v');if(!v||innerWidth<=720)return;
-    v.poster=v.getAttribute('data-poster');
+    /* l'adresse se compose à partir d'une liste fermée (720 ou 1080, data-q),
+       jamais recopiée depuis la page (CodeQL : « DOM text reinterpreted as HTML ») */
+    var q=v.getAttribute('data-q')==='1080'?'1080':'720';
+    v.poster='/assets/hero/hero-ordinateur-poster.webp';
     if(REDUCE)return;
-    v.src=v.getAttribute('data-src');
+    v.src='/assets/hero/hero-ordinateur-'+q+'.mp4';
     function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
     play();
     if(HAS_IO)new IntersectionObserver(function(es){

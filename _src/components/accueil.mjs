@@ -39,6 +39,10 @@ export function waPhone(c, { name, avatar, msgs }) {
 const orbe = (c) => `<img src="${c.root}assets/accueil/orbe-96.webp" width="96" height="96" alt="">`;
 
 /* ---------- 1. le héros ----------
+ * La vidéo ne porte que sa qualité (data-q, 720 ou 1080 : la -1080 si le
+ * fichier existe, heroFile()) : celya.js compose l'adresse à partir d'une
+ * liste fermée, sans jamais recopier une adresse lue dans la page (CodeQL).
+ *
  * Téléphone (≤ 720 px) : la photo dans un cadre arrondi, le titre, la carte et
  * les boutons posés dessus ; pas de vidéo. Ordinateur : la vidéo à droite,
  * fondue à gauche et en bas, le fond peint derrière le texte, le titre
@@ -62,7 +66,7 @@ export function heroHome(c, h1, lead) {
   const sum = h.nh_sum.map(([k, lab, who, lines]) => `<p class="nh-wa"><b class="${k}">${lab}</b> · ${who}${lines.map((l) => `<br>${l}`).join('')}</p>`).join('');
   return `<section class="nh nt-peint">
 <div class="nh-frame">
-<video class="nh-v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src="${root}${heroFile('ordinateur')}" data-poster="${root}assets/hero/hero-ordinateur-poster.webp"></video>
+<video class="nh-v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-q="${/-1080\.mp4$/.test(heroFile('ordinateur')) ? '1080' : '720'}"></video>
 <picture class="nh-p"><source media="(min-width: 721px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="${root}assets/accueil/appelant-720.webp" srcset="${root}assets/accueil/appelant-720.webp 720w, ${root}assets/accueil/appelant-1100.webp 1100w" sizes="100vw" width="720" height="960" alt="${h.hero_photo_alt}" fetchpriority="high"></picture>
 <div class="nh-txt"><h1>${title}</h1>
 <p class="nh-lead">${lead}</p>

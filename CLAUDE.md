@@ -703,6 +703,11 @@ tests/accueil-28-11.mjs`, `tests/heros.mjs`, `tests/scene.mjs`) :
 - **« Comment ça marche »** : sur téléphone, un fil qui se remplit au
   défilement (`view()`), **toujours sans chiffre** (le point orange du
   23/11/2026) ; au-dessus, quatre grandes lignes éditoriales.
+- **La vidéo du héros ne porte que sa qualité** (`data-q="720"` ou `"1080"`,
+  la -1080 dès que le fichier existe, comme avant) : `celya.js` compose
+  l'adresse de la vidéo et du poster à partir de cette liste fermée et ne
+  recopie jamais une adresse lue dans la page (alerte CodeQL « DOM text
+  reinterpreted as HTML », 29/11/2026).
 - **Les sections se posent comme des feuilles** (bords hauts arrondis, statiques).
 - **Un seul écouteur nouveau dans `celya.js`**, et il est daté : le survol de
   l'index « Ce que Janet fait pour vous » coche sa radio (délégué, sur
