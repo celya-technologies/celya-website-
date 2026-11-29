@@ -46,7 +46,10 @@ const PAGES = { fr: 'index.html', nl: 'nl/index.html', en: 'en/index.html' };
 const ORDRE = ['cabinets', 'restaurants', 'independants', 'garages', 'veterinaires', 'plombiers', 'fiduciaires', 'chauffagistes', 'syndics', 'electriciens', 'serruriers'];
 const WIDTHS = [360, 390, 768, 1100, 1280, 1440, 1920];
 const isLocal = (u) => { try { const h = new URL(u).hostname; return h === '127.0.0.1' || h === 'localhost'; } catch { return false; } };
-const dec = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;| /g, ' ').replace(/&#39;|&rsquo;/g, '’').replace(/'/g, '’').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+/* balises retirées jusqu'au point fixe (une seule passe laisserait « <<b>b> » se recomposer :
+ * CodeQL, « Incomplete multi-character sanitization ») ; texte comparé, jamais réinjecté */
+const noTags = (s) => { let o; do { o = s; s = s.replace(/<[^<>]*>/g, ''); } while (s !== o); return s.replace(/[<>]/g, ''); };
+const dec = (s) => noTags(s).replace(/&nbsp;| /g, ' ').replace(/&#39;|&rsquo;/g, '’').replace(/'/g, '’').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
 function serve(root) {
@@ -54,8 +57,9 @@ function serve(root) {
     const srv = http.createServer((req, rsp) => {
       let p = decodeURIComponent(req.url.split('?')[0]);
       if (p.endsWith('/')) p += 'index.html';
-      const f = path.join(root, p);
-      if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rsp.writeHead(404); return rsp.end(); }
+      /* chemin résolu puis tenu sous la racine servie (aucune sortie par « .. ») */
+      const base = path.resolve(root), f = path.resolve(base, '.' + path.sep + p);
+      if (!f.startsWith(base + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rsp.writeHead(404); return rsp.end(); }
       rsp.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
       fs.createReadStream(f).pipe(rsp);
     }).listen(0, '127.0.0.1', () => res(srv));
@@ -108,7 +112,7 @@ function staticChecks(root, F) {
     /* titres : H1 et H2 d'origin/main */
     let before;
     try { before = execFileSync('git', ['show', `origin/main:${rel}`], { cwd: REPO, encoding: 'utf8' }); } catch { F.titres.push(`${rel} : origin/main introuvable`); continue; }
-    const tit = (s) => { const m = s.slice(s.indexOf('<main'), s.indexOf('</main>')); return { h1: [...m.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((x) => dec(x[1].replace(/<br[^>]*>/g, ' '))), h2: [...m.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((x) => dec(x[1])) }; };
+    const tit = (s) => { const m = s.slice(s.indexOf('<main'), s.indexOf('</main>')); return { h1: [...m.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((x) => dec(x[1].replace(/<br\b[^<>]*>/g, ' '))), h2: [...m.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((x) => dec(x[1])) }; };
     const a = tit(before), b = tit(html);
     if (JSON.stringify(a.h1) !== JSON.stringify(b.h1)) F.titres.push(`${rel} : H1 ${JSON.stringify(b.h1)} au lieu de ${JSON.stringify(a.h1)}`);
     if (JSON.stringify(a.h2) !== JSON.stringify(b.h2)) F.titres.push(`${rel} : H2\n      main : ${a.h2.join(' / ')}\n      ici  : ${b.h2.join(' / ')}`);
