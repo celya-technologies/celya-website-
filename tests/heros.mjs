@@ -163,7 +163,7 @@ async function home(rel) {
       return out;
     }, sels);
     /* le texte transparent ; son halo (text-shadow), qui fait partie du fond dessiné sous lui, reste */
-    await p.addStyleTag({ content: `${sels.join(',')}{color:transparent!important}.nh-cta svg,.hdr{visibility:hidden!important}` });
+    await p.addStyleTag({ content: `*{transition:none!important}${sels.join(',')}{color:transparent!important}.nh-cta svg,.hdr{visibility:hidden!important}` }); /* sans transition : un onglet (couleur en 0,15 s) serait encore à moitié visible */
     const clipH = await p.evaluate(() => Math.ceil(document.querySelector('.nh-frame').getBoundingClientRect().bottom + scrollY));
     const worst = Object.fromEntries(targets.map((t) => [t.sel, Infinity]));
     const video = w > 720;
