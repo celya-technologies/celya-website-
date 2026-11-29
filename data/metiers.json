@@ -2358,21 +2358,21 @@
         "capacites": [
           "Pannes d’immeuble notées",
           "Message au gestionnaire",
-          "Copropriétaires rappelés"
+          "Messages des copropriétaires notés"
         ]
       },
       "nl": {
         "capacites": [
           "Pannes in het gebouw genoteerd",
           "Bericht aan de beheerder",
-          "Mede-eigenaars teruggebeld"
+          "Berichten van mede-eigenaars genoteerd"
         ]
       },
       "en": {
         "capacites": [
           "Building faults noted",
           "Message to the property manager",
-          "Co-owners called back"
+          "Co-owners’ messages noted"
         ],
         "nom": "Property managers",
         "phrase": "Co-owners always reach someone."
@@ -2588,21 +2588,21 @@
         "capacites": [
           "Rendez-vous clients posés",
           "Messages pour le comptable",
-          "Échéances rappelées"
+          "Questions d’échéance notées"
         ]
       },
       "nl": {
         "capacites": [
           "Klantenafspraken ingepland",
           "Berichten voor de boekhouder",
-          "Herinnering aan deadlines"
+          "Vragen over deadlines genoteerd"
         ]
       },
       "en": {
         "capacites": [
           "Client meetings booked",
           "Messages for the accountant",
-          "Deadline reminders"
+          "Deadline questions noted"
         ],
         "nom": "Accountants",
         "phrase": "Clients called back, deadlines met."
