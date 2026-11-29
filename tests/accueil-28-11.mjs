@@ -52,14 +52,22 @@ const noTags = (s) => { let o; do { o = s; s = s.replace(/<[^<>]*>/g, ''); } whi
 const dec = (s) => noTags(s).replace(/&nbsp;| /g, ' ').replace(/&#39;|&rsquo;/g, '’').replace(/'/g, '’').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
+/* le serveur local ne sert que les fichiers listés au départ : la requête choisit une
+ * entrée de la liste, elle ne fabrique jamais un chemin (CodeQL, « Uncontrolled data
+ * used in path expression ») */
 function serve(root) {
+  const files = new Map();
+  for (const rel of fs.readdirSync(root, { recursive: true })) {
+    const abs = path.join(root, rel);
+    if (/(^|\/)(\.git|node_modules)(\/|$)/.test(rel) || !fs.statSync(abs).isFile()) continue;
+    files.set('/' + rel.split(path.sep).join('/'), abs);
+  }
   return new Promise((res) => {
     const srv = http.createServer((req, rsp) => {
       let p = decodeURIComponent(req.url.split('?')[0]);
       if (p.endsWith('/')) p += 'index.html';
-      /* chemin résolu puis tenu sous la racine servie (aucune sortie par « .. ») */
-      const base = path.resolve(root), f = path.resolve(base, '.' + path.sep + p);
-      if (!f.startsWith(base + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rsp.writeHead(404); return rsp.end(); }
+      const f = files.get(p);
+      if (!f) { rsp.writeHead(404); return rsp.end(); }
       rsp.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
       fs.createReadStream(f).pipe(rsp);
     }).listen(0, '127.0.0.1', () => res(srv));
