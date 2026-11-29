@@ -80,13 +80,15 @@
        « Un appel, de bout en bout ») se met en pause d'un bloc : sinon ses
        morceaux se figeraient chacun à leur heure et ne seraient plus en phase.
        Elle ne tourne que lorsque son téléphone est entier à l'écran (ou le
-       remplit) : aucune de ses étapes ne s'anime alors hors écran. */
+       remplit) : aucune de ses étapes ne s'anime alors hors écran.
+       data-anim-root="any" (la carte du héros des accueils, 28/11/2026) : en
+       marche dès qu'une partie est à l'écran, en pause quand plus rien ne l'est. */
     var roots=document.querySelectorAll('[data-anim-root]');
     if(roots.length){
       var rio=new IntersectionObserver(function(es){
         es.forEach(function(e){
-          var full=e.intersectionRatio>=0.99||(e.rootBounds&&e.intersectionRect.height>=e.rootBounds.height-2);
-          e.target._animRoot.classList.toggle('anim-off',!full);
+          var r=e.target._animRoot,full=r.getAttribute('data-anim-root')==='any'?e.isIntersecting:e.intersectionRatio>=0.99||(e.rootBounds&&e.intersectionRect.height>=e.rootBounds.height-2);
+          r.classList.toggle('anim-off',!full);
         });
       },{threshold:[0,0.5,0.9,0.99,1]});
       roots.forEach(function(r){var ph=r.querySelector('.phone')||r;seen.push(r);r.classList.add('anim-off');ph._animRoot=r;rio.observe(ph);});
@@ -96,28 +98,26 @@
       if(!t||t.nodeType!==1||seen.indexOf(t)>=0)return;
       if(t.closest&&t.closest('[data-anim-root]'))return;
       if(typeof CSSAnimation!=='undefined'&&!(a instanceof CSSAnimation))return;
+      /* une animation pilotée par le défilement (animation-timeline, accueils
+         du 28/11/2026) n'avance que si l'on défile : rien ne tourne hors écran */
+      if(a.timeline&&typeof DocumentTimeline!=='undefined'&&!(a.timeline instanceof DocumentTimeline))return;
       seen.push(t);t.classList.add('anim-off');io.observe(t);
     });
   })();
 
-  /* ---- héros vidéo des accueils (retour du 15/11/2026) ----
+  /* ---- héros vidéo des pages d'atterrissage (retour du 15/11/2026) ----
      1. la source et le poster sont choisis UNE fois, au chargement : version
         mobile sous 720 px de large, version ordinateur au-dessus ;
-     2. prefers-reduced-motion : poster seul, aucune lecture, aucun effet ;
-     3. hors écran : pause (.anim-off), reprise au retour ;
-     4. au défilement, sur les 60 % premiers de la hauteur du héros : la vidéo
-        grossit (1 → 1,06) et se dissout, le texte remonte et s'efface, le C de
-        l'étiquette grandit (28 → 72 px) et se pose en tête de la section
-        suivante. transform et opacity seulement ; positions lues dans drect()
-        (cache invalidé au resize), jamais dans la boucle de défilement. */
+     2. prefers-reduced-motion : poster seul, aucune lecture ;
+     3. hors écran : pause (.anim-off), reprise au retour.
+     Aucun effet au défilement : celui des accueils (15/11/2026) a disparu avec
+     leur ancien héros le 28/11/2026. */
   (function(){
     var hero=document.querySelector('[data-hv]');if(!hero)return;
-    var v=hero.querySelector('video'),media=hero.querySelector('.hv-media'),txt=hero.querySelector('.hv-txt'),
-        tag=hero.querySelector('.hv-lab'),pill=hero.querySelector('.hv-tag'),box=hero.querySelector('.hv-cbox'),
-        c=box&&box.querySelector('.cv'),slot=document.querySelector('.hv-slot');
+    var v=hero.querySelector('video');
     var mob=innerWidth<720;
     v.poster=v.getAttribute(mob?'data-poster-m':'data-poster-d');
-    if(REDUCE){v.removeAttribute('autoplay');v.pause();hero.classList.add('hv-still');return;}
+    if(REDUCE){v.removeAttribute('autoplay');v.pause();return;}
     v.src=v.getAttribute(mob?'data-src-m':'data-src-d');
     function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
     play();
@@ -126,29 +126,67 @@
       v.classList.toggle('anim-off',!on);
       if(on)play();else v.pause();
     }).observe(hero);
-    /* pages d'atterrissage (data-hv="lp") : la vidéo seule, sans l'effet au
-       défilement ; l'exception d'opacité du 15/11/2026 ne couvre que les accueils */
-    if(hero.getAttribute('data-hv')==='lp')return;
-    /* mesures : une fois, puis à chaque resize */
-    var H=0,dx=0,dy=0,S=72/28;
-    function measure(){
-      var h=drect(hero);H=h.height;
-      if(box&&slot){var a=drect(box),b=drect(slot);dx=(b.left+b.width/2)-(a.left+a.width/2);dy=(b.top+b.height/2)-(a.top+a.height/2);S=b.width/a.width;}
-      update();
-    }
-    function update(){
-      var p=H?Math.min(1,Math.max(0,scrollY/(H*0.6))):0;
-      media.style.transform=p?'scale('+(1+0.06*p).toFixed(4)+')':'';
-      media.style.opacity=p?(1-p).toFixed(3):'';
-      txt.style.transform=p?'translateY('+(-28*p).toFixed(1)+'px)':'';
-      txt.style.opacity=p?Math.max(0,1-p*1.4).toFixed(3):'';
-      if(tag)tag.style.opacity=p?Math.max(0,1-p*2).toFixed(3):'';
-      if(pill)pill.classList.toggle('hv-tag-off',p>0.02);
-      if(c)c.style.transform=p?'translate('+(dx*p).toFixed(1)+'px,'+(dy*p).toFixed(1)+'px) scale('+(1+(S-1)*p).toFixed(3)+')':'';
-    }
-    onResize(measure);onScroll(update);
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){RAF(resized);});
-    measure();
+  })();
+
+  /* ---- héros des accueils (lot du 28/11/2026) ----
+     Téléphone (≤ 720 px) : la photo, aucune vidéo ne se charge. Au-dessus : la
+     vidéo, poster et source posés une fois au chargement ; prefers-reduced-
+     motion : poster seul ; hors écran : pause, reprise au retour. La
+     transition au défilement est en CSS seul (animation-timeline) : aucun
+     écouteur, aucune mesure ici. */
+  (function(){
+    var v=document.querySelector('.nh-v');if(!v||innerWidth<=720)return;
+    /* l'adresse se compose à partir d'une liste fermée (720 ou 1080, data-q),
+       jamais recopiée depuis la page (CodeQL : « DOM text reinterpreted as HTML ») */
+    var q=v.getAttribute('data-q')==='1080'?'1080':'720';
+    v.poster='/assets/hero/hero-ordinateur-poster.webp';
+    if(REDUCE)return;
+    v.src='/assets/hero/hero-ordinateur-'+q+'.mp4';
+    function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    play();
+    if(HAS_IO)new IntersectionObserver(function(es){
+      var on=es[0].isIntersecting;
+      v.classList.toggle('anim-off',!on);
+      if(on)play();else v.pause();
+    }).observe(v);
+  })();
+
+  /* ---- accueils : la barre d'accès rapide (téléphone, 28/11/2026) ----
+     Elle paraît dès que le héros est passé ; l'entrée de la section à l'écran
+     est surlignée (aria-current) et ramenée au centre de la barre. Un toucher
+     suit simplement le lien. IntersectionObserver seulement. */
+  (function(){
+    var q=document.querySelector('.nt-quick'),hero=document.querySelector('.nh');if(!q||!hero||!HAS_IO)return;
+    new IntersectionObserver(function(es){q.classList.toggle('on',!es[0].isIntersecting);}).observe(hero);
+    var links=[].slice.call(q.querySelectorAll('a')),secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+    var so=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var i=secs.indexOf(e.target),a=links[i];
+        links.forEach(function(l,k){l.classList.toggle('cur',k===i);if(k===i)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');});
+        if(a&&q.scrollWidth>q.clientWidth)q.scrollTo({left:a.offsetLeft-(q.clientWidth-a.offsetWidth)/2,behavior:REDUCE?'auto':'smooth'});
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(x){if(x)so.observe(x);});
+  })();
+
+  /* ---- accueils : « Ce que Janet fait pour vous », l'index (ordinateur, 28/11/2026) ----
+     Des radios, sans JS ; au survol d'un intitulé, sa radio se coche (un seul
+     écouteur, délégué, sur l'index). */
+  (function(){
+    var f=document.querySelector('.nt-fait');if(!f)return;
+    f.addEventListener('mouseover',function(e){
+      var l=e.target.closest&&e.target.closest('.nt-fl'),r=l&&document.getElementById(l.htmlFor);
+      if(r&&!r.checked)r.checked=true;
+    });
+  })();
+
+  /* ---- accueils : le post-it de la fiche apparaît une fois (28/11/2026) ---- */
+  (function(){
+    var pi=document.querySelector('.nt-postit');if(!pi)return;
+    if(!HAS_IO){pi.classList.add('in');return;}
+    var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){pi.classList.add('in');o.disconnect();}},{threshold:0.3});
+    o.observe(pi);
   })();
 
   /* ---- replis « sur téléphone seulement » : ouverts au-dessus de 720 px ---- */
@@ -175,21 +213,23 @@
     var hero=document.querySelector('[data-hero]')||document.querySelector('main .cta-pair');
     var root=document.documentElement;
     if(!hero||!HAS_IO){root.classList.add('mbar-on');return;}
-    new IntersectionObserver(function(es){
-      var e=es[0];
-      /* au-dessus ou dans l'écran : barre cachée ; défilé au-delà : barre affichée */
-      root.classList.toggle('mbar-on',!e.isIntersecting&&e.boundingClientRect.top<0);
-    }).observe(hero);
+    /* au-dessus ou dans l'écran : barre cachée ; défilé au-delà : barre affichée.
+       La section du héros est observée aussi (28/11/2026) : sur un petit écran,
+       les boutons du héros des accueils sont sous le premier écran, et un saut
+       (lien d'ancre) les fait passer de dessous à dessus sans jamais croiser
+       l'écran ; la section, elle, le quitte, et l'état se relit. */
+    var hio=new IntersectionObserver(function(){root.classList.toggle('mbar-on',hero.getBoundingClientRect().bottom<0);});
+    hio.observe(hero);var hsec=hero.closest('section');if(hsec&&hsec!==hero)hio.observe(hsec);
     /* 23/11/2026 : elle se cache aussi tant qu'un [data-mbar-hide] est à l'écran
        (pages d'atterrissage : le formulaire, que son second bouton ouvre, et la
        scène qui suit le doigt) */
     var hide=document.querySelectorAll('[data-mbar-hide]');if(!hide.length)return;
     var seen=[];
-    var hio=new IntersectionObserver(function(es){
+    var mio=new IntersectionObserver(function(es){
       es.forEach(function(e){var i=seen.indexOf(e.target);if(e.isIntersecting){if(i<0)seen.push(e.target);}else if(i>=0)seen.splice(i,1);});
       root.classList.toggle('mbar-hide',seen.length>0);
     });
-    hide.forEach(function(h){hio.observe(h);});
+    hide.forEach(function(h){mio.observe(h);});
   })();
 
   /* ---- la scène qui suit le doigt (pages d'atterrissage, 23/11/2026) ----
@@ -230,9 +270,14 @@
      La carte recommandée au centre au départ (une fois, et quand on repasse
      sous 720 px) ; les points suivent la carte visible (IntersectionObserver,
      aucun écouteur de défilement de plus). */
+  /* accueils (28/11/2026) : des puces au-dessus (une par formule) au lieu des
+     points ; la première carte au départ, comme dans le prototype validé ; un
+     toucher sur une puce mène à sa carte (écouteur de clic délégué, plus bas) */
   document.querySelectorAll('.prices-swipe').forEach(function(sw){
     var cards=[].slice.call(sw.querySelectorAll('.pc')),dots=sw.nextElementSibling&&sw.nextElementSibling.classList.contains('pc-dots')?[].slice.call(sw.nextElementSibling.children):[];
-    var reco=sw.querySelector('.pc-ink')||cards[0],narrow=null;
+    var chips=sw.hasAttribute('data-chips')&&sw.previousElementSibling?[].slice.call(sw.previousElementSibling.children):[];
+    if(chips.length)dots=chips;
+    var reco=chips.length?null:sw.querySelector('.pc-ink')||cards[0],narrow=null;
     function center(){
       var n=innerWidth<=720;if(n===narrow)return;narrow=n;
       if(n&&reco)sw.scrollLeft=reco.offsetLeft-(sw.clientWidth-reco.offsetWidth)/2;
@@ -266,6 +311,9 @@
      règle dans GTM. */
   var leadForm=document.querySelector('form[data-lead]');
   document.addEventListener('click',function(e){
+    /* puces des prix des accueils : la carte de la formule vient au début du carrousel */
+    var chip=e.target.closest&&e.target.closest('.pc-chips button');
+    if(chip){var sw=chip.parentNode.nextElementSibling,cs=sw?sw.querySelectorAll('.pc'):[],cd=cs[+chip.getAttribute('data-i')];if(cd)sw.scrollTo({left:cd.offsetLeft-cs[0].offsetLeft,behavior:REDUCE?'auto':'smooth'});}
     var a=e.target.closest&&e.target.closest('a[href^="tel:"]');
     if(a)track({event:'click_call',form:leadForm?leadForm.getAttribute('data-lead'):'',page:location.pathname,lang:LANG});
     /* accès à l'application (19/11/2026) : « Essai gratuit » → sign_up_start,

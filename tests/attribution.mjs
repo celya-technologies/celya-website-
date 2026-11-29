@@ -159,8 +159,13 @@ const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 const js = strip(fs.readFileSync(path.join(ROOT, 'celya.js'), 'utf8'));
 const { execFileSync } = await import('node:child_process');
 const before = strip(execFileSync('git', ['show', 'origin/main:celya.js'], { cwd: ROOT, encoding: 'utf8' }));
-const n = (s) => (s.match(/addEventListener\(/g) || []).length;
-ok(n(js) === n(before), `aucun écouteur nouveau : ${n(js)} addEventListener, comme sur origin/main (${n(before)})`);
+/* exception datée (lot de l'accueil du 28/11/2026, brief de Bora : « en radios,
+ * sans JS, sauf le mouseenter qui coche ») : un seul écouteur de survol, délégué,
+ * sur l'index « Ce que Janet fait pour vous » des accueils ; aucun autre */
+const EXC = /\bf\.addEventListener\('mouseover'/g;
+const n = (s) => (s.match(/addEventListener\(/g) || []).length - Math.min(1, (s.match(EXC) || []).length);
+ok((js.match(EXC) || []).length <= 1, 'un seul écouteur de survol (index des accueils, 28/11/2026)');
+ok(n(js) === n(before), `aucun écouteur nouveau : ${n(js)} addEventListener (hors survol de l'index des accueils), comme sur origin/main (${n(before)})`);
 ok(!/AW-\d|fbq\(|connect\.facebook|googleadservices|\b\d{15,16}\b/.test(js), 'aucun nom de régie ni identifiant de compte dans celya.js : tout se règle dans GTM');
 
 await browser.close();

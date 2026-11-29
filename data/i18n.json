@@ -1,5 +1,5 @@
 {
-  "_doc": "Textes des composants partagés, par langue. Aucun montant ni quota ici : ils viennent de data/offre.json par les jetons {{offre.…}}. Les liens sont relatifs à l'accueil de la langue (fr : racine, nl : nl/, en : en/).",
+  "_doc": "Textes des composants partagés, par langue. Aucun montant ni quota ici : ils viennent de data/offre.json par les jetons {{offre.…}}. Les liens sont relatifs à l'accueil de la langue (fr : racine, nl : nl/, en : en/). home.nh_* (lot du 28/11/2026) : la carte « L’appel / Le résumé » du héros des accueils ; home.fait_ex : l’exemple de chaque ligne de l’index « Ce que Janet fait pour vous » ; home.quick : la barre d’accès rapide.",
   "fr": {
     "base": "",
     "home_label": "Celya, accueil",
@@ -556,29 +556,6 @@
       "tools_g_t": "Le rendez-vous <em>s'écrit tout seul</em> dans votre agenda.",
       "tools_g_p": "Janet voit vos disponibilités en temps réel et réserve le bon créneau. Pas d'agenda ? L'agenda Celya, complet et pensé pour votre métier, est inclus.",
       "tools_g_n": "L'accès de Celya à votre agenda a passé la vérification de sécurité de Google. Vous le coupez quand vous voulez.",
-      "wa_feed": [
-        [
-          "urgent",
-          "Urgent",
-          "Dépannage A12 · batterie",
-          "Rappeler au 0475 •• •• 21",
-          "11:20"
-        ],
-        [
-          "rappel",
-          "À rappeler",
-          "Mme Claes · devis carrosserie",
-          "",
-          "13:41"
-        ],
-        [
-          "rdv",
-          "RDV pris",
-          "M. Peeters · jeudi 10h",
-          "Contrôle + pneus hiver",
-          "14:05"
-        ]
-      ],
       "week": {
         "titre": "Novembre 2026",
         "sous": "Google Agenda · semaine",
@@ -674,10 +651,175 @@
         ]
       ],
       "fiche_title": "Fiche d'appel",
-      "fiche_ex": "Exemple",
       "big_label": "Appelez-la maintenant. Elle décroche.",
       "metiers_all": "Tous les métiers",
-      "hero_tag": "Appel entrant · Janet répond"
+      "hero_photo_alt": "Une cliente appelle un commerce depuis la rue, téléphone à l’oreille",
+      "nh_tabs": [
+        "L’appel",
+        "Le résumé"
+      ],
+      "nh_who": "Appel entrant · Mme Lambert",
+      "nh_temps": [
+        [
+          [
+            "me",
+            "Bonjour, je voudrais un rendez-vous cette semaine."
+          ],
+          [
+            "her",
+            "Bien sûr. C’est pour quoi exactement ?"
+          ],
+          [
+            "me",
+            "Un premier rendez-vous, on m’a conseillé chez vous."
+          ]
+        ],
+        [
+          [
+            "her",
+            "Mercredi 18 à 9h, ça vous va ?"
+          ],
+          [
+            "me",
+            "Le mercredi je travaille… plutôt jeudi ?"
+          ],
+          [
+            "her",
+            "Jeudi 19 à 10h, c’est libre. C’est à quel nom ?"
+          ]
+        ],
+        [
+          [
+            "me",
+            "Lambert. Et si j’ai un empêchement ?"
+          ],
+          [
+            "her",
+            "Vous aurez un rappel la veille sur WhatsApp, avec un bouton pour déplacer."
+          ]
+        ]
+      ],
+      "nh_res": "RDV pris · jeudi 10h · rappel la veille",
+      "nh_sum_who": "Sur votre WhatsApp, après l’appel",
+      "nh_sum": [
+        [
+          "k",
+          "RDV pris",
+          "Mme Lambert, jeudi 10h",
+          [
+            "Premier rendez-vous, venue sur recommandation. Rappel la veille."
+          ]
+        ],
+        [
+          "u",
+          "Urgent",
+          "M. Janssens",
+          [
+            "0475 •• •• 21",
+            "Veut : être dépanné ce matin."
+          ]
+        ],
+        [
+          "r",
+          "À rappeler",
+          "Mme Claes",
+          [
+            "Message pour Marc : son devis."
+          ]
+        ]
+      ],
+      "quick_label": "Aller à",
+      "quick": [
+        [
+          "#marche",
+          "Comment ça marche"
+        ],
+        [
+          "#metier",
+          "Métiers"
+        ],
+        [
+          "#whatsapp",
+          "WhatsApp"
+        ],
+        [
+          "#prix",
+          "Prix"
+        ],
+        [
+          "#faq",
+          "FAQ"
+        ]
+      ],
+      "wa_tabs": [
+        "Vos clients confirment",
+        "Vos consignes"
+      ],
+      "orders_tags": [
+        "Congés",
+        "Bloquer",
+        "Fermer",
+        "Horaires"
+      ],
+      "price_chips": "Les formules",
+      "fait_ex": [
+        [
+          "Le soir, 21h15",
+          "Allô ? Vous êtes encore là ?",
+          "Bonsoir, ici Janet, l’assistante du garage. Je vous écoute.",
+          "Décroché",
+          "gr"
+        ],
+        [
+          "Vidange",
+          "Je peux passer pour la vidange ?",
+          "Demain, dépôt à partir de 9h. Je vous le réserve ?",
+          "RDV pris",
+          "ok"
+        ],
+        [
+          "Panne",
+          "Ma voiture est bloquée sur le parking, elle ne démarre plus.",
+          "Je préviens tout de suite le garage, il vous rappelle.",
+          "Urgent",
+          "urg"
+        ],
+        [
+          "Pour Marc",
+          "Dites à Marc que la pièce est arrivée.",
+          "C’est noté, je lui transmets avec votre numéro.",
+          "À rappeler",
+          "rap"
+        ],
+        [
+          "Après l’appel",
+          "Je voudrais un devis pour ma carrosserie.",
+          "C’est noté. Le garage reçoit le résumé sur WhatsApp et vous rappelle.",
+          "Résumé envoyé",
+          "rap"
+        ],
+        [
+          "Néerlandais",
+          "Goedemiddag, spreekt u Nederlands?",
+          "Natuurlijk. Waarmee kan ik u helpen?",
+          "NL",
+          "gr"
+        ],
+        [
+          "Pendant les congés",
+          "Vous êtes ouverts le 26 décembre ?",
+          "Le garage rouvre le lundi 28. Je vous réserve un créneau ?",
+          "Réponse",
+          "gr"
+        ],
+        [
+          "Dans votre console",
+          "Ma voiture est prête ?",
+          "Je transmets au garage, il vous rappelle dans la journée.",
+          "À rappeler",
+          "rap"
+        ]
+      ]
     },
     "example": "Exemple",
     "captures": {
@@ -1265,7 +1407,6 @@
     },
     "merci_href": "merci.html",
     "home": {
-      "hero_tag": "Inkomende oproep · Janet antwoordt",
       "cards_p": "Een receptioniste aan de telefoon, zonder pauze of rooster. Ze antwoordt met uw gegevens, regelt wat geregeld kan worden en verwittigt u voor de rest.",
       "grid": [
         [
@@ -1327,29 +1468,6 @@
       "tools_g_t": "De afspraak <em>schrijft zichzelf</em> in uw agenda.",
       "tools_g_p": "Janet ziet uw beschikbaarheid in realtime en boekt het juiste moment. Geen agenda? De agenda van Celya, volledig en afgestemd op uw vak, is inbegrepen.",
       "tools_g_n": "De toegang van Celya tot uw agenda is door de veiligheidscontrole van Google gegaan. U zet hem stop wanneer u wilt.",
-      "wa_feed": [
-        [
-          "urgent",
-          "Dringend",
-          "Pechhulp A12 · batterij",
-          "Terugbellen op 0475 •• •• 21",
-          "11:20"
-        ],
-        [
-          "rappel",
-          "Terugbellen",
-          "Mevr. Claes · offerte carrosserie",
-          "",
-          "13:41"
-        ],
-        [
-          "rdv",
-          "Afspraak",
-          "Dhr. Peeters · donderdag 10u",
-          "Nazicht + winterbanden",
-          "14:05"
-        ]
-      ],
       "week": {
         "titre": "November 2026",
         "sous": "Google Agenda · week",
@@ -1445,9 +1563,175 @@
         ]
       ],
       "fiche_title": "Gespreksfiche",
-      "fiche_ex": "Voorbeeld",
       "big_label": "Bel haar nu. Ze neemt op.",
-      "metiers_all": "Alle sectoren"
+      "metiers_all": "Alle sectoren",
+      "hero_photo_alt": "Een klant belt vanop straat naar een zaak, de telefoon aan het oor",
+      "nh_tabs": [
+        "Het gesprek",
+        "De samenvatting"
+      ],
+      "nh_who": "Inkomende oproep · mevr. Lambert",
+      "nh_temps": [
+        [
+          [
+            "me",
+            "Goedendag, ik had graag een afspraak deze week."
+          ],
+          [
+            "her",
+            "Natuurlijk. Waarvoor precies?"
+          ],
+          [
+            "me",
+            "Een eerste afspraak, u werd mij aangeraden."
+          ]
+        ],
+        [
+          [
+            "her",
+            "Woensdag 18 om 9 uur, past dat?"
+          ],
+          [
+            "me",
+            "Op woensdag werk ik… liever donderdag?"
+          ],
+          [
+            "her",
+            "Donderdag 19 om 10 uur is vrij. Op welke naam?"
+          ]
+        ],
+        [
+          [
+            "me",
+            "Lambert. En als ik verhinderd ben?"
+          ],
+          [
+            "her",
+            "U krijgt de dag voordien een herinnering op WhatsApp, met een knop om te verplaatsen."
+          ]
+        ]
+      ],
+      "nh_res": "Afspraak · donderdag 10 uur · herinnering de dag voordien",
+      "nh_sum_who": "Op uw WhatsApp, na het gesprek",
+      "nh_sum": [
+        [
+          "k",
+          "Afspraak",
+          "mevr. Lambert, donderdag 10 uur",
+          [
+            "Eerste afspraak, op aanraden. Herinnering de dag voordien."
+          ]
+        ],
+        [
+          "u",
+          "Dringend",
+          "dhr. Janssens",
+          [
+            "0475 •• •• 21",
+            "Wil: vanochtend geholpen worden."
+          ]
+        ],
+        [
+          "r",
+          "Terugbellen",
+          "mevr. Claes",
+          [
+            "Bericht voor Marc: haar offerte."
+          ]
+        ]
+      ],
+      "quick_label": "Ga naar",
+      "quick": [
+        [
+          "#marche",
+          "Hoe het werkt"
+        ],
+        [
+          "#metier",
+          "Sectoren"
+        ],
+        [
+          "#whatsapp",
+          "WhatsApp"
+        ],
+        [
+          "#prix",
+          "Prijzen"
+        ],
+        [
+          "#faq",
+          "FAQ"
+        ]
+      ],
+      "wa_tabs": [
+        "Uw klanten bevestigen",
+        "Uw instructies"
+      ],
+      "orders_tags": [
+        "Verlof",
+        "Blokkeren",
+        "Sluiten",
+        "Openingsuren"
+      ],
+      "price_chips": "De formules",
+      "fait_ex": [
+        [
+          "’s Avonds, 21.15 u",
+          "Hallo? Bent u nog open?",
+          "Goedenavond, met Janet, de assistente van de garage. Zeg het maar.",
+          "Opgenomen",
+          "gr"
+        ],
+        [
+          "Olieverversing",
+          "Kan ik langskomen voor een olieverversing?",
+          "Morgen, binnenbrengen vanaf 9 uur. Zal ik het voor u vastleggen?",
+          "Afspraak",
+          "ok"
+        ],
+        [
+          "Panne",
+          "Mijn wagen staat vast op de parking, hij start niet meer.",
+          "Ik verwittig meteen de garage, ze bellen u terug.",
+          "Dringend",
+          "urg"
+        ],
+        [
+          "Voor Marc",
+          "Zeg aan Marc dat het onderdeel er is.",
+          "Genoteerd, ik geef het hem door met uw nummer.",
+          "Terugbellen",
+          "rap"
+        ],
+        [
+          "Na het gesprek",
+          "Ik had graag een offerte voor mijn koetswerk.",
+          "Genoteerd. De garage krijgt de samenvatting op WhatsApp en belt u terug.",
+          "Samenvatting verstuurd",
+          "rap"
+        ],
+        [
+          "Frans",
+          "Bonjour, vous parlez français ?",
+          "Bien sûr. Comment puis-je vous aider ?",
+          "FR",
+          "gr"
+        ],
+        [
+          "Tijdens het verlof",
+          "Bent u open op 26 december?",
+          "De garage is weer open op maandag 28. Zal ik een moment voor u vastleggen?",
+          "Antwoord",
+          "gr"
+        ],
+        [
+          "In uw console",
+          "Is mijn wagen klaar?",
+          "Ik geef het door aan de garage, ze bellen u vandaag nog terug.",
+          "Terugbellen",
+          "rap"
+        ]
+      ]
     },
     "example": "Voorbeeld",
     "captures": {
@@ -1944,7 +2228,6 @@
     },
     "merci_href": "merci.html",
     "home": {
-      "hero_tag": "Incoming call · Janet answers",
       "cards_p": "A receptionist on the phone, with no breaks and no rota. She answers with your information, handles what can be handled and lets you know about the rest.",
       "grid": [
         [
@@ -2006,29 +2289,6 @@
       "tools_g_t": "The booking <em>writes itself</em> into your calendar.",
       "tools_g_p": "Janet sees your availability in real time and books the right slot. No calendar? Celya's calendar, complete and designed for your trade, is included.",
       "tools_g_n": "Celya's access to your calendar has passed Google's security review. You can switch it off whenever you like.",
-      "wa_feed": [
-        [
-          "urgent",
-          "Urgent",
-          "Breakdown A12 · battery",
-          "Call back on 0475 •• •• 21",
-          "11:20"
-        ],
-        [
-          "rappel",
-          "Call back",
-          "Mrs Claes · bodywork quote",
-          "",
-          "13:41"
-        ],
-        [
-          "rdv",
-          "Booked",
-          "Mr Peeters · Thursday 10 am",
-          "Service + winter tyres",
-          "14:05"
-        ]
-      ],
       "week": {
         "titre": "November 2026",
         "sous": "Google Calendar · week",
@@ -2124,9 +2384,175 @@
         ]
       ],
       "fiche_title": "Call record",
-      "fiche_ex": "Example",
       "big_label": "Call her now. She picks up.",
-      "metiers_all": "All sectors"
+      "metiers_all": "All sectors",
+      "hero_photo_alt": "A customer calls a shop from the street, phone to her ear",
+      "nh_tabs": [
+        "The call",
+        "The summary"
+      ],
+      "nh_who": "Incoming call · Mrs Lambert",
+      "nh_temps": [
+        [
+          [
+            "me",
+            "Hello, I’d like an appointment this week."
+          ],
+          [
+            "her",
+            "Of course. What is it for exactly?"
+          ],
+          [
+            "me",
+            "A first appointment, you were recommended to me."
+          ]
+        ],
+        [
+          [
+            "her",
+            "Wednesday 18th at 9, does that suit you?"
+          ],
+          [
+            "me",
+            "I work on Wednesdays… Thursday instead?"
+          ],
+          [
+            "her",
+            "Thursday 19th at 10 is free. What name is it under?"
+          ]
+        ],
+        [
+          [
+            "me",
+            "Lambert. And if something comes up?"
+          ],
+          [
+            "her",
+            "You’ll get a reminder the day before on WhatsApp, with a button to reschedule."
+          ]
+        ]
+      ],
+      "nh_res": "Booked · Thursday 10am · reminder the day before",
+      "nh_sum_who": "On your WhatsApp, after the call",
+      "nh_sum": [
+        [
+          "k",
+          "Booked",
+          "Mrs Lambert, Thursday 10am",
+          [
+            "First appointment, came on a recommendation. Reminder the day before."
+          ]
+        ],
+        [
+          "u",
+          "Urgent",
+          "Mr Janssens",
+          [
+            "0475 •• •• 21",
+            "Wants: help this morning."
+          ]
+        ],
+        [
+          "r",
+          "Call back",
+          "Mrs Claes",
+          [
+            "Message for Marc: her quote."
+          ]
+        ]
+      ],
+      "quick_label": "Jump to",
+      "quick": [
+        [
+          "#marche",
+          "How it works"
+        ],
+        [
+          "#metier",
+          "Trades"
+        ],
+        [
+          "#whatsapp",
+          "WhatsApp"
+        ],
+        [
+          "#prix",
+          "Pricing"
+        ],
+        [
+          "#faq",
+          "FAQ"
+        ]
+      ],
+      "wa_tabs": [
+        "Customers confirm",
+        "Your instructions"
+      ],
+      "orders_tags": [
+        "Time off",
+        "Block",
+        "Close",
+        "Hours"
+      ],
+      "price_chips": "The plans",
+      "fait_ex": [
+        [
+          "Evening, 9:15 pm",
+          "Hello? Are you still open?",
+          "Good evening, this is Janet, the garage’s assistant. How can I help?",
+          "Answered",
+          "gr"
+        ],
+        [
+          "Oil change",
+          "Can I come in for an oil change?",
+          "Tomorrow, drop-off from 9 am. Shall I book it for you?",
+          "Booked",
+          "ok"
+        ],
+        [
+          "Breakdown",
+          "My car is stuck in the car park, it won’t start.",
+          "I’m letting the garage know right away, they’ll call you back.",
+          "Urgent",
+          "urg"
+        ],
+        [
+          "For Marc",
+          "Tell Marc the part has arrived.",
+          "Noted, I’ll pass it on with your number.",
+          "Call back",
+          "rap"
+        ],
+        [
+          "After the call",
+          "I’d like a quote for my bodywork.",
+          "Noted. The garage gets the summary on WhatsApp and calls you back.",
+          "Summary sent",
+          "rap"
+        ],
+        [
+          "Dutch",
+          "Goedemiddag, spreekt u Nederlands?",
+          "Natuurlijk. Waarmee kan ik u helpen?",
+          "NL",
+          "gr"
+        ],
+        [
+          "During the holidays",
+          "Are you open on 26 December?",
+          "The garage reopens on Monday 28th. Shall I book you a slot?",
+          "Answer",
+          "gr"
+        ],
+        [
+          "In your console",
+          "Is my car ready?",
+          "I’ll pass it on to the garage, they’ll call you back today.",
+          "Call back",
+          "rap"
+        ]
+      ]
     },
     "example": "Example",
     "captures": {

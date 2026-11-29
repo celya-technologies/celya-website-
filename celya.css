@@ -183,7 +183,7 @@ ul,ol{padding-left:1.2em;margin:0 0 1em}
      décrocherait l'en-tête collant des articles */
   html.mnav-open{overflow:hidden}
   /* accueils : l'étiquette du héros ne passe pas par-dessus le voile du menu */
-  body.mnav-open .hv-tag{visibility:hidden}
+  body.mnav-open .nt-quick{visibility:hidden}
 }
 @media (min-width:721px) and (max-width:1180px){.mnav{left:auto;width:420px}}
 @media (max-width:720px){
@@ -725,23 +725,13 @@ fieldset.f-moment{border:0;padding:0;margin:0;display:flex;flex-direction:column
 .tool .label{margin:0}
 .tool h3{font-size:32px;line-height:1.08}
 .tool>p{margin:0;font-size:16px;color:var(--g2)}
-.tool .phone-s{align-self:center;margin:16px 0}
-.tool-cal{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 0}
-.tool-cal .mini-cal{max-width:330px}
 .tool-n{display:flex;gap:10px;align-items:flex-start;margin:auto 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--g2)}
 .tool-n b{display:block;color:var(--ink)}
-.phone-s{width:290px;height:auto}
-.phone-s .ph-scr{height:auto}
-.phone-s .ph-body{padding-bottom:20px}
-.feed{background:var(--cream);border-radius:4px 16px 16px 16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--g2);max-width:230px}
-.feed b{display:flex;align-items:center;gap:8px;color:var(--ink)}
-.feed time{align-self:flex-end;font-size:12px;color:var(--g1)}
 @media (max-width:900px){.tools{grid-template-columns:1fr}.tool{padding:26px 22px}}
 .split-fiche{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:center}
 .fiche-t .label{margin-bottom:14px}
 .fiche-m{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow-2);overflow:hidden}
 .fm-bar{display:flex;justify-content:space-between;margin:0;padding:12px 18px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--g1)}
-.fm-ex{background:var(--beige);border-radius:999px;padding:2px 10px}
 .fm-in{display:grid;grid-template-columns:1fr 1fr}
 .fm-list{padding:18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .fm-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border-radius:12px;font-size:14px}
@@ -850,51 +840,27 @@ fieldset.f-moment{border:0;padding:0;margin:0;display:flex;flex-direction:column
   .mod .me{padding:8px 10px;border-radius:10px}
 }
 
-/* ---------- héros vidéo des accueils (retour du 15/11/2026) ----------
-   Vidéo plein écran derrière la nav et le texte. Le poster de chaque format
-   est aussi posé en fond du cadre : le navigateur ne charge que celui de sa
-   largeur, et l'image est là avant la première image de la vidéo. Effet au
-   défilement : transform et opacity posés par celya.js (exception datée du
-   15/11/2026, voir CLAUDE.md). */
+/* ---------- héros vidéo (retour du 15/11/2026) ----------
+   Vidéo plein écran derrière la nav et le texte : depuis le 28/11/2026, les
+   pages d'atterrissage seulement (.lpv) ; les accueils ont leur héros (.nh,
+   section « accueil du 28 novembre 2026 » en fin de fichier). Le poster de
+   chaque format est aussi posé en fond du cadre : le navigateur ne charge que
+   celui de sa largeur, et l'image est là avant la première image de la vidéo. */
 .p-home .hdr{position:fixed;left:0;right:0;top:14px;margin-top:0}
-.hv{position:relative;z-index:2;height:100vh;min-height:560px;background:var(--page);overflow-x:clip} /* 23/11/2026 : la vidéo grossie au défilement (×1,06) dépassait de la page en largeur ; le C, qui descend vers la section suivante, reste libre en hauteur */
+.hv{position:relative;z-index:2;height:100vh;min-height:560px;background:var(--page);overflow-x:clip}
 .hv-media{position:absolute;inset:0;overflow:hidden;background:var(--page) url(assets/hero/hero-ordinateur-poster.webp) center/cover no-repeat;transform-origin:50% 40%}
 .hv-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 /* voile crème, de gauche à droite */
 .hv-media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(250,241,228,.60) 0%,rgba(250,241,228,.30) 40%,rgba(250,241,228,0) 55%)}
 /* bas fondu : les 20 % du bas se fondent dans le crème de la page */
 .hv-media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20%;z-index:1;background:linear-gradient(180deg,rgba(250,241,228,0),var(--page))}
-.hv-in{position:relative;z-index:2;height:100%;max-width:calc(1240px + 2*var(--gut));margin:0 auto;padding:110px var(--gut) 90px;display:flex;align-items:center}
-.hv-txt{max-width:640px;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.hv-txt h1{font-size:clamp(44px,5vw,76px)}
-.hv-txt h1 em{color:var(--o-txt)}
-.hv-txt .lead{color:var(--ink);margin:0;font-size:clamp(18px,1.5vw,21px)}
-.hv-txt .cta-pair{align-items:flex-start}
-.hv-txt .btn-line{background:rgba(250,241,228,.55)}
-.hv-tag{position:absolute;z-index:3;right:max(var(--gut),calc((100vw - 1240px)/2));bottom:7%;margin:0;display:flex;align-items:center;gap:10px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px;font-size:14px;font-weight:600;box-shadow:var(--shadow)}
-.hv-tag-off{background:transparent;border-color:transparent;box-shadow:none}
-.hv-cbox{position:relative;width:28px;height:28px;flex:none}
-.hv-c{position:absolute;inset:0;transform-origin:50% 50%}
-.hv-next{position:relative;z-index:1;padding:28px 0 0}
-.hv-next .w{display:flex;flex-direction:column;align-items:center;gap:var(--space-in-s,40px)}
-.hv-slot{display:block;width:72px;height:72px}
-.hv-still .hv-slot{display:none}
 @media (max-width:720px){
   .p-home .hdr{top:8px}
   .hv{height:100svh;min-height:600px}
   .hv-media{background-image:url(assets/hero/hero-mobile-poster.webp);background-position:center bottom}
   .hv-media video{object-position:center bottom}
   .hv-media::before{background:linear-gradient(180deg,rgba(250,241,228,.88) 0%,rgba(250,241,228,.70) 50%,rgba(250,241,228,0) 66%)}
-  .hv-in{align-items:flex-start;padding:96px var(--gut) 80px;justify-content:center}
-  .hv-txt{align-items:center;text-align:center;gap:16px}
-  .hv-txt h1{font-size:clamp(32px,8.5vw,40px)}
-  .hv-txt .lead{font-size:17px}
-  .hv-txt .cta-pair{align-items:stretch;align-self:stretch}
-  .hv-txt .cta-btns{flex-direction:column;gap:12px}
-  .hv-txt .btn{width:100%}
-  .hv-tag{right:auto;left:50%;transform:translateX(-50%);bottom:5%;white-space:nowrap}
 }
-@media (max-width:720px) and (max-height:680px){.hv-in{padding-top:84px}.hv-txt{gap:12px}.hv-txt .btn{min-height:48px}}
 /* repli « téléphone seulement » : au-dessus de 720 px, le résumé n'est qu'un titre */
 .fold-s{list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .fold-s::-webkit-details-marker{display:none}
@@ -932,7 +898,7 @@ fieldset.f-moment{border:0;padding:0;margin:0;display:flex;flex-direction:column
 .p-demo .art-hero{padding-bottom:0}
 .p-demo .ft{margin-top:var(--space-in)}
 /* mention « Exemple » sur les illustrations, en attendant les vraies captures */
-.phone,.week,.tool-cal{position:relative}
+.phone,.week{position:relative}
 .ex-tag{position:absolute;z-index:2;top:-12px;right:14px;background:var(--ink);color:var(--cream);font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 10px}
 .phone-shot{height:auto;padding:9px}
 .phone-shot img{width:100%;height:auto;border-radius:36px;display:block}
@@ -1115,7 +1081,8 @@ fieldset.f-moment{border:0;padding:0;margin:0;display:flex;flex-direction:column
   .scn-hi{animation:scn-hi 15s linear infinite both;animation-delay:var(--d)}
 }
 @media (prefers-reduced-motion:reduce){.scn-st+.scn-st{padding-top:14px;border-top:1px solid var(--line)}}
-.scn.anim-off *,.scn.anim-off *::before,.scn.anim-off *::after{animation-play-state:paused!important}
+/* une scène jouée à plusieurs éléments ([data-anim-root] : la scène, la carte du héros des accueils) se met en pause d'un bloc */
+[data-anim-root].anim-off *,[data-anim-root].anim-off *::before,[data-anim-root].anim-off *::after{animation-play-state:paused!important}
 @keyframes scn{0%{opacity:0;transform:translateY(10px)}3%,18%{opacity:1;transform:none}20%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes scn-in{0%{opacity:0;transform:translateY(8px)}3%,20%{opacity:1;transform:none}22%,100%{opacity:0;transform:none}}
 @keyframes scn-slide{0%{opacity:0;transform:translateX(-28px)}4%,20%{opacity:1;transform:none}22%,100%{opacity:0;transform:none}}
@@ -1239,3 +1206,405 @@ fieldset.f-moment{border:0;padding:0;margin:0;display:flex;flex-direction:column
   .scn-on .scn-body{height:clamp(250px,calc(100vh - 254px),410px);height:clamp(250px,calc(100svh - 254px),410px)}
 }
 @media (max-width:720px){.scn-on{--pin-top:76px}}
+
+/* ---------- accueil du 28 novembre 2026 (décisions de Bora, CLAUDE.md) ----------
+   Prototype validé : docs/maquettes-28-11/ (nouveau.css, sections 1 à 27 ; la
+   22 est remplacée par la 25 et n'est pas portée). Une seule règle finale par
+   élément. Les trois accueils seulement (.p-home, ou des classes qu'aucune
+   autre page ne porte : nh-, nt-, iph, wa-, pc-chips). Budget de rendu
+   inchangé : transform et opacity seulement, aucun filter, backdrop-filter ni
+   will-change ; les effets au défilement sont en CSS seul (animation-timeline,
+   sous @supports), rien sous prefers-reduced-motion. */
+
+/* 1. le héros : base commune */
+.nh{position:relative;z-index:2;background:var(--page)}
+.nh-frame{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column}
+.nh-v,.nh-p,.nh-br{display:none}
+.nh h1{margin:0}
+.nh-lead{margin:0}
+.nh-cta{justify-content:flex-start}
+.nh-cta .btn svg{flex:none}
+.nh-side{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.nh-side input,.nt-wa input,.nt-fait input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.nh-seg{display:flex;gap:4px;border-radius:999px;padding:4px;background:rgba(21,21,21,.72)}
+.nh-seg label{font-size:14px;font-weight:600;color:var(--cream);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+#nh1:checked~.nh-seg [for=nh1],#nh2:checked~.nh-seg [for=nh2]{background:var(--cream);color:var(--ink)}
+#nh1:focus-visible~.nh-seg [for=nh1],#nh2:focus-visible~.nh-seg [for=nh2]{outline:2px solid var(--cream);outline-offset:2px}
+.nh-card{width:100%;margin-top:12px;background:rgba(255,253,249,.97);border-radius:24px;padding:14px;box-shadow:0 30px 60px -30px rgba(40,20,10,.6)}
+.nh-p1,.nh-p2{display:flex;flex-direction:column;gap:8px;min-height:196px}
+.nh-p2,#nh2:checked~.nh-card .nh-p1{display:none}
+#nh2:checked~.nh-card .nh-p2{display:flex}
+.nh-who{font-size:14px;color:var(--g1);margin:0 0 2px}
+.nh-me{align-self:flex-end;max-width:86%;background:var(--beige);border-radius:18px 18px 6px 18px;padding:8px 12px;font-size:14px;line-height:1.4}
+.nh-her{display:flex;gap:8px;align-items:flex-start;max-width:94%}
+.nh-her img{width:28px;height:28px;flex:none;border-radius:50%}
+.nh-her span{background:#F3EEE8;border-radius:18px 18px 18px 6px;padding:8px 12px;font-size:14px;line-height:1.4}
+.nh-res{align-self:flex-start;font-size:14px;font-weight:600;line-height:1.3;color:#1D6B3A;border:1px solid;border-radius:14px;padding:5px 12px}
+.nh-wa{margin:0;max-width:94%;background:#F3EEE8;border-radius:16px 16px 16px 6px;padding:8px 12px;font-size:14px;line-height:1.4}
+.nh-wa b.k{color:#1D6B3A}.nh-wa b.u{color:#B42318}.nh-wa b.r{color:#36567A}
+/* la conversation, en trois temps de 6 s : empilés dans la même case, la carte ne saute jamais */
+.nh-scs{display:grid;flex:1}
+.nh-sc{grid-area:1/1;display:flex;flex-direction:column;gap:8px}
+@media (prefers-reduced-motion:no-preference){
+  .nh-sc .nh-b{opacity:0;animation:18s cubic-bezier(.2,.8,.2,1) infinite both}
+  .nh-sc .nh-b1{animation-name:nh-q1}.nh-sc .nh-b2{animation-name:nh-q2}.nh-sc .nh-b3{animation-name:nh-q3}
+  .nh-sc2 .nh-b{animation-delay:6s}.nh-sc3 .nh-b{animation-delay:12s}
+}
+@media (prefers-reduced-motion:reduce){.nh-sc1,.nh-sc2{display:none}}
+@keyframes nh-q1{0%{opacity:0;transform:translateY(8px)}2%,30%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes nh-q2{0%,9%{opacity:0;transform:translateY(8px)}11%,30%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes nh-q3{0%,18%{opacity:0;transform:translateY(8px)}20%,30%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-6px)}}
+
+/* le héros sur téléphone : la photo dans un cadre arrondi, tout posé dessus ;
+   un seul rythme d'espaces (8 / 12 / 16 / 24) */
+@media (max-width:720px){
+  .nh{padding:80px 10px 0}
+  .nh-frame{min-height:min(680px,calc(100svh - 96px));padding:24px 14px 14px;border-radius:28px;background:#2a221c}
+  .nh-p{display:block;position:absolute;inset:0;z-index:-2}
+  .nh-p img{width:100%;height:100%;object-fit:cover;object-position:42% 28%}
+  .nh-frame::before,.nh-frame::after{content:"";position:absolute;left:0;right:0;z-index:-1;pointer-events:none}
+  .nh-frame::after{top:0;height:62%;background:linear-gradient(180deg,rgba(18,14,11,.78) 0%,rgba(18,14,11,.5) 60%,rgba(18,14,11,0) 100%)}
+  .nh-frame::before{bottom:0;height:45%;background:linear-gradient(180deg,rgba(18,14,11,0),rgba(18,14,11,.6))}
+  .nh-txt{display:contents}
+  .nh h1{order:1;font-size:clamp(36px,10.6vw,44px);line-height:1.02;letter-spacing:-.025em;color:var(--cream)}
+  .nh h1 em{display:block;color:#FFD5BF}
+  .nh-lead{order:2;margin-top:12px;font-size:15px;line-height:1.45;max-width:30ch;color:var(--cream)}
+  .nh-side{order:3;margin-top:auto;padding-top:clamp(24px,calc(100svh - 640px),96px)}
+  .nh-card{padding:12px}
+  .nh-p1,.nh-p2{min-height:132px;gap:6px}
+  .nh-cta{order:4;flex-wrap:nowrap;gap:8px;margin-top:16px}
+  .nh-cta .btn{flex:1 1 auto;min-width:0;min-height:48px;padding:10px 12px;font-size:14px;gap:8px;white-space:nowrap}
+  .nh-cta .btn svg{width:16px;height:16px}
+  .nh-cta .btn-ink{background:var(--o);color:var(--ink)}
+  .nh-cta .btn-line{background:rgba(255,247,240,.14);border-color:rgba(255,247,240,.7);color:var(--cream)}
+  .nh-num{display:none}
+}
+@media (max-width:374px){.nh-cta .btn{padding:10px 8px;gap:6px}}
+/* le premier écran garde ses boutons : sur un écran de moins de 800 px de haut,
+   ils passent juste sous la phrase, la carte dessous ; bandeau cookies affiché,
+   l'espace devant la carte se réduit pour qu'il ne les recouvre jamais */
+@media (max-width:720px) and (max-height:799px){
+  .nh-cta{order:3}
+  .nh-side{order:4;padding-top:24px}
+}
+@media (max-width:720px){:root[style*="--cbanner-h"] .nh-frame{min-height:0}:root[style*="--cbanner-h"] .nh-side{padding-top:16px}}
+
+/* au-dessus de 720 px : la vidéo du site */
+@media (min-width:721px){
+  .nh-v{display:block;position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:75% 50%}
+  .nh h1{color:var(--ink)}
+  .nh h1 em{color:var(--o-txt)}
+  .nh-lead{color:var(--g2);font-size:var(--fs-lead);max-width:30ch}
+}
+/* tablette : la vidéo dans le cadre, le texte et la carte sur la partie claire */
+@media (min-width:721px) and (max-width:1099px){
+  .nh{padding:92px 24px 0}
+  .nh-frame{max-width:1392px;margin:0 auto;min-height:680px;padding:48px;border-radius:32px;background:var(--page)}
+  .nh-frame::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(250,241,228,.94) 0%,rgba(250,241,228,.8) 42%,rgba(250,241,228,0) 72%)}
+  .nh h1{font-size:52px;max-width:12ch}
+  .nh-lead{margin-top:16px}
+  .nh-cta{margin-top:24px}
+  .nh-side{margin-top:32px;width:380px;max-width:100%}
+  .nh-cta .btn-line{background:rgba(250,241,228,.85)}
+}
+/* ordinateur : un haut de page long, la vidéo à droite fondue à gauche et en
+   bas, le fond peint derrière le texte, le titre éparpillé sur la hauteur */
+@media (min-width:1100px){
+  .nh{padding:84px 0 0;background:transparent}
+  .nh-frame{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);height:calc(100vh - 84px);min-height:760px;max-height:1040px;padding:0 0 0 max(56px,calc((100vw - 1240px)/2 + 24px));overflow:visible}
+  .nh-v{left:auto;right:0;width:62%;border-radius:40px;object-position:70% 50%;transform-origin:72% 45%;
+    -webkit-mask-image:linear-gradient(90deg,transparent calc(13vw - 40px),#000 calc(13vw + 140px)),linear-gradient(180deg,#000 40%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent calc(13vw - 40px),#000 calc(13vw + 140px)),linear-gradient(180deg,#000 40%,transparent 100%);mask-composite:intersect} /* le bord gauche reste transparent sous la fin de « à votre place. » (contraste) */
+  .nh-txt{grid-column:1;align-self:stretch;position:relative;z-index:1;display:flex;flex-direction:column;padding:clamp(48px,9vh,96px) 24px clamp(64px,11vh,120px) 0}
+  .nh h1{font-size:clamp(58px,5.4vw,88px);line-height:1;letter-spacing:-.035em;text-shadow:0 0 14px rgba(250,241,228,.95),0 0 40px rgba(250,241,228,.85)}
+  .nh h1 em{display:block;width:max-content;max-width:calc(100vw - 112px);margin:clamp(28px,6vh,72px) 0 0 clamp(80px,11vw,180px);font-size:.92em;line-height:1.02}
+  .nh-br{display:inline}
+  .nh-lead{margin-top:auto;font-size:clamp(18px,1.35vw,21px)}
+  .nh-cta{flex-wrap:nowrap;gap:14px;margin-top:28px}
+  .nh-cta .btn{min-height:54px;padding:14px 22px;white-space:nowrap}
+  .nh-cta .btn-ink{background:var(--beige);color:var(--ink)}
+  .nh-cta .btn-ink svg{width:30px;height:30px;padding:7px;margin-left:-8px;border-radius:50%;background:var(--o);color:var(--ink)}
+  .nh-cta .btn-line{background:transparent;border-color:var(--line);color:var(--g2)}
+  .nh-cta .btn:hover{transform:none;background:#EEDCC2;color:var(--ink)}
+  .nh-side{position:absolute;left:calc(50% + 16px);bottom:clamp(80px,14vh,150px);width:360px}
+}
+@media (min-width:1100px) and (max-width:1359px){.nh-cta{flex-direction:column;align-items:flex-start;gap:10px}}
+
+/* 2. juste sous le héros : les badges posés sur le fondu */
+.hv-next{position:relative;z-index:2;padding:24px 0 0}
+.hv-next .w{display:flex;justify-content:center}
+@media (min-width:1100px){.hv-next{margin-top:-58px;padding-bottom:24px;background:transparent}.hv-next+.scn-sec{padding-top:24px}}
+
+/* la transition du héros (décision 4) : CSS seul, piloté par le défilement */
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference) and (min-width:1100px){
+    .nh-v{animation:nh-v-fond linear both;animation-timeline:scroll(root);animation-range:0 75vh}
+    .nh-txt{animation:nh-t-fond linear both;animation-timeline:scroll(root);animation-range:0 38vh}
+    .nh-side{animation:nh-c-fond linear both;animation-timeline:scroll(root);animation-range:0 42vh}
+    .nh.nt-peint::before{animation:nh-p-fond linear both;animation-timeline:scroll(root);animation-range:0 80vh}
+    .hv-next .w{animation:nh-b-monte linear both;animation-timeline:scroll(root);animation-range:2vh 30vh}
+  }
+  @media (prefers-reduced-motion:no-preference) and (max-width:1099px){
+    .nh-frame{animation:nh-sortie linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
+  }
+}
+@keyframes nh-v-fond{to{transform:scale(.8) translateY(-8vh);opacity:0}}
+@keyframes nh-t-fond{to{transform:translateY(-90px) scale(.96);opacity:0}}
+@keyframes nh-c-fond{to{transform:translateY(-160px) scale(.94);opacity:0}}
+@keyframes nh-p-fond{to{transform:translateY(8vh);opacity:.55}}
+@keyframes nh-b-monte{from{transform:translateY(48px);opacity:0}to{transform:none;opacity:1}}
+@keyframes nh-sortie{to{transform:scale(.9) translateY(36px);opacity:.25}}
+
+/* la barre d'accès rapide (téléphone) : sous l'en-tête, dès que le héros est passé */
+.nt-quick{display:none}
+@media (max-width:720px){
+  .nt-quick{display:flex;gap:4px;position:fixed;z-index:40;left:10px;right:10px;top:76px;padding:4px 10px;border-radius:999px;background:rgba(255,247,240,.97);box-shadow:0 8px 24px -10px rgba(40,20,10,.35),0 0 0 1px var(--line);overflow-x:auto;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);
+    transform:translateY(-14px);opacity:0;visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s linear .25s}
+  .nt-quick::-webkit-scrollbar{display:none}
+  .nt-quick.on{transform:none;opacity:1;visibility:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}
+  .nt-quick a{flex:none;font-size:14px;font-weight:600;line-height:1.2;color:var(--g2);text-decoration:none;padding:12px 14px;border-radius:999px}
+  .nt-quick a.cur{background:var(--ink);color:var(--cream)}
+  .p-home #marche,.p-home #metier,.p-home #whatsapp,.p-home #prix,.p-home #faq{scroll-margin-top:40px} /* + scroll-padding-top (96 px) : la section se pose sous l'en-tête et la barre */
+}
+
+/* les sections se posent comme des feuilles l'une sur l'autre */
+.p-home main>section.sec{position:relative;overflow-x:clip;border-radius:30px 30px 0 0;margin-top:-30px;box-shadow:0 -14px 30px -20px rgba(80,40,10,.28)} /* overflow-x : l'iPhone qui se redresse ne déborde pas de la page */
+.p-home main>section.sec:not(.bg-cream):not(.bg-page){background:var(--page)}
+.p-home main>section.sec-panel{position:relative;z-index:1}
+.p-home main>.hv-next+section.scn-sec{margin-top:0;border-radius:0;box-shadow:none}
+@media (min-width:721px){.p-home main>section.sec{border-radius:48px 48px 0 0;margin-top:-48px;box-shadow:0 -24px 48px -32px rgba(80,40,10,.3)}}
+
+/* le fond peint (décision 5) : le héros sur ordinateur, « Ce que Janet fait
+   pour vous », les prix, l'appel final ; lentement animé, en pause hors écran */
+.nt-peint,.cta-peint{position:relative;isolation:isolate;overflow:clip} /* clip, pas hidden : hidden ferait de la section un conteneur de défilement, et view() s'y accrocherait */
+.nt-peint::before,.cta-peint::before{content:"";position:absolute;inset:-18%;z-index:-2;pointer-events:none;background:#E9D7BF url(assets/accueil/fond-peint.webp) center/cover}
+.nt-peint::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(255,253,249,.92),rgba(255,253,249,.7) 55%,rgba(255,253,249,.3))}
+.cta-peint::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(255,253,249,.9),rgba(255,253,249,.62) 55%,rgba(255,253,249,.18))}
+@media (prefers-reduced-motion:no-preference){.nt-peint::before,.cta-peint::before{animation:peint 30s ease-in-out infinite alternate}}
+@keyframes peint{0%{transform:translate(-4%,-3%) rotate(-4deg) scale(1.02)}50%{transform:translate(3%,2%) rotate(2deg) scale(1.08)}100%{transform:translate(-2%,4%) rotate(5deg) scale(1.04)}}
+.nh.nt-peint::before,.nh.nt-peint::after{display:none}
+@media (min-width:1100px){
+  .nh.nt-peint::before{display:block}
+  .nh.nt-peint::after{display:block;background:linear-gradient(90deg,rgba(250,241,228,.92) 0%,rgba(250,241,228,.9) 42%,rgba(250,241,228,.35) 100%),linear-gradient(180deg,rgba(250,241,228,0) 55%,var(--page) 100%)}
+}
+
+/* les iPhone (décision 1) : cadre réaliste ; à 90 % sur téléphone */
+.iph{position:relative;width:282px;height:580px;flex:none;border-radius:52px;padding:4px;text-align:left;
+  background:linear-gradient(150deg,#6e6964 0%,#d9d4ce 18%,#8f8a84 40%,#f1ece6 62%,#7c7772 85%,#c9c4be 100%);
+  box-shadow:0 60px 80px -40px rgba(60,40,20,.45),0 24px 40px -24px rgba(21,21,21,.4),inset 0 0 0 1px rgba(255,255,255,.35)}
+.iph::before,.iph::after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#6e6964,#bdb8b2)}
+.iph::before{left:-3px;top:118px;height:30px;box-shadow:0 52px 0 0 #9c968f,0 104px 0 0 #9c968f}
+.iph::after{right:-3px;top:170px;height:84px}
+.iph-b{height:100%;border-radius:48px;background:#0a0a0a;padding:9px}
+.iph-s{position:relative;height:100%;border-radius:40px;overflow:hidden;display:flex;flex-direction:column;background:var(--cream);color:var(--ink)}
+.iph-s::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:40px;background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 31%)}
+.iph-isl{position:absolute;top:10px;left:50%;z-index:5;width:90px;height:26px;margin-left:-45px;border-radius:20px;background:#0a0a0a}
+.iph-sb{display:flex;justify-content:space-between;align-items:center;flex:0 0 44px;padding:13px 24px 0 30px;font-size:14px}
+.iph-sb>span{display:flex;gap:6px;align-items:center}
+.iph-sb svg{fill:currentColor}
+/* la scène, dans l'iPhone (mêmes étapes, même minutage, même pause en bloc) */
+.iph.phone{width:282px;height:580px;min-height:0;border-radius:52px;padding:4px;display:block;background:linear-gradient(150deg,#6e6964 0%,#d9d4ce 18%,#8f8a84 40%,#f1ece6 62%,#7c7772 85%,#c9c4be 100%)}
+.iph .ph-head{height:auto;background:transparent;border-bottom:1px solid var(--line);padding:6px 14px 10px;align-items:center}
+.iph .scn-body{padding:12px 10px 14px}
+.p-home .scn-sec{padding-bottom:calc(var(--space-in) + 40px)}
+.iph .scn-st{left:10px;right:10px}
+@media (max-width:720px){.p-home .iph{scale:.9;transform-origin:50% 0;margin-bottom:-58px}}
+/* en descendant, chaque iPhone se redresse */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .p-home .iph{animation:iph-lift linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  }
+}
+/* la pause en bloc de la scène ne fige pas le redressement : il suit le défilement, et la scène attend justement que l'iPhone soit entier à l'écran */
+[data-anim-root].anim-off .iph.phone{animation-play-state:running!important}
+@keyframes iph-lift{from{transform:perspective(1400px) rotateX(30deg) rotateZ(-6deg) translateY(70px) scale(.88)}to{transform:none}}
+/* WhatsApp, dans l'iPhone (mode sombre, d'après une vraie capture) */
+.iph-wa{background:linear-gradient(150deg,#3c3a38 0%,#8d8883 18%,#4a4744 40%,#9a958f 62%,#3f3d3a 85%,#77726d 100%)}
+.iph-dark{background:#0b0b0b;color:#e9edef}
+.iph-dark .iph-sb{color:#fff}
+.iph-dark::after{background:linear-gradient(118deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.015) 30%,rgba(255,255,255,0) 31%)}
+.wa-hd{display:flex;align-items:center;gap:12px;padding:2px 12px 8px}
+.wa-pill{display:flex;align-items:center;gap:8px;background:#1f2121;border-radius:999px;padding:4px 14px 4px 4px}
+.wa-pill b{font-size:15px;font-weight:600}
+.wa-av{width:30px;height:30px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--o);color:var(--ink);font-style:normal;font-weight:600;font-size:13px}
+.wa-av img{width:100%;height:100%;object-fit:cover}
+.wa-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 8px 8px;background:#0b0b0b radial-gradient(rgba(255,255,255,.05) 1.2px,transparent 1.4px) 0 0/22px 22px}
+.wa-chip{flex:none;align-self:center;background:#1f2121;font-size:12px;font-weight:600;border-radius:8px;padding:4px 10px;margin:4px 0}
+.wa-m{flex:none;max-width:88%;margin-top:6px;overflow:hidden;background:#242626;border-radius:4px 14px 14px 14px}
+.wa-out{margin-left:auto;background:#144d37;border-radius:14px 4px 14px 14px}
+.wa-m p{margin:0;padding:7px 10px 6px;font-size:14px;line-height:1.35;color:#e9edef}
+.wa-m time{float:right;display:inline-flex;align-items:center;gap:3px;margin:6px 0 0 10px;font-size:12px;line-height:1;color:#8d9497}
+.wa-out time{color:#9fc2b2}
+.wa-qr span{display:flex;justify-content:center;align-items:center;gap:7px;border-top:1px solid #343838;padding:8px 0;color:#21c063;font-size:14px}
+.wa-in{display:flex;align-items:center;gap:10px;padding:8px 12px 14px}
+.wa-fld{flex:1;height:30px;border-radius:999px;background:#1f2121}
+.wa-mic{width:30px;height:30px;border-radius:50%;background:#21c063;display:grid;place-items:center}
+
+/* 3. « Un appel, de bout en bout » sur téléphone : les étapes en bande au-dessus
+   de l'iPhone, qui glisse d'une carte toutes les 3 s, en phase avec l'écran ;
+   une barre de cinq segments avance avec (même boucle, même pause en bloc) */
+.nt-prog{display:none}
+@media (max-width:720px) and (prefers-reduced-motion:no-preference){
+  .p-home .scn-sec .scn{gap:20px}
+  .p-home .scn-t{overflow:hidden;margin:0 calc(-1*var(--gut));padding:0 var(--gut)}
+  .p-home .scn-t h3{margin-bottom:18px}
+  .p-home .scn-steps{flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:10px;max-width:none;animation:nt-bande 15s cubic-bezier(.7,0,.3,1) infinite both}
+  .p-home .scn-steps li{flex:0 0 76%;min-height:104px;padding:16px 18px 18px;background:var(--cream);border:1px solid var(--line);border-radius:20px}
+  .p-home .scn-steps .scn-hi{display:none}
+  .p-home .scn-steps b{font-size:18px}
+  .nt-prog{display:flex;gap:6px;margin:14px 0 0}
+  .nt-prog i{position:relative;flex:1;height:3px;overflow:hidden;border-radius:3px;background:var(--line)}
+  .nt-prog i::after{content:"";position:absolute;inset:0;background:var(--o);transform:scaleX(0);transform-origin:0 50%;animation:15s linear infinite both}
+  .nt-prog i:nth-child(1)::after{animation-name:nt-s0}
+  .nt-prog i:nth-child(2)::after{animation-name:nt-s1}
+  .nt-prog i:nth-child(3)::after{animation-name:nt-s2}
+  .nt-prog i:nth-child(4)::after{animation-name:nt-s3}
+  .nt-prog i:nth-child(5)::after{animation-name:nt-s4}
+}
+@keyframes nt-bande{0%,18%{transform:translateX(0)}20%,38%{transform:translateX(calc(-76% - 10px))}40%,58%{transform:translateX(calc(-152% - 20px))}60%,78%{transform:translateX(calc(-228% - 30px))}80%,98%{transform:translateX(calc(-304% - 40px))}100%{transform:translateX(0)}}
+@keyframes nt-s0{0%{transform:scaleX(0)}20%,98%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes nt-s1{0%,20%{transform:scaleX(0)}40%,98%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes nt-s2{0%,40%{transform:scaleX(0)}60%,98%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes nt-s3{0%,60%{transform:scaleX(0)}80%,98%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes nt-s4{0%,80%{transform:scaleX(0)}98%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+
+/* 4. « Ce que Janet fait pour vous » : un carrousel sur téléphone, un index sur ordinateur */
+@media (max-width:720px){
+  .p-home .grid8{display:flex;gap:12px;margin:0 calc(-1*var(--gut));padding:4px var(--gut) 12px;border:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
+  .p-home .grid8::-webkit-scrollbar{display:none}
+  .p-home .grid8 li{flex:0 0 78%;scroll-snap-align:start;padding:22px 20px;border:1px solid var(--line);border-radius:22px;background:rgba(255,253,249,.9)}
+}
+.nt-fait{display:none}
+@media (min-width:960px){
+  .p-home .grid8{display:none}
+  .nt-fait{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:center;margin-top:56px}
+  .nt-fls{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .nt-fl{display:flex;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer;font:400 clamp(24px,2.1vw,30px)/1.15 var(--serif);letter-spacing:-.015em;color:#7A7067;transition:color .15s}
+  .nt-fl::before{content:"";flex:none;width:28px;height:2px;background:var(--o);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .nt-fl:hover{color:var(--g2)}
+  .nt-fps{display:grid}
+  .nt-fp{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+  .nt-fd{margin:0 0 28px;max-width:18ch;font:400 clamp(28px,2.6vw,40px)/1.18 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+  .nt-fx{display:flex;flex-direction:column;gap:10px;max-width:440px;padding:18px;border-radius:26px;background:rgba(255,253,249,.94);box-shadow:0 30px 60px -36px rgba(80,40,10,.45)}
+  .nt-fx small{font-size:14px;color:var(--g1)}
+  .nt-fx .nh-me,.nt-fx .nh-her span{font-size:15px}
+  .nt-ft{align-self:flex-start;font-style:normal;font-size:13px;font-weight:600;border:1px solid;border-radius:999px;padding:6px 12px}
+  .nt-ft.ok{color:#1D6B3A}.nt-ft.urg{color:#B42318}.nt-ft.rap{color:#36567A}.nt-ft.gr{color:var(--g1)}
+  #ntf0:checked~.nt-fls [for=ntf0],#ntf1:checked~.nt-fls [for=ntf1],#ntf2:checked~.nt-fls [for=ntf2],#ntf3:checked~.nt-fls [for=ntf3],#ntf4:checked~.nt-fls [for=ntf4],#ntf5:checked~.nt-fls [for=ntf5],#ntf6:checked~.nt-fls [for=ntf6],#ntf7:checked~.nt-fls [for=ntf7]{color:var(--ink)}
+  #ntf0:checked~.nt-fls [for=ntf0]::before,#ntf1:checked~.nt-fls [for=ntf1]::before,#ntf2:checked~.nt-fls [for=ntf2]::before,#ntf3:checked~.nt-fls [for=ntf3]::before,#ntf4:checked~.nt-fls [for=ntf4]::before,#ntf5:checked~.nt-fls [for=ntf5]::before,#ntf6:checked~.nt-fls [for=ntf6]::before,#ntf7:checked~.nt-fls [for=ntf7]::before{transform:none}
+  #ntf0:checked~.nt-fps .nt-fp:nth-child(1),#ntf1:checked~.nt-fps .nt-fp:nth-child(2),#ntf2:checked~.nt-fps .nt-fp:nth-child(3),#ntf3:checked~.nt-fps .nt-fp:nth-child(4),#ntf4:checked~.nt-fps .nt-fp:nth-child(5),#ntf5:checked~.nt-fps .nt-fp:nth-child(6),#ntf6:checked~.nt-fps .nt-fp:nth-child(7),#ntf7:checked~.nt-fps .nt-fp:nth-child(8){opacity:1;visibility:visible;transform:none;transition:opacity .3s .05s,transform .4s cubic-bezier(.2,.8,.2,1) .05s,visibility 0s}
+  #ntf0:focus-visible~.nt-fls [for=ntf0],#ntf1:focus-visible~.nt-fls [for=ntf1],#ntf2:focus-visible~.nt-fls [for=ntf2],#ntf3:focus-visible~.nt-fls [for=ntf3],#ntf4:focus-visible~.nt-fls [for=ntf4],#ntf5:focus-visible~.nt-fls [for=ntf5],#ntf6:focus-visible~.nt-fls [for=ntf6],#ntf7:focus-visible~.nt-fls [for=ntf7]{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:6px}
+}
+
+/* 5. « Comment ça marche » : un fil qui se remplit (téléphone), de grandes lignes (ordinateur) ;
+   aucun chiffre (23/11/2026) : le point orange de 8 px marque chaque étape */
+@media (max-width:720px){
+  .p-home .steps.nt-lignes{display:block}
+  .p-home .nt-lignes li{position:relative;display:block;padding:0 0 28px 40px;border-radius:0;background:linear-gradient(var(--line),var(--line)) 11px 0/2px 100% no-repeat}
+  .p-home .nt-lignes li:first-child{background-position:11px 14px}
+  .p-home .nt-lignes li:last-child{padding-bottom:0;background-size:2px 14px}
+  .p-home .nt-lignes li::before{position:absolute;z-index:1;left:8px;top:9px;margin:0;box-shadow:0 0 0 6px var(--page)}
+  .p-home .nt-lignes li:not(:last-child)::after{content:"";position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--o);transform-origin:50% 0}
+  .p-home .nt-lignes li:first-child::after{top:14px}
+  .p-home .nt-lignes b{display:block;font-size:22px;margin:0 0 6px}
+  .p-home .nt-lignes p{font-size:15px;line-height:1.5}
+  .p-home .nt-lignes .acts{margin-top:10px}
+  @supports (animation-timeline:view()){
+    @media (prefers-reduced-motion:no-preference){.p-home .nt-lignes li::after{animation:nt-fil linear both;animation-timeline:view();animation-range:entry 70% cover 60%}}
+  }
+}
+@keyframes nt-fil{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (min-width:721px){
+  .p-home .steps.nt-lignes{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .p-home .nt-lignes li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);column-gap:48px;align-items:baseline;padding:30px 0;background:none;border-radius:0;border-bottom:1px solid var(--line)}
+  .p-home .nt-lignes li::before{display:none}
+  .p-home .nt-lignes li>*{grid-column:2}
+  .p-home .nt-lignes b{grid-column:1;grid-row:1/4;font:400 clamp(40px,4.6vw,72px)/1.02 var(--serif);letter-spacing:-.03em}
+  .p-home .nt-lignes li:nth-child(even) b{font-style:italic;color:var(--o-txt)}
+  .p-home .nt-lignes p{font-size:17px;line-height:1.5;color:var(--g2)}
+  .p-home .nt-lignes .acts{margin-top:10px}
+  @supports (animation-timeline:view()){
+    @media (prefers-reduced-motion:no-preference){.p-home .nt-lignes li{animation:nt-ligne linear both;animation-timeline:view();animation-range:entry 40% cover 45%}}
+  }
+}
+@keyframes nt-ligne{from{opacity:.18;transform:translateX(-24px)}to{opacity:1;transform:none}}
+
+/* 6. la fiche : le post-it qu'elle remplace, en multiply, qui apparaît une fois */
+.nt-postit{display:block;width:200px;height:auto;margin:28px 0 0 -10px;mix-blend-mode:multiply;transform:rotate(-8deg);-webkit-mask-image:radial-gradient(closest-side,#000 48%,transparent 78%);mask-image:radial-gradient(closest-side,#000 48%,transparent 78%)}
+@media (min-width:961px){.nt-postit{width:280px;margin:36px 0 0 -20px}}
+@media (prefers-reduced-motion:no-preference){
+  .nt-postit{opacity:0;transform:translateY(50px) rotate(-20deg) scale(.86);transition:transform 1s cubic-bezier(.2,.75,.2,1),opacity .6s}
+  .nt-postit.in{opacity:1;transform:rotate(-8deg)}
+}
+
+/* 7. WhatsApp : une section, deux onglets de la même forme ; seul le contenu change, en fondu */
+.nt-seg{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto 40px;padding:4px;border-radius:999px;background:var(--beige)}
+.nt-seg label{padding:10px 18px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:600;line-height:1.2;text-align:center;color:var(--g2);transition:background .15s,color .15s}
+#ntwa1:checked~.nt-seg [for=ntwa1],#ntwa2:checked~.nt-seg [for=ntwa2]{background:var(--ink);color:var(--cream)}
+#ntwa1:focus-visible~.nt-seg [for=ntwa1],#ntwa2:focus-visible~.nt-seg [for=ntwa2]{outline:2px solid var(--o-txt);outline-offset:2px}
+.nt-panes{display:grid}
+.nt-pa,.nt-pb{grid-area:1/1;min-width:0}
+.nt-panes .split{height:100%}
+.nt-pb,#ntwa2:checked~.nt-panes .nt-pa{visibility:hidden;opacity:0;pointer-events:none}
+#ntwa2:checked~.nt-panes .nt-pb{visibility:visible;opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:no-preference){
+  .nt-pa,.nt-pb{transition:opacity .35s ease,visibility 0s linear .35s}
+  #ntwa1:checked~.nt-panes .nt-pa,#ntwa2:checked~.nt-panes .nt-pb{transition:opacity .35s ease .05s,visibility 0s}
+}
+@media (max-width:860px){.nt-panes .split{justify-content:space-between}}
+@media (max-width:720px){
+  .nt-seg{width:100%;margin-bottom:28px}
+  .nt-seg label{flex:1;padding:10px 8px;font-size:14px}
+}
+
+/* 8. les métiers : une bande de photos de gens au travail, qui défile en aller-retour */
+.p-home .nt-met-h{position:static;max-width:640px;margin-bottom:36px}
+.nt-mq{container-type:inline-size;overflow:hidden;margin:0 calc(-1*var(--gut));padding:6px 0 10px;scroll-padding-inline:var(--gut);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.nt-track{display:flex;gap:14px;width:max-content;padding:0 var(--gut)}
+.nt-mc{position:relative;flex:none;display:block;width:300px;height:420px;overflow:hidden;border-radius:24px;background:#2a221c;color:var(--cream);text-decoration:none;box-shadow:0 20px 40px -24px rgba(40,20,10,.45)}
+.nt-mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nt-mc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,11,0) 30%,rgba(18,14,11,.86) 100%)}
+.nt-mc-t{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:4px}
+.nt-mc-t b{font:600 20px/1.15 var(--sans);color:var(--cream)}
+.nt-mc-q{margin-bottom:6px;font-size:14px;line-height:1.4;font-style:italic;color:rgba(255,247,240,.82)}
+.nt-cap{display:flex;flex-direction:column;gap:5px}
+.nt-cap i{display:flex;align-items:center;gap:8px;font-style:normal;font-size:14px;line-height:1.3;color:var(--cream)}
+.nt-cap i::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--o)}
+a.nt-mc:hover .nt-mc-t b{text-decoration:underline}
+a.nt-mc:focus-visible{outline:2px solid var(--o-txt);outline-offset:-4px}
+@media (prefers-reduced-motion:no-preference){
+  .nt-track{animation:nt-defile 80s ease-in-out infinite alternate}
+  .nt-mq:hover .nt-track,.nt-mq:focus-within .nt-track{animation-play-state:paused}
+}
+@media (prefers-reduced-motion:reduce){.nt-mq{overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}.nt-mc{scroll-snap-align:start}}
+@keyframes nt-defile{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100cqw))}}
+@media (max-width:720px){
+  .nt-mc{width:250px;height:360px}
+  .nt-mc-t b{font-size:18px}
+  .nt-mc::after{background:linear-gradient(180deg,rgba(18,14,11,0) 18%,rgba(18,14,11,.55) 50%,rgba(18,14,11,.9) 100%)}
+}
+
+/* 9. les prix : sur téléphone, un carrousel et une puce par formule au-dessus */
+.pc-chips{display:none}
+@media (max-width:720px){
+  .p-home .prices-swipe .pc{flex-basis:84%;scroll-snap-align:start}
+  .pc-chips{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}
+  .pc-chips::-webkit-scrollbar{display:none}
+  .pc-chips button{flex:none;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--cream);color:var(--g2);font:600 14px/1.2 var(--sans);cursor:pointer}
+  .pc-chips button.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+}
+
+/* les articles : sur téléphone, on les fait défiler sur le côté */
+@media (max-width:720px){
+  .p-home #articles .posts{display:flex;gap:12px;margin:28px calc(-1*var(--gut)) 0;padding:4px var(--gut) 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
+  .p-home #articles .posts::-webkit-scrollbar{display:none}
+  .p-home #articles .post{flex:0 0 78%;min-width:0;scroll-snap-align:start}
+}
+
+/* 10. l'appel final, sur le fond peint, le titre à l'encre */
+.cta-peint{background:#E9D7BF;color:var(--ink)}
+.cta-peint .h-xl{color:var(--ink)}
+.cta-peint .h-xl em{color:var(--o-txt)}
+.cta-peint .big-tel{color:var(--ink)}
+.cta-peint .cta-p,.cta-peint .cta-sub{color:var(--g2)}

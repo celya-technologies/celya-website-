@@ -1,6 +1,8 @@
 /* Les composants du lot « refonte premium » : chacun écrit une fois, appelé
  * par les gabarits. Les téléphones restent aux couleurs Celya : on ne
- * reproduit l'interface ni de WhatsApp, ni de Google. */
+ * reproduit l'interface ni de WhatsApp, ni de Google. Seule exception, datée :
+ * les accueils (décision de Bora du 28/11/2026), dont les iPhone et l'écran
+ * WhatsApp vivent dans components/accueil.mjs. */
 import { ico, cVoice } from './icons.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -244,14 +246,18 @@ export function priceNote(c) {
 
 /** anchors (page prix seulement, 28/11/2026) : chaque carte porte l'id de sa
  *  formule (#formule-<id>), la cible de l'"url" de son Offer dans le JSON-LD */
-export function priceCards(c, { swipe = false, anchors = false } = {}) {
+/** chips (accueils, 28/11/2026) : sous 720 px, au-dessus du carrousel, une puce
+ *  par formule (lue dans data/offre.json) qui mène à sa carte et suit celle qui
+ *  est visible (celya.js) ; elles remplacent les trois points */
+export function priceCards(c, { swipe = false, anchors = false, chips = false } = {}) {
   const { t, offre, lang } = c;
   /* swipe (pages d'atterrissage, 23/11/2026) : sous 720 px, un carrousel
    * horizontal, une carte par écran, scroll-snap, la carte recommandée au
    * centre au départ (celya.js), les cartes voisines qui dépassent et trois
    * points dessous pour dire qu'on peut balayer ; au-dessus, rien ne change */
-  const dots = swipe ? `<p class="pc-dots" aria-hidden="true">${offre.formules.map((f) => `<i${f.recommandee ? ' class="on"' : ''}></i>`).join('')}</p>` : '';
-  return `<div class="prices${swipe ? ' prices-swipe' : ''}">${offre.formules.map((f) => `<article class="pc${f.recommandee ? ' pc-ink' : ''}"${anchors ? ` id="${ancre(f)}"` : ''}>
+  const pills = chips ? `<div class="pc-chips" role="group" aria-label="${t.home.price_chips}">${offre.formules.map((f, i) => `<button type="button" data-i="${i}"${i ? '' : ' class="on"'}>${f.nom[lang]} · ${eur(f.prix_ht, lang)}</button>`).join('')}</div>` : '';
+  const dots = swipe && !chips ? `<p class="pc-dots" aria-hidden="true">${offre.formules.map((f) => `<i${f.recommandee ? ' class="on"' : ''}></i>`).join('')}</p>` : '';
+  return `${pills}<div class="prices${swipe ? ' prices-swipe' : ''}"${chips ? ' data-chips' : ''}>${offre.formules.map((f) => `<article class="pc${f.recommandee ? ' pc-ink' : ''}"${anchors ? ` id="${ancre(f)}"` : ''}>
 <p class="pc-top"><span class="label">${f.nom[lang]}</span>${f.recommandee ? `<span class="pc-reco">${t.price_reco}</span>` : ''}</p>
 <p class="pc-price"><b>${eur(f.prix_ht, lang)}</b><span>${t.price_per}</span></p>
 <p class="pc-min">${num(f.minutes, lang)} ${t.price_minutes}</p>
@@ -273,13 +279,13 @@ export function priceGo(c, { demoHref = '', demoLabel = '' } = {}) {
 /** h2 : true = titre du composant (« Dès … HT par mois », price_h2) ; ou HTML d'un H2 existant */
 /** demoHref / demoLabel : cible et libellé du bouton « Demander une démo » (pages d'atterrissage :
  *  « #lp » et « Être rappelé pour une démo », le bouton du formulaire de la page : une action, un nom) */
-export function prices(c, { h2 = true, intro = '', id = '', demoHref = '', demoLabel = '', swipe = false } = {}) {
+export function prices(c, { h2 = true, intro = '', id = '', cls = '', demoHref = '', demoLabel = '', swipe = false, chips = false } = {}) {
   const { t } = c;
   const title = h2 === true ? H(2, t.price_h2) : h2;
-  return `<section class="sec bg-cream"${id ? ` id="${id}"` : ''}><div class="w">
+  return `<section class="sec bg-cream${cls ? ' ' + cls : ''}"${id ? ` id="${id}"` : ''}><div class="w">
 <div class="price-head">${title}${priceGo(c, { demoHref, demoLabel })}</div>
 ${intro ? `<div class="prose price-intro">${intro}</div>` : ''}
-${priceCards(c, { swipe })}
+${priceCards(c, { swipe, chips })}
 <p class="note">${priceNote(c)}</p>
 </div></section>`;
 }
@@ -349,7 +355,7 @@ export function intro2(c, block, cls = '') {
 /** Le fichier le plus fin disponible : -1080 s'il existe, sinon -720.
  *  Déposer hero-ordinateur-1080.mp4 dans assets/hero/ et relancer le
  *  générateur suffit : aucun code à toucher. */
-function heroFile(kind) {
+export function heroFile(kind) {
   for (const q of ['1080', '720']) {
     const rel = `assets/hero/hero-${kind}-${q}.mp4`;
     if (fs.existsSync(path.join(ROOT, rel))) return rel;
@@ -357,23 +363,14 @@ function heroFile(kind) {
   throw new Error(`assets/hero/hero-${kind}-720.mp4 introuvable`);
 }
 
-/** La vidéo de fond, écrite une fois : accueils et pages d'atterrissage.
- *  Source et poster choisis par celya.js (mobile sous 720 px). */
+/** La vidéo de fond des pages d'atterrissage, écrite une fois. Source et
+ *  poster choisis par celya.js (mobile sous 720 px). Les accueils ont leur
+ *  propre héros depuis le 28/11/2026 (heroHome, components/accueil.mjs). */
 export function heroMedia(c) {
   const { root } = c;
   return `<div class="hv-media" aria-hidden="true">
 <video muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src-d="${root}${heroFile('ordinateur')}" data-src-m="${root}${heroFile('mobile')}" data-poster-d="${root}assets/hero/hero-ordinateur-poster.webp" data-poster-m="${root}assets/hero/hero-mobile-poster.webp"></video>
 </div>`;
-}
-
-/** inner : H1 + phrase + boutons ; tag : libellé de l'étiquette */
-export function heroVideo(c, inner, tag) {
-  return `<section class="hv" data-hv>
-${heroMedia(c)}
-<div class="hv-in"><div class="hv-txt">${inner}</div></div>
-<p class="hv-tag"><span class="hv-cbox">${cVoice('hv-c')}</span><span class="hv-lab">${tag}</span></p>
-</section>
-<section class="hv-next"><div class="w"><span class="hv-slot" aria-hidden="true"></span>${badges(c)}</div></section>`;
 }
 
 /* ---------- « Comment ça marche » en quatre étapes (accueils, pages d'atterrissage) ---------- */
@@ -411,7 +408,12 @@ const STEP = 3; /* secondes par étape : 5 × 3 = 15 s */
  * et opacity. --r : le seuil d'apparition de chaque élément dans son étape
  * (-1 : là dès l'arrivée de l'écran, jamais vide). Sous prefers-reduced-motion
  * ou sous 600 px de haut, celya.js n'active rien : la boucle d'avant. */
-export function scene(c, ex, { compact = false, drive = false } = {}) {
+/* frame (accueils, lot du 28/11/2026) : le cadre du téléphone, une fonction
+ * qui reçoit l'écran (en-tête + corps) ; l'iPhone réaliste des accueils, sans
+ * mention « Exemple » (décision 2). Avec un cadre, la liste reçoit sa barre de
+ * cinq segments (nt-prog) : sous 720 px, les étapes défilent en bande au-dessus
+ * du téléphone, en phase avec lui. Sans cadre : la scène d'avant, à l'octet. */
+export function scene(c, ex, { compact = false, drive = false, frame = null } = {}) {
   const { t } = c;
   const sc = t.scene;
   const [cli, jan, moi] = sc.qui;
@@ -433,8 +435,9 @@ export function scene(c, ex, { compact = false, drive = false } = {}) {
 <span class="scn-note scn-in" ${at(3, 1.5)}>${sc.rappel}</span>`);
   const s5 = stage(4, say('me', moi, sc.consigne[0], at(4, 0.2)) + say('her', jan, sc.consigne[1], at(4, 0.9)));
 
-  const phone = `<div class="phone scn-ph" aria-hidden="true">${exTag(c)}<div class="ph-scr"><div class="ph-head"><span class="ph-av">${cVoice('cv-xs', false)}</span><span><b>Janet</b><small>${sc.sous}</small></span></div>
-<div class="ph-body scn-body">${s1}${s2}${s3}${s4}${s5}</div></div></div>`;
+  const screen = `<div class="ph-head"><span class="ph-av">${cVoice('cv-xs', false)}</span><span><b>Janet</b><small>${sc.sous}</small></span></div>
+<div class="ph-body scn-body">${s1}${s2}${s3}${s4}${s5}</div>`;
+  const phone = frame ? frame(screen) : `<div class="phone scn-ph" aria-hidden="true">${exTag(c)}<div class="ph-scr">${screen}</div></div>`;
   /* le téléphone est décoratif (aria-hidden) : les étapes se lisent dans la liste à côté */
 
   if (compact) {
@@ -444,7 +447,7 @@ export function scene(c, ex, { compact = false, drive = false } = {}) {
   if (!drive) {
     return `<section class="sec scn-sec"><div class="w scn" data-anim-root>
 <div class="scn-t"><p class="label">${sc.label}</p>${H(3, sc.h3)}
-${list}</div>
+${list}${frame ? `<p class="nt-prog" aria-hidden="true">${sc.etapes.map(() => '<i></i>').join('')}</p>` : ''}</div>
 ${phone}
 </div></section>`;
   }

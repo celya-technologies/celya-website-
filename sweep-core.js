@@ -302,6 +302,7 @@ function auditInPage(cfg) {
     if (d <= 4) continue;
     if (el.querySelector(MEDIA)) continue;      /* recadrage d'image, pas du texte */
     if (el.closest('.sr')) continue;            /* texte réservé aux lecteurs d'écran (clip 1 px) : masqué exprès */
+    if (el.matches('.p-home .scn-t')) continue; /* accueils (28/11/2026) : la bande des étapes glisse sous ce cadre, une carte à la fois, exprès */
     const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
     if (txt.length < 2) continue;
     res.truncated.push({
@@ -534,6 +535,7 @@ function auditInPage(cfg) {
     if (a.playState !== 'running') continue;
     const isCss = (typeof CSSAnimation !== 'undefined') ? (a instanceof CSSAnimation) : true;
     if (!isCss) continue;                       /* les transitions ne comptent pas */
+    if (a.timeline && typeof DocumentTimeline !== 'undefined' && !(a.timeline instanceof DocumentTimeline)) continue; /* pilotée par le défilement (animation-timeline) : n'avance pas hors écran */
     res.budget.running++;
     const t = a.effect && a.effect.target;
     if (!t || t.nodeType !== 1) continue;

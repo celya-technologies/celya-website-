@@ -62,7 +62,7 @@ for (const rel of rels) {
   const meta = parsePage(fs.readFileSync(path.join(SRC, rel), 'utf8'), rel).meta;
   const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-  const n = (main.match(/data-anim-root/g) || []).length;
+  const n = (main.match(/data-anim-root(?!=)/g) || []).length; /* la carte du héros des accueils (data-anim-root="any", 28/11/2026) n'est pas une scène */
   const L = meta.layout;
   const want = ['accueil', 'metier', 'lp', 'article'].includes(L) ? 1 : 0;
   count[L] = (count[L] || 0) + n;
@@ -92,7 +92,9 @@ for (const rel of rels) {
   const ex = (metier && data.metiers[metier][meta.lang].scene) || t.scene.generique;
   const txt = dec(sc);
   ok(!/<h2/i.test(sc), `${rel} : aucun H2 dans la scène`);
-  ok(txt.includes(`<span class="ex-tag">${t.example}</span>`), `${rel} : mention « ${t.example} » visible`);
+  /* accueils : plus de mention « Exemple » (décision de Bora du 28/11/2026), le téléphone est un iPhone */
+  if (L === 'accueil') ok(!txt.includes('ex-tag') && /class="iph phone scn-ph"/.test(sc), `${rel} : iPhone, sans mention « ${t.example} » (28/11/2026)`);
+  else ok(txt.includes(`<span class="ex-tag">${t.example}</span>`), `${rel} : mention « ${t.example} » visible`);
   ok((sc.match(/class="scn-st"/g) || []).length === 5, `${rel} : cinq étapes`);
   ok(txt.includes(t.scene.jour) && txt.includes(t.scene.jour_court), `${rel} : exemple du jeudi 19 novembre`);
   ok([ex.appel[0], ex.appel[1], ex.confirmation, ex.motif, ...t.scene.consigne].every((x) => txt.includes(dec(x))), `${rel} : textes ${metier || 'génériques'} (${meta.lang})`);
@@ -124,8 +126,9 @@ const KF = new Set(['scn', 'scn-in', 'scn-slide', 'scn-hi']);
 /* les contrôles d'animation : un accueil FR et EN, une page métier, deux pages d'atterrissage, un article */
 const ANIM = new Set(['index.html', 'en/index.html', 'garages.html', runtime.find((r) => r.L === 'article').rel]);
 const anims = () => {
-  const r = document.querySelector('[data-anim-root]');
-  return r.getAnimations({ subtree: true }).map((a) => ({ name: a.animationName, state: a.playState, t: a.currentTime, d: a.effect.getTiming().duration }));
+  const r = document.querySelector('[data-anim-root=""]');
+  /* l'iPhone des accueils se redresse au défilement (animation-timeline, 28/11/2026) : hors de la boucle de 15 s */
+  return r.getAnimations({ subtree: true }).filter((a) => a.timeline instanceof DocumentTimeline).map((a) => ({ name: a.animationName, state: a.playState, t: a.currentTime, d: a.effect.getTiming().duration }));
 };
 for (const [w, h] of [[1440, 900], [360, 640]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });
@@ -142,7 +145,7 @@ for (const [w, h] of [[1440, 900], [360, 640]]) {
     ok(fit === 0, `${rel} @${w} : chaque étape tient dans l'écran du téléphone`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth === innerWidth), `${rel} @${w} : rien ne dépasse`);
     if (w === 1440 && ANIM.has(rel)) {
-      await p.evaluate(() => document.querySelector('[data-anim-root]').scrollIntoView({ block: 'center' }));
+      await p.evaluate(() => document.querySelector('[data-anim-root=""]').scrollIntoView({ block: 'center' }));
       await p.waitForTimeout(700);
       let a = await p.evaluate(anims);
       const spread = (xs) => Math.max(...xs.map((x) => x.t)) - Math.min(...xs.map((x) => x.t));
@@ -153,11 +156,11 @@ for (const [w, h] of [[1440, 900], [360, 640]]) {
       a = await p.evaluate(anims);
       ok(a.every((x) => x.state === 'paused'), `${rel} : hors écran, toutes en pause (${a.filter((x) => x.state !== 'paused').length} en marche)`);
       /* téléphone coupé par le bas de l'écran : la scène attend d'être entière */
-      await p.evaluate(() => { const b = document.querySelector('[data-anim-root] .phone').getBoundingClientRect(); scrollTo({ top: b.top + scrollY - innerHeight + 200, behavior: 'instant' }); });
+      await p.evaluate(() => { const b = document.querySelector('[data-anim-root=""] .phone').getBoundingClientRect(); scrollTo({ top: b.top + scrollY - innerHeight + 200, behavior: 'instant' }); });
       await p.waitForTimeout(600);
       a = await p.evaluate(anims);
       ok(a.every((x) => x.state === 'paused'), `${rel} : téléphone à moitié visible, toujours en pause (${a.filter((x) => x.state !== 'paused').length} en marche)`);
-      await p.evaluate(() => document.querySelector('[data-anim-root]').scrollIntoView({ block: 'center' }));
+      await p.evaluate(() => document.querySelector('[data-anim-root=""]').scrollIntoView({ block: 'center' }));
       await p.waitForTimeout(600);
       a = await p.evaluate(anims);
       ok(a.every((x) => x.state === 'running') && spread(a) < 50, `${rel} : au retour, reprises et toujours en phase (écart ${spread(a).toFixed(0)} ms)`);
@@ -174,15 +177,16 @@ for (const [w, h] of [[1440, 900], [360, 640]]) {
     const p = await ctx.newPage();
     await p.goto(base + rel, { waitUntil: 'load' });
     const r = await p.evaluate(() => {
-      const root = document.querySelector('[data-anim-root]');
+      const root = document.querySelector('[data-anim-root=""]');
       const st = [...root.querySelectorAll('.scn-st')];
       const box = st.map((s) => s.getBoundingClientRect());
       const vis = [...root.querySelectorAll('.scn-st, .scn-st *')].every((e) => getComputedStyle(e).opacity === '1' && getComputedStyle(e).visibility !== 'hidden');
-      return { n: root.getAnimations({ subtree: true }).length, vis, stacked: box.every((b, i) => i === 0 || b.top >= box[i - 1].bottom - 0.5), tag: getComputedStyle(root.querySelector('.ex-tag')).display !== 'none' };
+      const ex = root.querySelector('.ex-tag');
+      return { n: root.getAnimations({ subtree: true }).length, vis, stacked: box.every((b, i) => i === 0 || b.top >= box[i - 1].bottom - 0.5), tag: /(^|\/)index\.html$/.test(location.pathname) || location.pathname.endsWith('/') ? !ex : !!ex && getComputedStyle(ex).display !== 'none' };
     });
     ok(r.n === 0, `${rel} (mouvement réduit) : aucune animation (${r.n})`);
     if (/lp\//.test(rel)) ok(await p.evaluate(() => !document.querySelector('.scn-on') && getComputedStyle(document.querySelector('.scn-pin')).position === 'static' && !document.querySelector('[data-scn-drive]').style.cssText), `${rel} (mouvement réduit) : la scène ne suit pas le doigt (rien de fixé, aucune variable)`);
-    ok(r.vis && r.stacked && r.tag, `${rel} (mouvement réduit) : état final fixe, cinq étapes visibles et empilées, « Exemple » affiché`);
+    ok(r.vis && r.stacked && r.tag, `${rel} (mouvement réduit) : état final fixe, cinq étapes visibles et empilées, « Exemple » affiché (accueils : aucun, 28/11/2026)`);
     await p.close();
   }
   await ctx.close();
@@ -241,9 +245,9 @@ for (const [w, h] of [[1440, 900], [360, 640]]) {
     await ctx.addInitScript(() => { try { localStorage.setItem('celya-consent', 'denied'); } catch (e) {} });
     const p = await ctx.newPage();
     await p.goto(base + 'lp/garages.html', { waitUntil: 'load' });
-    await p.evaluate(() => document.querySelector('[data-anim-root] .phone').scrollIntoView({ block: 'center' }));
+    await p.evaluate(() => document.querySelector('[data-anim-root=""] .phone').scrollIntoView({ block: 'center' }));
     await p.waitForTimeout(700);
-    const r = await p.evaluate(() => ({ on: !!document.querySelector('.scn-on'), pin: getComputedStyle(document.querySelector('.scn-pin')).position, n: document.querySelector('[data-anim-root]').getAnimations({ subtree: true }).filter((a) => a.effect.getTiming().duration === 15000).length }));
+    const r = await p.evaluate(() => ({ on: !!document.querySelector('.scn-on'), pin: getComputedStyle(document.querySelector('.scn-pin')).position, n: document.querySelector('[data-anim-root=""]').getAnimations({ subtree: true }).filter((a) => a.effect.getTiming().duration === 15000).length }));
     ok(!r.on && r.pin === 'static' && r.n > 10, `lp/garages.html @${w}×${h} : sous 600 px de haut, la scène d'avant (boucle de 15 s, ${r.n} animations, rien de fixé)`);
     await ctx.close();
   }
