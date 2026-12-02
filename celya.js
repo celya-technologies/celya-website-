@@ -111,10 +111,11 @@
      2. prefers-reduced-motion : poster seul, aucune lecture ;
      3. hors écran : pause (.anim-off), reprise au retour.
      Aucun effet au défilement : celui des accueils (15/11/2026) a disparu avec
-     leur ancien héros le 28/11/2026. */
+     leur ancien héros le 28/11/2026. Les pages garages (02/12/2026) ont la
+     photo du métier à la place de la vidéo : rien à faire ici. */
   (function(){
     var hero=document.querySelector('[data-hv]');if(!hero)return;
-    var v=hero.querySelector('video');
+    var v=hero.querySelector('video');if(!v)return;
     var mob=innerWidth<720;
     v.poster=v.getAttribute(mob?'data-poster-m':'data-poster-d');
     if(REDUCE){v.removeAttribute('autoplay');v.pause();return;}

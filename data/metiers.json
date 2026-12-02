@@ -1,5 +1,5 @@
 {
-  "_doc": "Textes propres à chaque métier (ruban, cases, agenda, confirmation, visuels des cartes). Partie fr extraite des maquettes par _src/tools/extraire_metiers.py ; parties nl/en traduites pour le lot du 16/11/2026 (cartes : H2 des pages NL et EN, relues contre docs/vocabulaire-be.md). « video » : null tant qu'aucune source n'existe : le composant montre alors la photo seule, sans bouton lecture. « scene » : la scène « Un appel, de bout en bout » (lot conversion du 16/11/2026), exemple daté du jeudi 19 novembre ; le jeu générique vit dans data/i18n.json (scene.generique). « accueil » (lot du 28/11/2026) : la carte du métier dans la bande des métiers des trois accueils, trois capacités par langue ; en anglais, pour les métiers sans page EN, le nom et la phrase de la carte (sans lien).",
+  "_doc": "Textes propres à chaque métier (ruban, cases, agenda, confirmation, visuels des cartes). Partie fr extraite des maquettes par _src/tools/extraire_metiers.py ; parties nl/en traduites pour le lot du 16/11/2026 (cartes : H2 des pages NL et EN, relues contre docs/vocabulaire-be.md). « video » : null tant qu'aucune source n'existe : le composant montre alors la photo seule, sans bouton lecture. « scene » : la scène « Un appel, de bout en bout » (lot conversion du 16/11/2026), exemple au lendemain (« demain » : plus de date figée depuis le 02/12/2026) ; le jeu générique vit dans data/i18n.json (scene.generique). « accueil » (lot du 28/11/2026) : la carte du métier dans la bande des métiers des trois accueils, trois capacités par langue ; en anglais, pour les métiers sans page EN, le nom et la phrase de la carte (sans lien).",
   "garages": {
     "pages": {
       "fr": "garages.html",
@@ -97,16 +97,16 @@
         "initiales": "GM",
         "entreprise": "Garage Martin",
         "message": "Bonjour M. Peeters, votre rendez-vous est enregistré.",
-        "quand": "Jeudi 19 novembre · 10h00",
+        "quand": "Demain · 10h00",
         "quoi": "Entretien + pneus hiver",
         "ou": "Garage Martin, Waterloo",
-        "reponse": "Merci, c'est confirmé. À jeudi !",
-        "chip": "Jeudi 19 nov. · 10h00"
+        "reponse": "Merci, c'est confirmé. À demain !",
+        "chip": "Demain · 10h00"
       },
       "scene": {
         "appel": [
           "Bonjour, ma voiture fait un bruit au freinage.",
-          "Je peux vous proposer jeudi 19 novembre à 10 h.",
+          "Je peux vous proposer demain à 10 h.",
           "Parfait."
         ],
         "heures": [
@@ -130,10 +130,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 10:00"
+            "Demain · 10:00"
           ]
         ],
-        "confirmation": "Bonjour M. Peeters, votre rendez-vous au Garage Martin est enregistré : jeudi 19 novembre à 10:00."
+        "confirmation": "Bonjour M. Peeters, votre rendez-vous au Garage Martin est enregistré : demain à 10:00."
       }
     },
     "nl": {
@@ -171,17 +171,17 @@
         "initiales": "GM",
         "entreprise": "Garage Martin",
         "message": "Goedendag dhr. Peeters, uw afspraak is genoteerd.",
-        "quand": "Donderdag 19 november · 10.00 u",
+        "quand": "Morgen · 10.00 u",
         "quoi": "Onderhoud + winterbanden",
         "ou": "Garage Martin, Waterloo",
-        "reponse": "Bedankt, bevestigd. Tot donderdag!",
-        "chip": "Do 19 nov. · 10.00 u"
+        "reponse": "Bedankt, bevestigd. Tot morgen!",
+        "chip": "Morgen · 10.00 u"
       },
       "cartes": [],
       "scene": {
         "appel": [
           "Goedendag, mijn wagen maakt lawaai bij het remmen.",
-          "Ik kan u donderdag 19 november om 10 uur voorstellen.",
+          "Ik kan u morgen om 10 uur voorstellen.",
           "Perfect."
         ],
         "heures": [
@@ -205,10 +205,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 10.00 u"
+            "Morgen · 10.00 u"
           ]
         ],
-        "confirmation": "Goedendag dhr. Peeters, uw afspraak bij Garage Martin is genoteerd: donderdag 19 november om 10.00 u."
+        "confirmation": "Goedendag dhr. Peeters, uw afspraak bij Garage Martin is genoteerd: morgen om 10.00 u."
       }
     },
     "en": {
@@ -246,11 +246,11 @@
         "initiales": "GM",
         "entreprise": "Garage Martin",
         "message": "Hello Mr Peeters, your appointment is booked.",
-        "quand": "Thursday 19 November · 10:00",
+        "quand": "Tomorrow · 10:00",
         "quoi": "Service + winter tyres",
         "ou": "Garage Martin, Waterloo",
-        "reponse": "Thanks, that's confirmed. See you Thursday!",
-        "chip": "Thu 19 Nov · 10:00"
+        "reponse": "Thanks, that's confirmed. See you tomorrow!",
+        "chip": "Tomorrow · 10:00"
       },
       "cartes": [
         {
@@ -278,7 +278,7 @@
       "scene": {
         "appel": [
           "Hello, my car makes a noise when I brake.",
-          "I can offer you Thursday 19 November at 10 am.",
+          "I can offer you tomorrow at 10 am.",
           "Perfect."
         ],
         "heures": [
@@ -302,10 +302,10 @@
           ],
           [
             "Slot",
-            "Thu 19 Nov · 10:00"
+            "Tomorrow · 10:00"
           ]
         ],
-        "confirmation": "Hello Mr Peeters, your appointment at Garage Martin is booked: Thursday 19 November at 10:00."
+        "confirmation": "Hello Mr Peeters, your appointment at Garage Martin is booked: tomorrow at 10:00."
       }
     }
   },
@@ -407,16 +407,16 @@
         "initiales": "BP",
         "entreprise": "Brasserie du Parc",
         "message": "Bonsoir Mme Dubois, votre réservation est enregistrée.",
-        "quand": "Samedi 21 novembre · 19h45",
+        "quand": "Demain · 19h45",
         "quoi": "Table pour 4 · une poussette",
         "ou": "Brasserie du Parc, Ixelles",
-        "reponse": "Merci, c'est confirmé. À samedi !",
-        "chip": "Samedi 21 nov. · 19h45"
+        "reponse": "Merci, c'est confirmé. À demain !",
+        "chip": "Demain · 19h45"
       },
       "scene": {
         "appel": [
-          "Bonsoir, vous auriez une table pour quatre jeudi soir ?",
-          "Je peux vous proposer jeudi 19 novembre à 19 h 30.",
+          "Bonsoir, vous auriez une table pour quatre demain soir ?",
+          "Je peux vous proposer demain à 19 h 30.",
           "Parfait."
         ],
         "heures": [
@@ -436,10 +436,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 19:30"
+            "Demain · 19:30"
           ]
         ],
-        "confirmation": "Bonsoir Mme Dubois, votre réservation à la Brasserie du Parc est enregistrée : jeudi 19 novembre à 19:30."
+        "confirmation": "Bonsoir Mme Dubois, votre réservation à la Brasserie du Parc est enregistrée : demain à 19:30."
       }
     },
     "nl": {
@@ -478,17 +478,17 @@
         "initiales": "BP",
         "entreprise": "Brasserie du Parc",
         "message": "Goedenavond mevr. Dubois, uw reservatie is genoteerd.",
-        "quand": "Zaterdag 21 november · 19.45 u",
+        "quand": "Morgen · 19.45 u",
         "quoi": "Tafel voor 4 · een kinderwagen",
         "ou": "Brasserie du Parc, Elsene",
-        "reponse": "Bedankt, bevestigd. Tot zaterdag!",
-        "chip": "Za 21 nov. · 19.45 u"
+        "reponse": "Bedankt, bevestigd. Tot morgen!",
+        "chip": "Morgen · 19.45 u"
       },
       "cartes": [],
       "scene": {
         "appel": [
-          "Goedenavond, hebt u een tafel voor vier op donderdagavond?",
-          "Ik kan u donderdag 19 november om 19.30 u voorstellen.",
+          "Goedenavond, hebt u morgenavond een tafel voor vier?",
+          "Ik kan u morgen om 19.30 u voorstellen.",
           "Perfect."
         ],
         "heures": [
@@ -508,10 +508,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 19.30 u"
+            "Morgen · 19.30 u"
           ]
         ],
-        "confirmation": "Goedenavond mevr. Dubois, uw reservatie bij Brasserie du Parc is genoteerd: donderdag 19 november om 19.30 u."
+        "confirmation": "Goedenavond mevr. Dubois, uw reservatie bij Brasserie du Parc is genoteerd: morgen om 19.30 u."
       }
     },
     "en": {
@@ -550,11 +550,11 @@
         "initiales": "BP",
         "entreprise": "Brasserie du Parc",
         "message": "Good evening Mrs Dubois, your booking is confirmed.",
-        "quand": "Saturday 21 November · 19:45",
+        "quand": "Tomorrow · 19:45",
         "quoi": "Table for 4 · one pushchair",
         "ou": "Brasserie du Parc, Ixelles",
-        "reponse": "Thanks, that's confirmed. See you Saturday!",
-        "chip": "Sat 21 Nov · 19:45"
+        "reponse": "Thanks, that's confirmed. See you tomorrow!",
+        "chip": "Tomorrow · 19:45"
       },
       "cartes": [
         {
@@ -575,8 +575,8 @@
       ],
       "scene": {
         "appel": [
-          "Good evening, do you have a table for four on Thursday evening?",
-          "I can offer you Thursday 19 November at 7:30 pm.",
+          "Good evening, do you have a table for four tomorrow evening?",
+          "I can offer you tomorrow at 7:30 pm.",
           "Perfect."
         ],
         "heures": [
@@ -596,10 +596,10 @@
           ],
           [
             "Slot",
-            "Thu 19 Nov · 19:30"
+            "Tomorrow · 19:30"
           ]
         ],
-        "confirmation": "Good evening Mrs Dubois, your table at Brasserie du Parc is booked: Thursday 19 November at 19:30."
+        "confirmation": "Good evening Mrs Dubois, your table at Brasserie du Parc is booked: tomorrow at 19:30."
       }
     }
   },
@@ -709,16 +709,16 @@
         "initiales": "CP",
         "entreprise": "Cabinet du Parc",
         "message": "Bonjour Mme Claes, votre rendez-vous est enregistré.",
-        "quand": "Mardi 17 novembre · 9h20",
+        "quand": "Demain · 9h20",
         "quoi": "Dr Lambert · consultation",
         "ou": "Cabinet du Parc, Etterbeek",
-        "reponse": "Merci, c'est confirmé. À mardi !",
-        "chip": "Mardi 17 nov. · 9h20"
+        "reponse": "Merci, c'est confirmé. À demain !",
+        "chip": "Demain · 9h20"
       },
       "scene": {
         "appel": [
           "Bonjour, je voudrais un rendez-vous avec le docteur Lambert pour un renouvellement d'ordonnance.",
-          "Je peux vous proposer jeudi 19 novembre à 9 h 20.",
+          "Je peux vous proposer demain à 9 h 20.",
           "Parfait."
         ],
         "heures": [
@@ -738,10 +738,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 9:20"
+            "Demain · 9:20"
           ]
         ],
-        "confirmation": "Bonjour Mme Claes, votre rendez-vous au Cabinet du Parc est enregistré : jeudi 19 novembre à 9:20."
+        "confirmation": "Bonjour Mme Claes, votre rendez-vous au Cabinet du Parc est enregistré : demain à 9:20."
       }
     },
     "nl": {
@@ -779,17 +779,17 @@
         "initiales": "CP",
         "entreprise": "Cabinet du Parc",
         "message": "Goedendag mevr. Claes, uw afspraak is genoteerd.",
-        "quand": "Dinsdag 17 november · 9.20 u",
+        "quand": "Morgen · 9.20 u",
         "quoi": "Dr. Lambert · consultatie",
         "ou": "Cabinet du Parc, Etterbeek",
-        "reponse": "Bedankt, bevestigd. Tot dinsdag!",
-        "chip": "Di 17 nov. · 9.20 u"
+        "reponse": "Bedankt, bevestigd. Tot morgen!",
+        "chip": "Morgen · 9.20 u"
       },
       "cartes": [],
       "scene": {
         "appel": [
           "Goedendag, ik had graag een afspraak bij dokter Lambert voor een nieuw voorschrift.",
-          "Ik kan u donderdag 19 november om 9.20 u voorstellen.",
+          "Ik kan u morgen om 9.20 u voorstellen.",
           "Perfect."
         ],
         "heures": [
@@ -809,10 +809,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 9.20 u"
+            "Morgen · 9.20 u"
           ]
         ],
-        "confirmation": "Goedendag mevr. Claes, uw afspraak bij Cabinet du Parc is genoteerd: donderdag 19 november om 9.20 u."
+        "confirmation": "Goedendag mevr. Claes, uw afspraak bij Cabinet du Parc is genoteerd: morgen om 9.20 u."
       }
     },
     "en": {
@@ -850,11 +850,11 @@
         "initiales": "CP",
         "entreprise": "Cabinet du Parc",
         "message": "Hello Mrs Claes, your appointment is booked.",
-        "quand": "Tuesday 17 November · 9:20",
+        "quand": "Tomorrow · 9:20",
         "quoi": "Dr Lambert · consultation",
         "ou": "Cabinet du Parc, Etterbeek",
-        "reponse": "Thanks, that's confirmed. See you Tuesday!",
-        "chip": "Tue 17 Nov · 9:20"
+        "reponse": "Thanks, that's confirmed. See you tomorrow!",
+        "chip": "Tomorrow · 9:20"
       },
       "cartes": [
         {
@@ -879,7 +879,7 @@
       "scene": {
         "appel": [
           "Hello, I'd like an appointment with Dr Lambert to renew a prescription.",
-          "I can offer you Thursday 19 November at 9:20 am.",
+          "I can offer you tomorrow at 9:20 am.",
           "Perfect."
         ],
         "heures": [
@@ -899,10 +899,10 @@
           ],
           [
             "Slot",
-            "Thu 19 Nov · 9:20"
+            "Tomorrow · 9:20"
           ]
         ],
-        "confirmation": "Hello Mrs Claes, your appointment at Cabinet du Parc is booked: Thursday 19 November at 9:20."
+        "confirmation": "Hello Mrs Claes, your appointment at Cabinet du Parc is booked: tomorrow at 9:20."
       }
     }
   },
@@ -1014,7 +1014,7 @@
       "scene": {
         "appel": [
           "Bonjour, je voudrais faire vacciner ma chienne, Lola.",
-          "Je peux vous proposer jeudi 19 novembre à 17 h 30.",
+          "Je peux vous proposer demain à 17 h 30.",
           "Parfait."
         ],
         "heures": [
@@ -1038,10 +1038,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 17:30"
+            "Demain · 17:30"
           ]
         ],
-        "confirmation": "Bonjour M. Janssens, la consultation de Lola à la Clinique des Étangs est enregistrée : jeudi 19 novembre à 17:30."
+        "confirmation": "Bonjour M. Janssens, la consultation de Lola à la Clinique des Étangs est enregistrée : demain à 17:30."
       }
     },
     "nl": {
@@ -1109,7 +1109,7 @@
       "scene": {
         "appel": [
           "Goedendag, ik zou mijn hond Lola willen laten vaccineren.",
-          "Ik kan u donderdag 19 november om 17.30 u voorstellen.",
+          "Ik kan u morgen om 17.30 u voorstellen.",
           "Perfect."
         ],
         "heures": [
@@ -1133,10 +1133,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 17.30 u"
+            "Morgen · 17.30 u"
           ]
         ],
-        "confirmation": "Goedendag dhr. Janssens, de consultatie van Lola bij Clinique des Étangs is genoteerd: donderdag 19 november om 17.30 u."
+        "confirmation": "Goedendag dhr. Janssens, de consultatie van Lola bij Clinique des Étangs is genoteerd: morgen om 17.30 u."
       }
     }
   },
@@ -1228,16 +1228,16 @@
         "initiales": "AD",
         "entreprise": "Atelier Delvaux",
         "message": "Bonjour Mme Lambert, votre rendez-vous est enregistré.",
-        "quand": "Jeudi 19 novembre · 14h00",
+        "quand": "Demain · 14h00",
         "quoi": "Visite pour devis salle de bain",
         "ou": "Chez vous, Namur",
-        "reponse": "Merci, c'est confirmé. À jeudi !",
-        "chip": "Jeudi 19 nov. · 14h00"
+        "reponse": "Merci, c'est confirmé. À demain !",
+        "chip": "Demain · 14h00"
       },
       "scene": {
         "appel": [
           "Bonjour, j'aurais voulu un devis pour refaire une salle de bain.",
-          "Thomas peut passer jeudi 19 novembre à 14 h.",
+          "Thomas peut passer demain à 14 h.",
           "Parfait."
         ],
         "heures": [
@@ -1261,10 +1261,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 14:00"
+            "Demain · 14:00"
           ]
         ],
-        "confirmation": "Bonjour Mme Lambert, la visite de l'Atelier Delvaux est enregistrée : jeudi 19 novembre à 14:00."
+        "confirmation": "Bonjour Mme Lambert, la visite de l'Atelier Delvaux est enregistrée : demain à 14:00."
       }
     },
     "nl": {
@@ -1302,17 +1302,17 @@
         "initiales": "AD",
         "entreprise": "Atelier Delvaux",
         "message": "Goedendag mevr. Lambert, uw afspraak is genoteerd.",
-        "quand": "Donderdag 19 november · 14.00 u",
+        "quand": "Morgen · 14.00 u",
         "quoi": "Plaatsbezoek voor offerte badkamer",
         "ou": "Bij u thuis, Namen",
-        "reponse": "Bedankt, bevestigd. Tot donderdag!",
-        "chip": "Do 19 nov. · 14.00 u"
+        "reponse": "Bedankt, bevestigd. Tot morgen!",
+        "chip": "Morgen · 14.00 u"
       },
       "cartes": [],
       "scene": {
         "appel": [
           "Goedendag, ik had graag een offerte om mijn badkamer te vernieuwen.",
-          "Thomas kan donderdag 19 november om 14 uur langskomen.",
+          "Thomas kan morgen om 14 uur langskomen.",
           "Perfect."
         ],
         "heures": [
@@ -1336,10 +1336,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 14.00 u"
+            "Morgen · 14.00 u"
           ]
         ],
-        "confirmation": "Goedendag mevr. Lambert, het bezoek van Atelier Delvaux is genoteerd: donderdag 19 november om 14.00 u."
+        "confirmation": "Goedendag mevr. Lambert, het bezoek van Atelier Delvaux is genoteerd: morgen om 14.00 u."
       }
     },
     "en": {
@@ -1377,11 +1377,11 @@
         "initiales": "AD",
         "entreprise": "Atelier Delvaux",
         "message": "Hello Mrs Lambert, your appointment is booked.",
-        "quand": "Thursday 19 November · 14:00",
+        "quand": "Tomorrow · 14:00",
         "quoi": "Visit for a bathroom quote",
         "ou": "At your home, Namur",
-        "reponse": "Thanks, that's confirmed. See you Thursday!",
-        "chip": "Thu 19 Nov · 14:00"
+        "reponse": "Thanks, that's confirmed. See you tomorrow!",
+        "chip": "Tomorrow · 14:00"
       },
       "cartes": [
         {
@@ -1399,7 +1399,7 @@
       "scene": {
         "appel": [
           "Hello, I'd like a quote to redo a bathroom.",
-          "Thomas can come by on Thursday 19 November at 2 pm.",
+          "Thomas can come by tomorrow at 2 pm.",
           "Perfect."
         ],
         "heures": [
@@ -1423,10 +1423,10 @@
           ],
           [
             "Slot",
-            "Thu 19 Nov · 14:00"
+            "Tomorrow · 14:00"
           ]
         ],
-        "confirmation": "Hello Mrs Lambert, the visit from Atelier Delvaux is booked: Thursday 19 November at 14:00."
+        "confirmation": "Hello Mrs Lambert, the visit from Atelier Delvaux is booked: tomorrow at 14:00."
       }
     }
   },
@@ -1526,16 +1526,16 @@
         "initiales": "SL",
         "entreprise": "Sanitaire Lemaire",
         "message": "Bonjour M. Willems, votre intervention est enregistrée.",
-        "quand": "Vendredi 20 novembre · 8h30",
+        "quand": "Demain · 8h30",
         "quoi": "Remplacement mitigeur cuisine",
         "ou": "Rue des Tanneurs 14, 3e étage",
-        "reponse": "Merci, c'est confirmé. À vendredi !",
-        "chip": "Vendredi 20 nov. · 8h30"
+        "reponse": "Merci, c'est confirmé. À demain !",
+        "chip": "Demain · 8h30"
       },
       "scene": {
         "appel": [
           "Bonjour, je voudrais faire remplacer le mitigeur de ma cuisine.",
-          "Je peux vous proposer jeudi 19 novembre à 8 h 30.",
+          "Je peux vous proposer demain à 8 h 30.",
           "Parfait."
         ],
         "heures": [
@@ -1559,10 +1559,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 8:30"
+            "Demain · 8:30"
           ]
         ],
-        "confirmation": "Bonjour M. Willems, votre intervention avec Sanitaire Lemaire est enregistrée : jeudi 19 novembre à 8:30."
+        "confirmation": "Bonjour M. Willems, votre intervention avec Sanitaire Lemaire est enregistrée : demain à 8:30."
       }
     },
     "nl": {
@@ -1600,11 +1600,11 @@
         "initiales": "SL",
         "entreprise": "Sanitaire Lemaire",
         "message": "Goedendag dhr. Willems, uw interventie is genoteerd.",
-        "quand": "Vrijdag 20 november · 8.30 u",
+        "quand": "Morgen · 8.30 u",
         "quoi": "Vervanging mengkraan keuken",
         "ou": "Huidevettersstraat 14, 3e verdieping",
-        "reponse": "Bedankt, bevestigd. Tot vrijdag!",
-        "chip": "Vr 20 nov. · 8.30 u"
+        "reponse": "Bedankt, bevestigd. Tot morgen!",
+        "chip": "Morgen · 8.30 u"
       },
       "cartes": [
         {
@@ -1629,7 +1629,7 @@
       "scene": {
         "appel": [
           "Goedendag, ik zou de mengkraan in mijn keuken willen laten vervangen.",
-          "Ik kan u donderdag 19 november om 8.30 u voorstellen.",
+          "Ik kan u morgen om 8.30 u voorstellen.",
           "Perfect."
         ],
         "heures": [
@@ -1653,10 +1653,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 8.30 u"
+            "Morgen · 8.30 u"
           ]
         ],
-        "confirmation": "Goedendag dhr. Willems, uw interventie met Sanitaire Lemaire is genoteerd: donderdag 19 november om 8.30 u."
+        "confirmation": "Goedendag dhr. Willems, uw interventie met Sanitaire Lemaire is genoteerd: morgen om 8.30 u."
       }
     }
   },
@@ -1756,16 +1756,16 @@
         "initiales": "CP",
         "entreprise": "Chauffage Peeters",
         "message": "Bonjour Mme Martens, votre entretien est enregistré.",
-        "quand": "Lundi 23 novembre · 9h00",
+        "quand": "Demain · 9h00",
         "quoi": "Entretien annuel chaudière gaz",
         "ou": "Avenue Brugmann 210",
-        "reponse": "Merci, c'est confirmé. À lundi !",
-        "chip": "Lundi 23 nov. · 9h00"
+        "reponse": "Merci, c'est confirmé. À demain !",
+        "chip": "Demain · 9h00"
       },
       "scene": {
         "appel": [
           "Bonjour, je voudrais l'entretien annuel de ma chaudière.",
-          "Je peux vous proposer jeudi 19 novembre à 9 h.",
+          "Je peux vous proposer demain à 9 h.",
           "Parfait."
         ],
         "heures": [
@@ -1789,10 +1789,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 9:00"
+            "Demain · 9:00"
           ]
         ],
-        "confirmation": "Bonjour Mme Martens, votre entretien avec Chauffage Peeters est enregistré : jeudi 19 novembre à 9:00."
+        "confirmation": "Bonjour Mme Martens, votre entretien avec Chauffage Peeters est enregistré : demain à 9:00."
       }
     },
     "nl": {
@@ -1830,11 +1830,11 @@
         "initiales": "CP",
         "entreprise": "Chauffage Peeters",
         "message": "Goedendag mevr. Martens, uw onderhoud is genoteerd.",
-        "quand": "Maandag 23 november · 9.00 u",
+        "quand": "Morgen · 9.00 u",
         "quoi": "Jaarlijks onderhoud gasketel",
         "ou": "Brugmannlaan 210",
-        "reponse": "Bedankt, bevestigd. Tot maandag!",
-        "chip": "Ma 23 nov. · 9.00 u"
+        "reponse": "Bedankt, bevestigd. Tot morgen!",
+        "chip": "Morgen · 9.00 u"
       },
       "cartes": [
         {
@@ -1856,7 +1856,7 @@
       "scene": {
         "appel": [
           "Goedendag, ik had graag het jaarlijks onderhoud van mijn ketel.",
-          "Ik kan u donderdag 19 november om 9 uur voorstellen.",
+          "Ik kan u morgen om 9 uur voorstellen.",
           "Perfect."
         ],
         "heures": [
@@ -1880,10 +1880,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 9.00 u"
+            "Morgen · 9.00 u"
           ]
         ],
-        "confirmation": "Goedendag mevr. Martens, uw onderhoud met Chauffage Peeters is genoteerd: donderdag 19 november om 9.00 u."
+        "confirmation": "Goedendag mevr. Martens, uw onderhoud met Chauffage Peeters is genoteerd: morgen om 9.00 u."
       }
     }
   },
@@ -1982,16 +1982,16 @@
         "initiales": "ED",
         "entreprise": "Électricité Dumont",
         "message": "Bonjour M. Renard, votre rendez-vous est enregistré.",
-        "quand": "Jeudi 19 novembre · 13h00",
+        "quand": "Demain · 13h00",
         "quoi": "Diagnostic tableau électrique",
         "ou": "Rue de la Station 8, Wavre",
-        "reponse": "Merci, c'est confirmé. À jeudi !",
-        "chip": "Jeudi 19 nov. · 13h00"
+        "reponse": "Merci, c'est confirmé. À demain !",
+        "chip": "Demain · 13h00"
       },
       "scene": {
         "appel": [
           "Bonjour, je voudrais faire vérifier mon tableau électrique.",
-          "Je peux vous proposer jeudi 19 novembre à 13 h.",
+          "Je peux vous proposer demain à 13 h.",
           "Parfait."
         ],
         "heures": [
@@ -2015,10 +2015,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 13:00"
+            "Demain · 13:00"
           ]
         ],
-        "confirmation": "Bonjour M. Renard, votre rendez-vous avec Électricité Dumont est enregistré : jeudi 19 novembre à 13:00."
+        "confirmation": "Bonjour M. Renard, votre rendez-vous avec Électricité Dumont est enregistré : demain à 13:00."
       }
     },
     "nl": {
@@ -2056,11 +2056,11 @@
         "initiales": "ED",
         "entreprise": "Électricité Dumont",
         "message": "Goedendag dhr. Renard, uw afspraak is genoteerd.",
-        "quand": "Donderdag 19 november · 13.00 u",
+        "quand": "Morgen · 13.00 u",
         "quoi": "Nazicht elektriciteitsbord",
         "ou": "Stationsstraat 8, Waver",
-        "reponse": "Bedankt, bevestigd. Tot donderdag!",
-        "chip": "Do 19 nov. · 13.00 u"
+        "reponse": "Bedankt, bevestigd. Tot morgen!",
+        "chip": "Morgen · 13.00 u"
       },
       "cartes": [
         {
@@ -2084,7 +2084,7 @@
       "scene": {
         "appel": [
           "Goedendag, ik zou mijn elektriciteitsbord willen laten nakijken.",
-          "Ik kan u donderdag 19 november om 13 uur voorstellen.",
+          "Ik kan u morgen om 13 uur voorstellen.",
           "Perfect."
         ],
         "heures": [
@@ -2108,10 +2108,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 13.00 u"
+            "Morgen · 13.00 u"
           ]
         ],
-        "confirmation": "Goedendag dhr. Renard, uw afspraak met Électricité Dumont is genoteerd: donderdag 19 november om 13.00 u."
+        "confirmation": "Goedendag dhr. Renard, uw afspraak met Électricité Dumont is genoteerd: morgen om 13.00 u."
       }
     }
   },
@@ -2221,7 +2221,7 @@
       "scene": {
         "appel": [
           "Bonjour, je voudrais faire changer le cylindre de ma porte d'entrée.",
-          "Je peux vous proposer jeudi 19 novembre à 11 h.",
+          "Je peux vous proposer demain à 11 h.",
           "Parfait."
         ],
         "heures": [
@@ -2245,10 +2245,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 11:00"
+            "Demain · 11:00"
           ]
         ],
-        "confirmation": "Bonjour Mme Hermans, votre intervention avec Serrurerie Lambert est enregistrée : jeudi 19 novembre à 11:00."
+        "confirmation": "Bonjour Mme Hermans, votre intervention avec Serrurerie Lambert est enregistrée : demain à 11:00."
       }
     },
     "nl": {
@@ -2314,7 +2314,7 @@
       "scene": {
         "appel": [
           "Goedendag, ik zou de cilinder van mijn voordeur willen laten vervangen.",
-          "Ik kan u donderdag 19 november om 11 uur voorstellen.",
+          "Ik kan u morgen om 11 uur voorstellen.",
           "Perfect."
         ],
         "heures": [
@@ -2338,10 +2338,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 11.00 u"
+            "Morgen · 11.00 u"
           ]
         ],
-        "confirmation": "Goedendag mevr. Hermans, uw interventie met Serrurerie Lambert is genoteerd: donderdag 19 november om 11.00 u."
+        "confirmation": "Goedendag mevr. Hermans, uw interventie met Serrurerie Lambert is genoteerd: morgen om 11.00 u."
       }
     }
   },
@@ -2442,16 +2442,16 @@
         "initiales": "SG",
         "entreprise": "Syndic Gestimmo",
         "message": "Bonjour M. Claes, votre rendez-vous est enregistré.",
-        "quand": "Mardi 17 novembre · 11h00",
+        "quand": "Demain · 11h00",
         "quoi": "Visite technique · lot 3B",
         "ou": "Résidence Les Tilleuls",
-        "reponse": "Merci, c'est confirmé. À mardi !",
-        "chip": "Mardi 17 nov. · 11h00"
+        "reponse": "Merci, c'est confirmé. À demain !",
+        "chip": "Demain · 11h00"
       },
       "scene": {
         "appel": [
           "Bonjour, je voudrais un rendez-vous pour une visite technique, je suis au lot 3B.",
-          "Je peux vous proposer jeudi 19 novembre à 11 h.",
+          "Je peux vous proposer demain à 11 h.",
           "Parfait."
         ],
         "heures": [
@@ -2475,10 +2475,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 11:00"
+            "Demain · 11:00"
           ]
         ],
-        "confirmation": "Bonjour M. Claes, votre rendez-vous avec le Syndic Gestimmo est enregistré : jeudi 19 novembre à 11:00."
+        "confirmation": "Bonjour M. Claes, votre rendez-vous avec le Syndic Gestimmo est enregistré : demain à 11:00."
       }
     },
     "nl": {
@@ -2516,11 +2516,11 @@
         "initiales": "SG",
         "entreprise": "Syndic Gestimmo",
         "message": "Goedendag dhr. Claes, uw afspraak is genoteerd.",
-        "quand": "Dinsdag 17 november · 11.00 u",
+        "quand": "Morgen · 11.00 u",
         "quoi": "Technisch plaatsbezoek · kavel 3B",
         "ou": "Residentie Les Tilleuls",
-        "reponse": "Bedankt, bevestigd. Tot dinsdag!",
-        "chip": "Di 17 nov. · 11.00 u"
+        "reponse": "Bedankt, bevestigd. Tot morgen!",
+        "chip": "Morgen · 11.00 u"
       },
       "cartes": [
         {
@@ -2544,7 +2544,7 @@
       "scene": {
         "appel": [
           "Goedendag, ik had graag een afspraak voor een technisch plaatsbezoek, ik woon in kavel 3B.",
-          "Ik kan u donderdag 19 november om 11 uur voorstellen.",
+          "Ik kan u morgen om 11 uur voorstellen.",
           "Perfect."
         ],
         "heures": [
@@ -2568,10 +2568,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 11.00 u"
+            "Morgen · 11.00 u"
           ]
         ],
-        "confirmation": "Goedendag dhr. Claes, uw afspraak met Syndic Gestimmo is genoteerd: donderdag 19 november om 11.00 u."
+        "confirmation": "Goedendag dhr. Claes, uw afspraak met Syndic Gestimmo is genoteerd: morgen om 11.00 u."
       }
     }
   },
@@ -2673,16 +2673,16 @@
         "initiales": "FM",
         "entreprise": "Fiduciaire Moreau",
         "message": "Bonjour M. Dubois, votre rendez-vous est enregistré.",
-        "quand": "Jeudi 19 novembre · 15h00",
+        "quand": "Demain · 15h00",
         "quoi": "Déclaration IPP · fiches de paie",
         "ou": "Fiduciaire Moreau, Liège",
-        "reponse": "Merci, c'est confirmé. À jeudi !",
-        "chip": "Jeudi 19 nov. · 15h00"
+        "reponse": "Merci, c'est confirmé. À demain !",
+        "chip": "Demain · 15h00"
       },
       "scene": {
         "appel": [
           "Bonjour, je voudrais un rendez-vous pour ma déclaration à l'IPP.",
-          "Je peux vous proposer jeudi 19 novembre à 15 h, avec Mme Moreau.",
+          "Je peux vous proposer demain à 15 h, avec Mme Moreau.",
           "Parfait."
         ],
         "heures": [
@@ -2706,10 +2706,10 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 15:00"
+            "Demain · 15:00"
           ]
         ],
-        "confirmation": "Bonjour M. Dubois, votre rendez-vous à la Fiduciaire Moreau est enregistré : jeudi 19 novembre à 15:00."
+        "confirmation": "Bonjour M. Dubois, votre rendez-vous à la Fiduciaire Moreau est enregistré : demain à 15:00."
       }
     },
     "nl": {
@@ -2747,11 +2747,11 @@
         "initiales": "FM",
         "entreprise": "Fiduciaire Moreau",
         "message": "Goedendag dhr. Dubois, uw afspraak is genoteerd.",
-        "quand": "Donderdag 19 november · 15.00 u",
+        "quand": "Morgen · 15.00 u",
         "quoi": "Aangifte PB · loonfiches",
         "ou": "Fiduciaire Moreau, Luik",
-        "reponse": "Bedankt, bevestigd. Tot donderdag!",
-        "chip": "Do 19 nov. · 15.00 u"
+        "reponse": "Bedankt, bevestigd. Tot morgen!",
+        "chip": "Morgen · 15.00 u"
       },
       "cartes": [
         {
@@ -2775,7 +2775,7 @@
       "scene": {
         "appel": [
           "Goedendag, ik had graag een afspraak voor mijn aangifte personenbelasting.",
-          "Ik kan u donderdag 19 november om 15 uur voorstellen, bij mevr. Moreau.",
+          "Ik kan u morgen om 15 uur voorstellen, bij mevr. Moreau.",
           "Perfect."
         ],
         "heures": [
@@ -2799,10 +2799,10 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 15.00 u"
+            "Morgen · 15.00 u"
           ]
         ],
-        "confirmation": "Goedendag dhr. Dubois, uw afspraak bij Fiduciaire Moreau is genoteerd: donderdag 19 november om 15.00 u."
+        "confirmation": "Goedendag dhr. Dubois, uw afspraak bij Fiduciaire Moreau is genoteerd: morgen om 15.00 u."
       }
     }
   }

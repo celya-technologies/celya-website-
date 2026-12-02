@@ -28,7 +28,17 @@
  *  8. CSS : aucun backdrop-filter, aucun filter, aucune ombre sur le héros ni
  *     sur le formulaire ; aucune adresse e-mail dans celya.js ;
  *  9. pastille dans Chromium : boucle de 10 s, en pause hors écran, sous
- *     prefers-reduced-motion « Rendez-vous pris » seul et fixe.
+ *     prefers-reduced-motion « Rendez-vous pris » seul et fixe ;
+ * 10. (02/12/2026, prêt pour les pubs) héros des pages garages : la photo du
+ *     métier (<picture> avif puis webp, 800/1600, width/height, fetchpriority,
+ *     préchargée), plus la vidéo ; les pages génériques gardent la vidéo ;
+ *     sur téléphone, la photo est sous le texte, dans le premier écran ;
+ * 11. (02/12/2026) la ligne de réassurance sous les boutons du héros, sous le
+ *     bouton du formulaire et sous l'appel final, texte de data/i18n.json,
+ *     durée de data/offre.json : la page rendue avec une autre durée d'essai
+ *     doit porter cette durée (un 14 écrit en dur fait échouer) ;
+ * 12. (02/12/2026) aucune page générée ne porte plus la date figée de
+ *     l'exemple (« 19 nov », « 19 novembre ») : l'exemple dit « demain ».
  *
  *   node tests/lp.mjs */
 import fs from 'node:fs';
@@ -37,6 +47,7 @@ import http from 'node:http';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { loadData } from '../_src/lib/core.mjs';
+import { render } from '../_src/build.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -62,15 +73,15 @@ for (const [rel, lang, metier] of PAGES) {
   const html = read(rel), t = data.i18n[lang];
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   /* 1. ordre */
-  const marks = ['<section class="hv lpv" data-hv="lp">', '<section class="hero-badges">', 'class="sec scn-sec scn-drive"', '<section class="lpf"', 'class="cases"', 'class="prices prices-swipe"', 'id="faq"', 'cta-final'];
+  const marks = [`<section class="hv lpv${metier === 'garages' ? ' lpv-pic' : ''}" data-hv="lp">`, '<section class="hero-badges">', 'class="sec scn-sec scn-drive"', '<section class="lpf"', 'class="cases"', 'class="prices prices-swipe"', 'id="faq"', 'cta-final'];
   const at = marks.map((m) => main.indexOf(m));
   ok(at.every((x, i) => x >= 0 && (i === 0 || x > at[i - 1])), `ordre : ${marks.map((m) => m.replace(/.*class="|.*id="|".*|<section /g, '')).join(' → ')}`);
   ok(!/class="benefits"|id="marche"|class="steps"|class="try"/.test(main), 'plus de trois bénéfices, de « Comment ça marche » ni de « Appelez-la, comme un client »');
   /* 2. héros */
-  const hero = /<section class="hv lpv"[\s\S]*?<\/div>\s*<\/div><\/section>/.exec(main)[0];
+  const hero = /<section class="hv lpv[^"]*"[\s\S]*?<\/div>\s*<\/div><\/section>/.exec(main)[0];
   const txt = /<div class="lpv-t">[\s\S]*?<\/div>\s*<\/div>/.exec(hero)[0];
   const pill = /<p class="lc">[\s\S]*?<\/p>/.exec(txt);
-  ok((txt.match(/<h1>/g) || []).length === 1 && !/class="lead"/.test(txt) && (txt.match(/<p\b/g) || []).length === 1 && !!pill, 'héros : le H1 et la pastille de l\'appel, plus de phrase');
+  ok((txt.match(/<h1>/g) || []).length === 1 && !/class="lead"/.test(txt) && (txt.match(/<p\b/g) || []).length === 2 && !!pill && (txt.match(/<p class="lp-ok">/g) || []).length === 1, 'héros : le H1, la pastille de l\'appel et la réassurance (02/12/2026), plus de phrase');
   ok(pill && txt.indexOf('<h1>') < txt.indexOf('<p class="lc">') && txt.indexOf('<p class="lc">') < txt.indexOf('data-call'), 'pastille sous le H1, au-dessus du bouton d\'appel');
   const states = pill ? [...pill[0].matchAll(/<span class="lc-st" style="--d:([\d.]+)s"><b>([^<]*)<\/b><i> · <\/i><span>([^<]*)<\/span><\/span>/g)] : [];
   ok(states.length === 4 && states.every((m, i) => +m[1] === i * 2.5 && dec(m[2]) === dec(t.live[i][0]) && dec(m[3]) === dec(t.live[i][1])), `pastille : quatre états de data/i18n.json (live), un toutes les 2,5 s (${states.map((m) => m[2]).join(' / ')})`);
@@ -78,7 +89,30 @@ for (const [rel, lang, metier] of PAGES) {
   ok(!/class="(label|kick|cta-sub|proofs?|live-pill|hv-tag)/.test(hero), 'héros : aucune accroche, sous-ligne ni ancienne pastille');
   ok(hero.includes(`href="tel:${tel.e164}"`) && dec(hero).includes(dec(tel.affiche)), `héros : bouton d'appel ${tel.affiche} (data/offre.json)`);
   ok(/<a class="btn btn-line lpv-m" href="#lp">/.test(hero), 'héros : « Être rappelé » vers le formulaire (#lp)');
-  ok(/<video [^>]*data-src-d="[^"]*assets\/hero\/hero-ordinateur-(720|1080)\.mp4"[^>]*data-src-m="[^"]*hero-mobile-(720|1080)\.mp4"/.test(hero), 'héros : la vidéo de l\'accueil (mêmes fichiers, même choix de source)');
+  /* 10. le fond du héros : la photo du métier sur les pages garages, la vidéo ailleurs (02/12/2026) */
+  if (metier === 'garages') {
+    const set = (e) => `../`.repeat(rel.split('/').length - 1) + `assets/metiers/garages-800.${e} 800w, ` + `../`.repeat(rel.split('/').length - 1) + `assets/metiers/garages-1600.${e} 1600w`;
+    const pic = /<picture>([\s\S]*?)<\/picture>/.exec(hero);
+    const srcs = pic ? [...pic[1].matchAll(/<source type="image\/(\w+)" srcset="([^"]+)"/g)] : [];
+    ok(!!pic && srcs.length === 2 && srcs[0][1] === 'avif' && srcs[1][1] === 'webp' && srcs[0][2] === set('avif') && srcs[1][2] === set('webp'), 'héros garages : <picture>, avif puis webp, 800 et 1600 px');
+    const img = pic && /<img [^>]*>/.exec(pic[1]);
+    ok(!!img && /width="1600"/.test(img[0]) && /height="900"/.test(img[0]) && /fetchpriority="high"/.test(img[0]) && !/loading="lazy"/.test(img[0]) && /alt=""/.test(img[0]) && img[0].includes(`srcset="${set('webp')}"`), 'héros garages : <img> avec width/height (aucun saut), fetchpriority="high", jamais lazy');
+    const head = html.slice(0, html.indexOf('</head>'));
+    const pre = /<link rel="preload" as="image" type="image\/avif" imagesrcset="([^"]+)" imagesizes="([^"]+)" fetchpriority="high">/.exec(head);
+    ok(!!pre && pre[1] === set('avif') && srcs[0] && pre[2] === /sizes="([^"]+)"/.exec(pic[1])[1], 'héros garages : la photo préchargée dans le <head> (mêmes srcset et sizes : un seul téléchargement)');
+    ok(!/<video\b/.test(hero) && !/assets\/hero\//.test(html), 'héros garages : plus aucune vidéo (ni fichier assets/hero/)');
+    ok(['800', '1600'].every((w) => ['avif', 'webp'].every((e) => fs.existsSync(path.join(ROOT, `assets/metiers/garages-${w}.${e}`)))), 'héros garages : les quatre fichiers existent');
+  } else {
+    ok(/<video [^>]*data-src-d="[^"]*assets\/hero\/hero-ordinateur-(720|1080)\.mp4"[^>]*data-src-m="[^"]*hero-mobile-(720|1080)\.mp4"/.test(hero) && !/<picture>/.test(hero), 'héros : la vidéo de l\'accueil (mêmes fichiers, même choix de source)');
+  }
+  /* 11. la ligne de réassurance : héros, formulaire, appel final ; texte de data/i18n.json, durée de data/offre.json */
+  const want = dec(t.lp_reassure.replace('{{offre.essai}}', String(data.offre.regles.essai_jours)));
+  const oks = [...main.matchAll(/<p class="lp-ok">([^<]*)<\/p>/g)].map((m) => dec(m[1]));
+  ok(oks.length === 3 && oks.every((x) => x === want), `réassurance : trois fois, « ${want} » (${oks.length})`);
+  ok(/data-hero>[\s\S]*?<\/div>\n<p class="lp-ok">/.test(hero), 'réassurance : sous les boutons du héros');
+  ok(/<button class="btn btn-ink" type="submit">[^<]*<\/button>\n<p class="f-small">[\s\S]*?<\/p>\n<p class="lp-ok">[^<]*<\/p>\n<\/form>/.test(main), 'réassurance : sous le bouton du formulaire, après la phrase d\'accord (collée au bouton, 18/11/2026)');
+  ok(/<div class="panel bg-ink cta-final">[\s\S]*?<div class="cta-pair">[\s\S]*?<\/p><\/div>\n<p class="lp-ok">/.test(main), 'réassurance : sous l\'appel final');
+  ok(!/<a\b[^>]*>[^<]*<\/a>/.test(oks.join('')) && !/app\.celya\.be/.test(main), 'réassurance : aucun lien, et toujours aucun lien vers l\'application');
   /* 3. formulaire */
   const fsec = /<section class="lpf"[\s\S]*?<\/section>/.exec(main)[0];
   ok(!/<form/.test(hero) && (main.match(/<form /g) || []).length === 1, 'formulaire : écrit une fois, hors du code du héros');
@@ -109,6 +143,33 @@ for (const [rel, lang, metier] of PAGES) {
   const bar = /<div class="mbar"[\s\S]*?<\/div>/.exec(html);
   ok(bar && bar[0].includes(`href="tel:${tel.e164}"`) && bar[0].includes(`href="#lp">${t.mbar_callback}</a>`), `barre mobile : « ${t.cta_call} » et « ${t.mbar_callback} » (#lp)`);
 }
+
+/* 11. la durée vient de data/offre.json : rendue avec une autre durée, chaque page la porte trois fois ;
+ * un « 14 » écrit en dur (i18n, gabarit, composant) fait échouer */
+console.log('\nRéassurance : la durée vient de data/offre.json');
+for (const [rel, lang] of PAGES) {
+  const D = loadData();
+  D.offre.regles.essai_jours = 23;
+  const out = dec(await render(rel, D));
+  const lines = [...out.matchAll(/<p class="lp-ok">([^<]*)<\/p>/g)].map((m) => m[1]);
+  ok(lines.length === 3 && lines.every((x) => /\b23\b/.test(x) && !/\b14\b/.test(x)), `${rel} : avec essai_jours = 23, la réassurance dit 23 (${lines[0] || 'absente'})`);
+}
+ok(/\{\{offre\.essai\}\}/.test(data.i18n.fr.lp_reassure) && /\{\{offre\.essai\}\}/.test(data.i18n.nl.lp_reassure) && !/\d/.test(data.i18n.fr.lp_reassure + data.i18n.nl.lp_reassure), 'data/i18n.json : lp_reassure porte le jeton {{offre.essai}}, aucun chiffre');
+
+/* 12. plus de date figée dans l'exemple : aucune page générée ne porte « 19 nov » (02/12/2026) */
+console.log('\nDates figées');
+const served = [];
+(function walk(d) {
+  for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
+    const r = d ? `${d}/${e.name}` : e.name;
+    if (e.isDirectory()) { if (!/^(\.|node_modules$|docs$|_src$|tests$|data$)/.test(e.name)) walk(r); }
+    else if (e.name.endsWith('.html')) served.push(r);
+  }
+})('');
+const frozen = served.filter((r) => /19\s*nov/i.test(dec(read(r))));
+ok(served.length > 280 && !frozen.length, `aucune des ${served.length} pages ne contient « 19 nov » ni « 19 novembre »${frozen.length ? ' : ' + frozen.slice(0, 5).join(', ') : ''}`);
+const src = read('data/metiers.json') + read('data/i18n.json');
+ok(!/19\s*nov/i.test(src), 'data/metiers.json et data/i18n.json : plus de « 19 nov »');
 
 /* 8. CSS et JS */
 console.log('\nCSS / JS');
@@ -148,6 +209,20 @@ for (const [rel] of PAGES) {
     if (w > 860) ok(f.top >= hv.top && f.bottom <= hv.bottom && f.left > tx.right, `${rel} @${w} : formulaire dans la colonne droite du héros`);
     else ok(f.top >= sc.bottom - 1, `${rel} @${w} : formulaire après la scène`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth === innerWidth), `${rel} @${w} : rien ne dépasse`);
+    /* 11. la réassurance tient dans son cadre, partout (02/12/2026) */
+    const okBox = await p.evaluate(() => [...document.querySelectorAll('.lp-ok')].map((e) => { const r = e.getBoundingClientRect(), q = e.parentElement.getBoundingClientRect(); return { fit: e.scrollWidth <= e.clientWidth + 0.5 && r.left >= q.left - 0.5 && r.right <= q.right + 0.5, fs: parseFloat(getComputedStyle(e).fontSize), shown: r.height > 0 }; }));
+    ok(okBox.length === 3 && okBox.every((x) => x.fit && x.shown && x.fs >= 14), `${rel} @${w} : les trois lignes de réassurance tiennent dans leur cadre, 14 px au moins`);
+    /* 10. la photo des pages garages */
+    if (/garages/.test(rel)) {
+      const pic = await p.evaluate(async () => {
+        const i = document.querySelector('.hv-pic img'), m = document.querySelector('.hv-pic').getBoundingClientRect(), r = i.getBoundingClientRect(), o = document.querySelector('.lpv .lp-ok').getBoundingClientRect(), L = document.querySelector('.lpv').getBoundingClientRect();
+        if (!i.complete) await new Promise((res) => { i.onload = res; setTimeout(res, 3000); });
+        return { loaded: i.naturalWidth > 0, src: i.currentSrc, fill: Math.abs(r.width - m.width) < 1 && Math.abs(r.height - m.height) < 1, top: m.top, bottom: m.bottom, h: m.height, okBottom: o.bottom, vh: innerHeight, cover: Math.abs(m.top - L.top) < 1 && Math.abs(m.bottom - L.bottom) < 1, fit: getComputedStyle(i).objectFit };
+      });
+      ok(pic.loaded && /garages-(800|1600)\.avif$/.test(pic.src) && pic.fill && pic.fit === 'cover', `${rel} @${w} : la photo garages est chargée (avif) et remplit son cadre`);
+      if (w <= 860) ok(pic.top >= pic.okBottom - 1 && pic.h >= 279 && pic.top < pic.vh - 100, `${rel} @${w} : la photo est sous le texte, dans le premier écran (${Math.round(pic.top)}–${Math.round(pic.bottom)} px)`);
+      else ok(pic.cover, `${rel} @${w} : la photo couvre le héros`);
+    }
     /* la pastille tient dans sa colonne, tous états confondus */
     /* le texte glisse dans .lc-s, découpée (overflow:hidden) : on mesure sa boîte, et la taille non transformée de chaque état */
     const lc = await p.evaluate(() => { const L = document.querySelector('.lc'), S = document.querySelector('.lc-s'), l = L.getBoundingClientRect(), x = S.getBoundingClientRect(), c = document.querySelector('.lpv-t').getBoundingClientRect(); return getComputedStyle(S).overflow === 'hidden' && [...S.children].every((s) => s.offsetWidth <= S.clientWidth + 0.5 && s.offsetHeight <= S.clientHeight + 0.5 && s.scrollWidth <= s.offsetWidth + 0.5) && x.right <= l.right && x.bottom <= l.bottom && l.right <= c.right + 0.5 && l.left >= c.left - 0.5; });

@@ -50,9 +50,12 @@
         "Mme Claes · devis carrosserie",
         "M. Peeters · jeudi 10h",
         "Contrôle + pneus hiver",
-        "Compte professionnel"
+        "Compte professionnel",
+        "Jeudi 19 nov. · 10:00",
+        "Jeudi 19 novembre · 10h00",
+        "À jeudi"
       ],
-      "_texte": "décisions de Bora du 28/11/2026 (CLAUDE.md, lot « accueil du 28 novembre 2026 ») : l'étiquette de l'ancien héros vidéo (« Appel entrant · Janet répond ») part avec lui ; plus de mention « Exemple » sur les illustrations des accueils (décision 2 : la fiche, la scène, la semaine d'agenda, les téléphones) ; « Branchée sur vos outils » perd son téléphone et son petit agenda (le fil d'exemple : urgence, à rappeler, RDV pris) ; les textes de la confirmation et des consignes restent, dans les iPhone de la section WhatsApp à deux onglets"
+      "_texte": "décisions de Bora du 28/11/2026 (CLAUDE.md, lot « accueil du 28 novembre 2026 ») : l'étiquette de l'ancien héros vidéo (« Appel entrant · Janet répond ») part avec lui ; plus de mention « Exemple » sur les illustrations des accueils (décision 2 : la fiche, la scène, la semaine d'agenda, les téléphones) ; « Branchée sur vos outils » perd son téléphone et son petit agenda (le fil d'exemple : urgence, à rappeler, RDV pris) ; les textes de la confirmation et des consignes restent, dans les iPhone de la section WhatsApp à deux onglets ; demande de Bora du 02/12/2026 (lot « prêt pour les pubs Meta et Google ») : plus de date figée dans l'exemple d'appel, le rendez-vous tombe « demain » (data/metiers.json, data/i18n.json), et la réponse du client suit"
     },
     "prix.html": {
       "faq": {
@@ -90,9 +93,12 @@
         "Mevr. Claes · offerte carrosserie",
         "Dhr. Peeters · donderdag 10u",
         "Nazicht + winterbanden",
-        "Zakelijk account"
+        "Zakelijk account",
+        "Do 19 nov. · 10.00 u",
+        "Donderdag 19 november · 10.00 u",
+        "Tot donderdag"
       ],
-      "_texte": "décisions de Bora du 28/11/2026 (CLAUDE.md, lot « accueil du 28 novembre 2026 ») : l'étiquette de l'ancien héros vidéo (« Inkomende oproep · Janet antwoordt ») part avec lui ; plus de mention « Voorbeeld » sur les illustrations des accueils (décision 2 : la fiche, la scène, la semaine d'agenda, les téléphones) ; « Branchée sur vos outils » perd son téléphone et son petit agenda (le fil d'exemple : urgence, à rappeler, RDV pris) ; les textes de la confirmation et des consignes restent, dans les iPhone de la section WhatsApp à deux onglets"
+      "_texte": "décisions de Bora du 28/11/2026 (CLAUDE.md, lot « accueil du 28 novembre 2026 ») : l'étiquette de l'ancien héros vidéo (« Inkomende oproep · Janet antwoordt ») part avec lui ; plus de mention « Voorbeeld » sur les illustrations des accueils (décision 2 : la fiche, la scène, la semaine d'agenda, les téléphones) ; « Branchée sur vos outils » perd son téléphone et son petit agenda (le fil d'exemple : urgence, à rappeler, RDV pris) ; les textes de la confirmation et des consignes restent, dans les iPhone de la section WhatsApp à deux onglets ; demande de Bora du 02/12/2026 (lot « prêt pour les pubs Meta et Google ») : plus de date figée dans l'exemple d'appel, le rendez-vous tombe « demain » (data/metiers.json, data/i18n.json), et la réponse du client suit"
     },
     "en/index.html": {
       "h2_retires": [
@@ -119,9 +125,12 @@
         "Mrs Claes · bodywork quote",
         "Mr Peeters · Thursday 10 am",
         "Service + winter tyres",
-        "Business account"
+        "Business account",
+        "Thu 19 Nov · 10:00",
+        "Thursday 19 November · 10:00",
+        "See you Thursday"
       ],
-      "_texte": "décisions de Bora du 28/11/2026 (CLAUDE.md, lot « accueil du 28 novembre 2026 ») : l'étiquette de l'ancien héros vidéo (« Incoming call · Janet answers ») part avec lui ; plus de mention « Example » sur les illustrations des accueils (décision 2 : la fiche, la scène, la semaine d'agenda, les téléphones) ; « Branchée sur vos outils » perd son téléphone et son petit agenda (le fil d'exemple : urgence, à rappeler, RDV pris) ; les textes de la confirmation et des consignes restent, dans les iPhone de la section WhatsApp à deux onglets"
+      "_texte": "décisions de Bora du 28/11/2026 (CLAUDE.md, lot « accueil du 28 novembre 2026 ») : l'étiquette de l'ancien héros vidéo (« Incoming call · Janet answers ») part avec lui ; plus de mention « Example » sur les illustrations des accueils (décision 2 : la fiche, la scène, la semaine d'agenda, les téléphones) ; « Branchée sur vos outils » perd son téléphone et son petit agenda (le fil d'exemple : urgence, à rappeler, RDV pris) ; les textes de la confirmation et des consignes restent, dans les iPhone de la section WhatsApp à deux onglets ; demande de Bora du 02/12/2026 (lot « prêt pour les pubs Meta et Google ») : plus de date figée dans l'exemple d'appel, le rendez-vous tombe « demain » (data/metiers.json, data/i18n.json), et la réponse du client suit"
     },
     "nl/prijzen.html": {
       "desc": "ancienne grille dans la description : montants lus dans data/offre.json",

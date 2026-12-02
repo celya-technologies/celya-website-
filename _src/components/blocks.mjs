@@ -307,14 +307,15 @@ export function faq(c, block, { id = 'faq' } = {}) {
 }
 
 /** demoHref / demoLabel : cible et libellé de « Demander une démo » (pages d'atterrissage : « #lp » et
- *  « Être rappelé pour une démo », le bouton du formulaire ; décisions de Bora des 16 et 17/11/2026) */
-export function ctaFinal(c, block, { demoHref = '', demoLabel = '' } = {}) {
+ *  « Être rappelé pour une démo », le bouton du formulaire ; décisions de Bora des 16 et 17/11/2026).
+ *  after : une ligne sous les boutons (pages d'atterrissage : la réassurance, 02/12/2026) */
+export function ctaFinal(c, block, { demoHref = '', demoLabel = '', after = '' } = {}) {
   const { h2, body } = splitH2(block.html);
   return `<section class="sec-panel"><div class="panel bg-ink cta-final">
 ${cVoice('cv-bg')}
 <div class="cta-in">${h2.replace('<h2', '<h2 class="h-xl"')}
 ${body ? `<div class="cta-p">${body}</div>` : `<p class="cta-p">${c.t.cta_final_lead}</p>`}
-${ctaPairDark(c, demoHref, demoLabel)}
+${ctaPairDark(c, demoHref, demoLabel)}${after ? `\n${after}` : ''}
 </div>
 </div></section>`;
 }
@@ -371,6 +372,42 @@ export function heroMedia(c) {
   return `<div class="hv-media" aria-hidden="true">
 <video muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src-d="${root}${heroFile('ordinateur')}" data-src-m="${root}${heroFile('mobile')}" data-poster-d="${root}assets/hero/hero-ordinateur-poster.webp" data-poster-m="${root}assets/hero/hero-mobile-poster.webp"></video>
 </div>`;
+}
+
+/* ---------- la ligne de réassurance des pages d'atterrissage (02/12/2026) ----------
+ * « Essai gratuit N jours · Sans engagement · Résiliable chaque mois » :
+ * texte dans data/i18n.json (lp_reassure), durée par le jeton {{offre.essai}}
+ * (data/offre.json, regles.essai_jours), jamais en dur. Sous les boutons du
+ * héros, sous le bouton du formulaire et sous l'appel final ; aucun lien. */
+export function reassure(c) {
+  return `<p class="lp-ok">${c.t.lp_reassure}</p>`;
+}
+
+/* ---------- l'image de fond des pages d'atterrissage d'un métier (02/12/2026) ----------
+ * Demande du 02/12/2026 (lot « prêt pour les pubs ») : sur les pages
+ * d'atterrissage garages, la vidéo générique (un atelier sans voiture) cède la
+ * place à la photo du métier (assets/metiers/<nom>-{800,1600}.{avif,webp} :
+ * pont élévateur, mécano, lumière chaude). <picture> avif puis webp, largeur
+ * et hauteur posées (aucun saut de mise en page), fetchpriority="high" et
+ * préchargée par heroPicturePreload() dans le <head> : c'est l'image du LCP.
+ * Même cadre (.hv-media) et même voile que la vidéo ; le recadrage portrait
+ * sur téléphone est dans celya.css (.hv-pic). Aucune animation. */
+const PIC_W = [800, 1600];
+const picSet = (c, name, ext) => PIC_W.map((w) => `${c.root}assets/metiers/${name}-${w}.${ext} ${w}w`).join(', ');
+/* sous 861 px la photo est sous le texte, recadrée en largeur : elle
+ * s'affiche jusqu'à ~1,7 × la largeur de l'écran ; au-dessus, pleine largeur */
+const PIC_SIZES = '(max-width: 860px) 170vw, 100vw';
+export function heroPicture(c, name) {
+  for (const w of PIC_W) for (const e of ['avif', 'webp']) {
+    if (!fs.existsSync(path.join(ROOT, `assets/metiers/${name}-${w}.${e}`))) throw new Error(`assets/metiers/${name}-${w}.${e} introuvable`);
+  }
+  return `<div class="hv-media hv-pic" aria-hidden="true">
+<picture><source type="image/avif" srcset="${picSet(c, name, 'avif')}" sizes="${PIC_SIZES}"><source type="image/webp" srcset="${picSet(c, name, 'webp')}" sizes="${PIC_SIZES}"><img src="${c.root}assets/metiers/${name}-1600.webp" srcset="${picSet(c, name, 'webp')}" sizes="${PIC_SIZES}" width="1600" height="900" alt="" fetchpriority="high"></picture>
+</div>`;
+}
+/** Le préchargement de cette image, pour le <head> (même srcset, même sizes : le navigateur ne la charge qu'une fois) */
+export function heroPicturePreload(c, name) {
+  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${picSet(c, name, 'avif')}" imagesizes="${PIC_SIZES}" fetchpriority="high">`;
 }
 
 /* ---------- « Comment ça marche » en quatre étapes (accueils, pages d'atterrissage) ---------- */

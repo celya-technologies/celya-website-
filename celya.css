@@ -1023,6 +1023,38 @@ fieldset.f-moment{border:0;padding:0;margin:0;display:flex;flex-direction:column
   .p-lp .cbanner{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-width:1px 0 0;flex-direction:row;align-items:center;justify-content:center;gap:24px;padding:12px 24px}
 }
 
+/* ---------- pages d'atterrissage : la photo du métier et la réassurance (02/12/2026) ----------
+   Demande du 02/12/2026 (prêt pour les pubs) : sur les pages garages, la photo
+   du métier remplace la vidéo, dans le même cadre et sous le même voile ; le
+   poster de la vidéo n'est plus posé en fond (il serait chargé pour rien).
+   Sur téléphone, recadrage portrait : le point de cadrage garde le pont et le
+   mécano. Aucune animation, aucun filter.
+   La ligne de réassurance : 14 px (la taille minimale d'une phrase), les gris
+   et le blanc cassé existants. */
+.lpv .hv-media.hv-pic{background-image:none}
+/* ordinateur : la photo est plus sombre que la vidéo sous le titre (le mécano,
+   l'établi) : le voile de gauche est plus couvrant (.90 → .86 au lieu de
+   .62 → .42) pour tenir 4,5 sur l'orange du H1 ; la droite ne change pas */
+.lpv .hv-media.hv-pic::before{background:linear-gradient(90deg,rgba(250,241,228,.90) 0%,rgba(250,241,228,.86) 44%,rgba(250,241,228,.18) 58%,rgba(250,241,228,.25) 66%,rgba(250,241,228,.55) 100%)}
+.hv-pic picture,.hv-pic img{position:absolute;inset:0;width:100%;height:100%}
+.hv-pic img{object-fit:cover;object-position:50% 30%}
+/* téléphone et tablette : la photo passe sous le texte, dans le flux, et
+   prend la hauteur qui reste dans le premier écran (280 px au moins) : le
+   titre, la pastille, les boutons et la réassurance restent sur le crème de
+   la page, quelle que soit la longueur du texte ; la photo s'y fond par le
+   haut et par le bas. Le cadrage (30 %) garde la voiture levée et le mécano. */
+@media (max-width:860px){
+  .lpv-pic{display:flex;flex-direction:column;align-items:stretch}
+  .lpv-pic .lpv-grid{order:1;padding-bottom:0}
+  .lpv-pic .hv-media{position:relative;inset:auto;order:2;flex:1 0 280px}
+  .hv-pic img{object-position:30% 50%}
+  .lpv .hv-media.hv-pic::before{background:linear-gradient(180deg,var(--page) 0,rgba(250,241,228,0) 22%,rgba(250,241,228,0) calc(100% - 90px),var(--page) 100%)}
+}
+.lp-ok{font-size:var(--fs-small);line-height:1.45;color:var(--g2);margin:0}
+.lpv .lp-ok{margin-top:14px}
+.form .lp-ok{color:var(--g1);text-align:center}
+.bg-ink .lp-ok{color:rgba(255,247,240,.75);margin-top:12px}
+
 
 /* ---------- la scène « Un appel, de bout en bout » (lot conversion du 16/11/2026) ----------
    Le repos (sans animation) est l'état final : les cinq étapes empilées,

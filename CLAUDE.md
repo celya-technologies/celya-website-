@@ -328,7 +328,9 @@ atterrissage). Aucune page ne charge plus `bento.css`, `bento.js` ni
   sur les accueils, les prix, la démo, le contact et les pages métiers — pas
   sur les articles ni sur le blog ; la politique de confidentialité décrit les
   champs du formulaire (métier, moment de rappel, accord de recontact,
-  provenance) ; les exemples de rendez-vous tombent le jeudi 19 novembre.
+  provenance) ; les exemples de rendez-vous tombent le jeudi 19 novembre
+  (remplacé le 02/12/2026 : ils tombent « demain », voir le lot « prêt pour
+  les pubs Meta et Google »).
 - **Les textes.** Une migration ne réécrit pas : `tests/texte-conserve.mjs`
   vérifie que chaque paragraphe de l'ancienne page se retrouve dans la
   nouvelle. Les seuls écarts sont les textes devenus faux, appliqués par
@@ -396,7 +398,7 @@ Brief : `docs/maquettes-16-11/PROMPT-conversion-16-11.md`, aperçu validé
   Aucun H2 dedans (une étiquette et un H3). Textes dans les données :
   `data/metiers.json` (`<métier>.<langue>.scene`) pour les pages métiers et la
   page d'atterrissage garages, `data/i18n.json` (`scene.generique`) ailleurs ;
-  exemple daté du jeudi 19 novembre. Placée sous les badges des accueils, des
+  exemple daté du jeudi 19 novembre (« demain » depuis le 02/12/2026). Placée sous les badges des accueils, des
   pages métiers et des pages d'atterrissage ; en version compacte (téléphone
   seul) après la première section des articles. Vérifiée par `tests/scene.mjs`.
 - **Pages d'atterrissage, dans cet ordre** (remplacé le 23/11/2026, voir le
@@ -414,6 +416,7 @@ Brief : `docs/maquettes-16-11/PROMPT-conversion-16-11.md`, aperçu validé
   dialogues : « À samedi ! ») et pris la date 2026 de ce jour dans la semaine
   de l'exemple : samedi 21, mardi 17, vendredi 20, lundi 23 novembre. Les
   indépendants passent au jeudi 19 : c'est le même rendez-vous que leur scène.
+  (Le 02/12/2026, toutes ces dates d'exemple deviennent « demain ».)
   Même règle pour « maandag 3 augustus » (au lieu de 5) dans deux articles NL.
 - **« Comment ça marche » des accueils NL et EN** : la liste des quatre étapes
   était vide depuis l'extraction du 14/11 ; elle porte de nouveau le texte de
@@ -727,6 +730,60 @@ comptées, rien qui dépasse de son cadre, et les autres pages (en-tête, menu,
 pied de page, FAQ et son JSON-LD, articles, pages métiers, pages
 d'atterrissage) restent ce qu'elles étaient.
 
+**Lot « prêt pour les pubs Meta et Google » du 2 décembre 2026 (demande de
+Bora).** Les quatre pages d'atterrissage (`lp/garages.html`,
+`lp/ne-plus-rater-d-appels.html`, `nl/lp/garages.html`,
+`nl/lp/geen-oproepen-meer-missen.html`) reçoivent le trafic payant. Trois
+changements, rien d'autre (boutons, formulaire, web-lead, honeypot,
+`generate_lead`, `event_id`, focus, bandeau cookies : identiques) :
+
+- **Le héros des deux pages garages porte la photo du métier**
+  (`assets/metiers/garages-{800,1600}.{avif,webp}` : pont élévateur, mécano,
+  lumière chaude) **au lieu de la vidéo générique**, qui montrait un atelier
+  sans voiture. `heroPicture()` (`blocks.mjs`) : `<picture>` avif puis webp,
+  srcset 800/1600, `width`/`height` posés, `fetchpriority="high"`, et
+  `heroPicturePreload()` la précharge dans le `<head>` (mêmes srcset et sizes).
+  Liste des métiers concernés : `HERO_PIC` dans `_src/layouts/lp.mjs`. Sur
+  ordinateur, même cadre et même voile que la vidéo. **Sous 861 px, la photo
+  passe sous le texte, dans le flux** (`.lpv-pic`) et prend la hauteur qui
+  reste dans le premier écran (280 px au moins) : le titre, la pastille, les
+  boutons et la réassurance restent sur le crème, quelle que soit la longueur
+  du texte, et le cadrage (`object-position` 30 %) garde la voiture levée et
+  le mécano. Les deux pages génériques gardent la vidéo, à l'identique.
+  `celya.js` sort du bloc vidéo s'il n'y a pas de `<video>`.
+- **Exception datée à « un héros contient le H1, une phrase et les deux
+  boutons, rien de plus » et à « aucune sous-ligne sous les boutons » : sur
+  les quatre pages d'atterrissage seulement**, une ligne de réassurance
+  (`reassure()`, `p.lp-ok`, 14 px, gris existants) sous les boutons du héros,
+  sous le bouton du formulaire et sous l'appel final : FR « Essai gratuit
+  {{offre.essai}} jours · Sans engagement · Résiliable chaque mois », NL
+  « Gratis proef van {{offre.essai}} dagen · Zonder verbintenis · Maandelijks
+  opzegbaar » (`data/i18n.json`, clé `lp_reassure` ; la durée vient de
+  `data/offre.json`, jamais en dur). Aucun lien : ces pages restent à la seule
+  démo. `demo.html` n'a pas cette ligne. **À confirmer par Bora** :
+  « Résiliable chaque mois » ne s'accorde pas avec
+  `comment-arreter-le-service.html`, qui renvoie préavis et formalités au
+  contrat.
+- **Plus de date figée dans l'exemple d'appel** : « jeudi 19 nov. · 10h »,
+  « Jeudi 19 novembre », « jeudi 19 novembre à 10:00 » et les autres dates
+  d'exemple (samedi 21, mardi 17, vendredi 20, lundi 23 novembre) deviennent
+  « Demain · 10:00 », « Demain », « demain à 10:00 » (NL « Morgen », « morgen
+  om… », EN « Tomorrow », « tomorrow at… »), dans `data/metiers.json` et
+  `data/i18n.json`, donc sur toutes les pages qui reprennent l'exemple
+  (accueils, métiers, articles, pages d'atterrissage). Les répliques suivent
+  (« À demain ! », « Tot morgen! », « See you tomorrow! », la table « demain
+  soir ») ; la consigne de la scène devient « Bloque-moi la semaine
+  prochaine. » (bloquer « demain » contredisait le rendez-vous de demain) ; la
+  carte du héros des accueils perd ses numéros de jour (« Mercredi à 9h »,
+  « Jeudi à 10h »). Restent, parce que ce ne sont pas des dates d'exemple : les
+  jours fériés, « Dernière mise à jour », les congés « du 23 au 27 décembre »
+  et la semaine d'agenda des accueils (« Lun 11 … Ven 15 »).
+
+Vérifié par `node tests/lp.mjs` (photo, préchargement, plus de vidéo sur les
+pages garages ; réassurance trois fois par page, et la page rendue avec une
+autre durée d'essai porte cette durée ; aucune page servie ne contient
+« 19 nov »). Captures de la prévisualisation : `docs/captures-02-12/`.
+
 **Exception datée — lot « design & proportions » du 11 septembre 2026, validé
 par Bora le même jour.** Ce lot est un brief CSS : `bento.css` y est modifié
 (logo et bouton de nav, pied de page à colonnes titrées, `aside.t-answer` des
@@ -949,7 +1006,7 @@ node tests/migration.mjs             # toute page servie sur le nouveau gabarit 
 node tests/texte-conserve.mjs        # aucun paragraphe perdu par la migration
 node tests/outils.mjs                # modèles, check-lists, grilles, calculateurs répondent
 node tests/scene.mjs                 # la scène : placement, textes, pause, mouvement réduit, aucun chiffre, pilotée au défilement (23/11)
-node tests/lp.mjs                    # pages d'atterrissage : ordre (23/11), pastille, formulaire, carrousel des prix, barre mobile
+node tests/lp.mjs                    # pages d'atterrissage : ordre (23/11), pastille, formulaire, carrousel des prix, barre mobile, photo garages, réassurance, aucune date figée (02/12)
 node tests/dates.mjs                 # chaque jour de la semaine correspond à sa date (2026 par défaut)
 node tests/attribution.mjs           # UTM / gclid / fbclid : session sans accord, 90 jours après « Accepter », rien après « Refuser »
 node tests/tiret-long.mjs            # aucun tiret long dans les fichiers servis, _src/ et data/ (19/11/2026)
