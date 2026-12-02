@@ -12,12 +12,16 @@
  * Lot du 23/11/2026 (décision de Bora) : nom, téléphone et métier visibles ;
  * l'e-mail, le moment de rappel et le message repliés sous « Ajouter un
  * détail (facultatif) ». L'envoi ne change pas : mêmes champs, mêmes noms,
- * même ordre, même web-lead, même honeypot. */
+ * même ordre, même web-lead, même honeypot.
+ *
+ * Demande du 02/12/2026 : after, une ligne sous le bouton (pages
+ * d'atterrissage : la réassurance), après la phrase d'accord, qui reste
+ * collée au bouton (18/11/2026) ; rien ailleurs, demo.html ne change pas. */
 import { esc } from '../lib/core.mjs';
 
 export const HIDDEN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'landing_page', 'page'];
 
-export function demoForm(c, { id = 'demo', kind = 'demo', metier = '' } = {}) {
+export function demoForm(c, { id = 'demo', kind = 'demo', metier = '', after = '' } = {}) {
   const f = c.t.form;
   const p = `${id}-`;
   const opts = f.metiers.map(([v, l]) => `<option value="${v}"${v === metier ? ' selected' : ''}>${l}</option>`).join('') + `<option value="autre">${f.metier_other}</option>`;
@@ -39,5 +43,5 @@ ${HIDDEN.map((h) => `<input type="hidden" name="${h}">`).join('')}
 <p class="f-err" role="alert"></p>
 <button class="btn btn-ink" type="submit">${f.submit}</button>
 <p class="f-small"><span class="f-accord">${f.accord}</span> ${f.privacy} <a href="${c.L(f.privacy_link)}">${f.privacy_label}</a></p>
-</form>`;
+${after ? after + '\n' : ''}</form>`;
 }

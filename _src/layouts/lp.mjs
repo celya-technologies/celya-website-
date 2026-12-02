@@ -20,11 +20,19 @@
  * partout où l'on va au formulaire, le bouton dit « Être rappelé pour une
  * démo », comme le bouton du formulaire ; la barre mobile garde « Être rappelé ».
  * Lot du 18/11/2026 : le titre du formulaire vient de data/i18n.json (le même
- * partout), et le métier de la page (garages) est pré-rempli dans le choix. */
+ * partout), et le métier de la page (garages) est pré-rempli dans le choix.
+ * Demande du 02/12/2026 (prêt pour les pubs Meta et Google) : sur les pages
+ * garages, la photo du métier remplace la vidéo générique (heroPicture,
+ * préchargée) ; les pages génériques gardent la vidéo. Et une ligne de
+ * réassurance (reassure) sous les boutons du héros, sous le bouton du
+ * formulaire et sous l'appel final, sur les quatre pages. */
 import { one } from '../lib/core.mjs';
 import { shell } from '../components/shell.mjs';
-import { badges, prices, faq, ctaFinal, heroMedia, scene, sceneText, cases, livePill } from '../components/blocks.mjs';
+import { badges, prices, faq, ctaFinal, heroMedia, heroPicture, heroPicturePreload, scene, sceneText, cases, livePill, reassure } from '../components/blocks.mjs';
 import { demoForm } from '../components/form.mjs';
+
+/* les métiers dont la page d'atterrissage prend la photo du métier au lieu de la vidéo */
+const HERO_PIC = ['garages'];
 
 export default function lp(c) {
   const { page, t, offre } = c;
@@ -34,16 +42,20 @@ export default function lp(c) {
   /* data-lead de la page : « lp-garages », « lp-ne-plus-rater-d-appels »… : il
    * part dans form des événements generate_lead et click_call (17/11/2026) */
   const lead = 'lp-' + c.rel.split('/').pop().replace(/\.html$/, '');
-  /* le héros : le H1, la pastille de l'appel et les deux boutons, sur la vidéo,
+  /* l'image du métier, s'il en a une pour le héros (garages, 02/12/2026) ; sinon la vidéo */
+  const pic = HERO_PIC.includes(metier) ? metier : '';
+  const ok = reassure(c);
+  /* le héros : le H1, la pastille de l'appel et les deux boutons, sur la vidéo (ou la photo du métier),
    * voile crème léger. « Être rappelé » n'existe que sous 860 px, quand le
    * formulaire est plus bas. */
-  const hero = `<section class="hv lpv" data-hv="lp">
-${heroMedia(c)}
+  const hero = `<section class="hv lpv${pic ? ' lpv-pic' : ''}" data-hv="lp">
+${pic ? heroPicture(c, pic) : heroMedia(c)}
 <div class="w lpv-grid">
 <div class="lpv-t">
 <h1>${one(page, 'h1')}</h1>
 ${livePill(c)}
 <div class="cta-btns" data-hero><a class="btn btn-orange" href="tel:${offre.telephone.e164}" data-call><span>${t.cta_call} · <span class="nw">${offre.telephone.affiche}</span></span></a><a class="btn btn-line lpv-m" href="${form}">${t.form.submit}</a></div>
+${ok}
 </div>
 </div></section>`;
   /* le formulaire : une section à lui, écrite une fois, après la scène. Sous
@@ -51,7 +63,7 @@ ${livePill(c)}
    * pose dans la colonne droite du héros, comme avant le 23/11/2026. L'ordre du
    * code ne change rien au clavier : entre les boutons du héros et le
    * formulaire, ni les badges ni la scène n'ont d'élément actif. */
-  const formSec = `<section class="lpf" data-mbar-hide><div class="w lpf-grid">${demoForm(c, { id: 'lp', kind: lead, metier: metier || '' })}</div></section>`;
+  const formSec = `<section class="lpf" data-mbar-hide><div class="w lpf-grid">${demoForm(c, { id: 'lp', kind: lead, metier: metier || '', after: ok })}</div></section>`;
 
   const main = `${hero}
 <section class="hero-badges"><div class="w">${badges(c)}</div></section>
@@ -60,6 +72,6 @@ ${formSec}
 ${cases(c, (M && M.cases) || t.cases_generique)}
 ${prices(c, { demoHref: form, demoLabel: t.form.submit, swipe: true })}
 ${faq(c, page.blocks.faq[0])}
-${ctaFinal(c, page.blocks.cta[0], { demoHref: form, demoLabel: t.form.submit })}`;
-  return shell(c, { headHTML: one(page, 'head'), main, bare: true, bodyClass: 'p-lp', mbarSecond: [form, t.mbar_callback] });
+${ctaFinal(c, page.blocks.cta[0], { demoHref: form, demoLabel: t.form.submit, after: ok })}`;
+  return shell(c, { headHTML: one(page, 'head') + (pic ? '\n' + heroPicturePreload(c, pic) : ''), main, bare: true, bodyClass: 'p-lp', mbarSecond: [form, t.mbar_callback] });
 }

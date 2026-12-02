@@ -7,7 +7,8 @@
  *     avant « Comment ça marche » ; articles : version compacte (téléphone
  *     seul) juste après la première section ; nulle part ailleurs ; une fois ;
  *  2. aucun H2 dans la scène (la liste des H2 des pages ne bouge pas) ;
- *     mention « Exemple » ; cinq étapes ; le jeudi 19 novembre ;
+ *     l'iPhone de l'accueil, sans mention « Exemple » (02/12/2026) ; cinq étapes ; le rendez-vous est « demain »
+ *     (plus de date figée depuis le 02/12/2026 : c'était le jeudi 19 novembre) ;
  *  3. textes : ceux du métier de la page (data/metiers.json), le jeu générique
  *     ailleurs ; jamais de freins hors des pages garages ; chaque métier a sa
  *     scène dans chaque langue où sa page existe.
@@ -92,11 +93,10 @@ for (const rel of rels) {
   const ex = (metier && data.metiers[metier][meta.lang].scene) || t.scene.generique;
   const txt = dec(sc);
   ok(!/<h2/i.test(sc), `${rel} : aucun H2 dans la scène`);
-  /* accueils : plus de mention « Exemple » (décision de Bora du 28/11/2026), le téléphone est un iPhone */
-  if (L === 'accueil') ok(!txt.includes('ex-tag') && /class="iph phone scn-ph"/.test(sc), `${rel} : iPhone, sans mention « ${t.example} » (28/11/2026)`);
-  else ok(txt.includes(`<span class="ex-tag">${t.example}</span>`), `${rel} : mention « ${t.example} » visible`);
+  /* le téléphone est l'iPhone de l'accueil, sans mention « Exemple » : les accueils le 28/11/2026, toutes les pages le 02/12/2026 (décisions de Bora) */
+  ok(!txt.includes('ex-tag') && !txt.includes(`>${t.example}<`) && /class="iph phone scn-ph"/.test(sc), `${rel} : iPhone, sans mention « ${t.example} »`);
   ok((sc.match(/class="scn-st"/g) || []).length === 5, `${rel} : cinq étapes`);
-  ok(txt.includes(t.scene.jour) && txt.includes(t.scene.jour_court), `${rel} : exemple du jeudi 19 novembre`);
+  ok(txt.includes(t.scene.jour) && txt.includes(t.scene.jour_court), `${rel} : exemple au lendemain (« ${t.scene.jour} »), plus de date figée`);
   ok([ex.appel[0], ex.appel[1], ex.confirmation, ex.motif, ...t.scene.consigne].every((x) => txt.includes(dec(x))), `${rel} : textes ${metier || 'génériques'} (${meta.lang})`);
   if (metier !== 'garages') ok(!/frein|remmen|brake|voiture|wagen|\bcar\b/i.test(txt), `${rel} : aucun exemple de garage hors des pages garages`);
   if (L === 'article') ok(!/scn-steps|<h3/.test(sc), `${rel} : version compacte, téléphone seul`);
@@ -182,11 +182,13 @@ for (const [w, h] of [[1440, 900], [360, 640]]) {
       const box = st.map((s) => s.getBoundingClientRect());
       const vis = [...root.querySelectorAll('.scn-st, .scn-st *')].every((e) => getComputedStyle(e).opacity === '1' && getComputedStyle(e).visibility !== 'hidden');
       const ex = root.querySelector('.ex-tag');
-      return { n: root.getAnimations({ subtree: true }).length, vis, stacked: box.every((b, i) => i === 0 || b.top >= box[i - 1].bottom - 0.5), tag: /(^|\/)index\.html$/.test(location.pathname) || location.pathname.endsWith('/') ? !ex : !!ex && getComputedStyle(ex).display !== 'none' };
+      /* les cinq étapes tiennent dans l'écran de l'iPhone : rien n'est rogné (02/12/2026) */
+      const scr = root.querySelector('.iph-s').getBoundingClientRect();
+      return { n: root.getAnimations({ subtree: true }).length, vis, stacked: box.every((b, i) => i === 0 || b.top >= box[i - 1].bottom - 0.5), tag: !ex, fit: box.every((b) => b.top >= scr.top - 0.5 && b.bottom <= scr.bottom + 0.5) };
     });
     ok(r.n === 0, `${rel} (mouvement réduit) : aucune animation (${r.n})`);
     if (/lp\//.test(rel)) ok(await p.evaluate(() => !document.querySelector('.scn-on') && getComputedStyle(document.querySelector('.scn-pin')).position === 'static' && !document.querySelector('[data-scn-drive]').style.cssText), `${rel} (mouvement réduit) : la scène ne suit pas le doigt (rien de fixé, aucune variable)`);
-    ok(r.vis && r.stacked && r.tag, `${rel} (mouvement réduit) : état final fixe, cinq étapes visibles et empilées, « Exemple » affiché (accueils : aucun, 28/11/2026)`);
+    ok(r.vis && r.stacked && r.tag && r.fit, `${rel} (mouvement réduit) : état final fixe, cinq étapes visibles, empilées et entières dans l'iPhone, sans « Exemple » (02/12/2026)`);
     await p.close();
   }
   await ctx.close();

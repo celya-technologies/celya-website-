@@ -286,7 +286,7 @@ async function run(root, { only = null } = {}) {
 
 /* ---------- mutants : chaque vérification doit crier sur une copie cassée ---------- */
 const MUTANTS = [
-  ['carte', 'une réplique changée', (r) => edit(r, 'index.html', 'Mercredi 18 à 9h', 'Mercredi 18 à 10h')],
+  ['carte', 'une réplique changée', (r) => edit(r, 'index.html', 'Mercredi à 9h', 'Mercredi à 10h')],
   ['carte', 'la carte saute (temps plus empilés)', (r) => edit(r, 'celya.css', '.nh-sc{grid-area:1/1;', '.nh-sc{')],
   ['carte', 'boucle ramenée à 12 s', (r) => edit(r, 'celya.css', '.nh-sc .nh-b{opacity:0;animation:18s', '.nh-sc .nh-b{opacity:0;animation:12s')],
   ['reduit', 'les trois temps en mouvement réduit', (r) => edit(r, 'celya.css', '@media (prefers-reduced-motion:reduce){.nh-sc1,.nh-sc2{display:none}}', '')],

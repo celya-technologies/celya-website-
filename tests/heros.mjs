@@ -299,7 +299,7 @@ for (const rel of pages) {
     const { targets, clipH } = await p.evaluate((LP) => {
       const box = (el, sel) => { const b = el.getBoundingClientRect(); return { sel, color: getComputedStyle(el).color, x: Math.max(0, b.left), y: Math.max(0, b.top + scrollY), w: b.width, h: b.height }; };
       const shown = (el) => el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
-      const sels = ['.hv h1', '.hv h1 em', '.hv .lead', '.hv .cta-btns .btn-line'];
+      const sels = ['.hv h1', '.hv h1 em', '.hv .lead', '.hv .cta-btns .btn-line', '.hv .lp-ok']; /* .lp-ok : la réassurance des pages d'atterrissage (02/12/2026) */
       if (LP && innerWidth > 860) sels.push('.lpf .form-t', '.lpf .form-sub', '.lpf .f-field label', '.lpf .f-more summary', '.lpf .f-accord', '.lpf .f-small');
       const out = [];
       for (const sel of sels) for (const el of document.querySelectorAll(sel)) if (shown(el)) out.push(box(el, sel));
@@ -317,9 +317,12 @@ for (const rel of pages) {
     }
     await p.addStyleTag({ content: '.hv-txt,.lpv-t,.hdr,.hv-tag{visibility:hidden!important}.hv .btn-line{visibility:hidden!important}.lpf .form *{visibility:hidden!important}' });
     const worst = Object.fromEntries(targets.map((t) => [t.sel, Infinity]));
-    const dur = await p.evaluate(() => document.querySelector('.hv video').duration || 9);
-    for (let i = 0; i < 10; i++) {
-      await p.evaluate(async (t) => { const v = document.querySelector('.hv video'); v.pause(); v.currentTime = t; await new Promise((r) => { v.onseeked = r; setTimeout(r, 1500); }); }, (dur * i) / 10);
+    /* pages garages (02/12/2026) : une photo, pas de vidéo : une seule mesure, une fois l'image chargée */
+    const hasV = await p.evaluate(() => !!document.querySelector('.hv video'));
+    if (!hasV) await p.evaluate(async () => { const i = document.querySelector('.hv-pic img'); if (i && !i.complete) await new Promise((r) => { i.onload = r; setTimeout(r, 3000); }); });
+    const dur = hasV ? await p.evaluate(() => document.querySelector('.hv video').duration || 9) : 0;
+    for (let i = 0; i < (hasV ? 10 : 1); i++) {
+      if (hasV) await p.evaluate(async (t) => { const v = document.querySelector('.hv video'); v.pause(); v.currentTime = t; await new Promise((r) => { v.onseeked = r; setTimeout(r, 1500); }); }, (dur * i) / 10);
       const img = png(await p.screenshot({ fullPage: true, clip: { x: 0, y: 0, width: w, height: clipH } }));
       for (const t of targets) {
         const [r, g, b] = t.color.match(/\d+/g).map(Number);
@@ -350,13 +353,14 @@ for (const rel of pages) {
         const b = a.effect.target.getBoundingClientRect();
         return (b.width || b.height) && (b.bottom < 0 || b.top > innerHeight);
       }).length;
-      return { paused: v.paused, off };
+      return { video: !!v, paused: v ? v.paused : true, off, pic: !!document.querySelector('.hv-pic img') };
     });
-    ok(r.paused, 'hors écran : la vidéo est en pause (video.paused)');
+    if (r.video) ok(r.paused, 'hors écran : la vidéo est en pause (video.paused)');
+    else ok(r.pic && /garages/.test(rel), 'photo du métier, aucune vidéo à mettre en pause (pages garages, 02/12/2026)');
     ok(r.off === 0, `hors écran : aucune animation CSS qui tourne (${r.off})`);
     await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await p.waitForTimeout(600);
-    ok(await p.evaluate(() => !document.querySelector('.hv video').paused), 'retour en haut : la vidéo reprend');
+    if (r.video) ok(await p.evaluate(() => !document.querySelector('.hv video').paused), 'retour en haut : la vidéo reprend');
     if (LP) {
       await p.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
       await p.waitForTimeout(300);
@@ -372,8 +376,11 @@ for (const rel of pages) {
     const p = await ctx.newPage();
     let bytes = 0;
     p.on('response', async (r) => { try { const b = await r.body(); bytes += b.length; } catch (e) {} });
+    const vids = [];
+    p.on('request', (q) => { if (/\.mp4(\?|$)/.test(q.url())) vids.push(q.url()); });
     await p.goto(base + rel, { waitUntil: 'load' });
     await p.waitForTimeout(3000);
+    if (/(^|\/)lp\/garages\.html$/.test(rel)) ok(!vids.length, `pages garages : aucune vidéo chargée (${vids.length})`);
     ok(bytes < 1.2 * 1024 * 1024, `poids du premier écran à 390×844 : ${(bytes / 1024).toFixed(0)} Ko (< 1 229 Ko)`);
     await ctx.close();
   }

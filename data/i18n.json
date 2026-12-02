@@ -230,7 +230,7 @@
       "Déplacer",
       "Annuler"
     ],
-    "confirm_reply": "Merci, c'est confirmé. À jeudi !",
+    "confirm_reply": "Merci, c'est confirmé. À demain !",
     "confirm_chip": "Confirmé par le client",
     "price_h2": "Dès {{offre.min_eur}} HT <em>par mois.</em>",
     "price_start": "Demander une démo",
@@ -677,7 +677,7 @@
         [
           [
             "her",
-            "Mercredi 18 à 9h, ça vous va ?"
+            "Mercredi à 9h, ça vous va ?"
           ],
           [
             "me",
@@ -685,7 +685,7 @@
           ],
           [
             "her",
-            "Jeudi 19 à 10h, c’est libre. C’est à quel nom ?"
+            "Jeudi à 10h, c’est libre. C’est à quel nom ?"
           ]
         ],
         [
@@ -866,22 +866,22 @@
         "Janet",
         "Vous"
       ],
-      "jour": "Jeudi 19 novembre",
-      "jour_court": "jeudi 19 nov.",
+      "jour": "Demain",
+      "jour_court": "Demain",
       "pris": "Pris",
       "libre": "Libre",
       "resume_t": "Résumé de l'appel",
       "confirme": "Confirmé",
       "rappel": "Rappel envoyé la veille.",
       "consigne": [
-        "Bloque-moi la journée de demain.",
-        "C'est bloqué. Personne ne pourra réserver demain."
+        "Bloque-moi la semaine prochaine.",
+        "C'est bloqué. Personne ne pourra réserver la semaine prochaine."
       ],
       "sous": "Celya",
       "generique": {
         "appel": [
           "Bonjour, je voudrais un rendez-vous cette semaine.",
-          "Je peux vous proposer jeudi 19 novembre à 10 h.",
+          "Je peux vous proposer demain à 10 h.",
           "Parfait."
         ],
         "heures": [
@@ -901,13 +901,14 @@
           ],
           [
             "Créneau",
-            "Jeudi 19 nov. · 10:00"
+            "Demain · 10:00"
           ]
         ],
-        "confirmation": "Bonjour Mme Lambert, votre rendez-vous est enregistré : jeudi 19 novembre à 10:00."
+        "confirmation": "Bonjour Mme Lambert, votre rendez-vous est enregistré : demain à 10:00."
       }
     },
     "mbar_callback": "Être rappelé",
+    "lp_reassure": "Essai gratuit {{offre.essai}} jours · Sans engagement · Résiliable chaque mois",
     "cases_generique": {
       "rdv_t": "Un rendez-vous",
       "rdv_p": "Le créneau est réservé pendant l'appel, dans votre agenda.",
@@ -927,7 +928,7 @@
       ],
       [
         "Rendez-vous pris",
-        "jeudi 19 nov. · 10h"
+        "Demain · 10:00"
       ],
       [
         "Résumé envoyé",
@@ -1165,7 +1166,7 @@
       "Verplaatsen",
       "Annuleren"
     ],
-    "confirm_reply": "Bedankt, bevestigd. Tot donderdag!",
+    "confirm_reply": "Bedankt, bevestigd. Tot morgen!",
     "confirm_chip": "Bevestigd door de klant",
     "price_h2": "Vanaf {{offre.min_eur}} excl. btw <em>per maand.</em>",
     "price_start": "Vraag een demo",
@@ -1589,7 +1590,7 @@
         [
           [
             "her",
-            "Woensdag 18 om 9 uur, past dat?"
+            "Woensdag om 9 uur, past dat?"
           ],
           [
             "me",
@@ -1597,7 +1598,7 @@
           ],
           [
             "her",
-            "Donderdag 19 om 10 uur is vrij. Op welke naam?"
+            "Donderdag om 10 uur is vrij. Op welke naam?"
           ]
         ],
         [
@@ -1778,22 +1779,22 @@
         "Janet",
         "U"
       ],
-      "jour": "Donderdag 19 november",
-      "jour_court": "do 19 nov.",
+      "jour": "Morgen",
+      "jour_court": "Morgen",
       "pris": "Bezet",
       "libre": "Vrij",
       "resume_t": "Samenvatting van het gesprek",
       "confirme": "Bevestigd",
       "rappel": "Herinnering de dag voordien verstuurd.",
       "consigne": [
-        "Blokkeer morgen de hele dag voor mij.",
-        "Dat is geblokkeerd. Niemand kan morgen nog reserveren."
+        "Blokkeer volgende week voor mij.",
+        "Dat is geblokkeerd. Niemand kan volgende week nog reserveren."
       ],
       "sous": "Celya",
       "generique": {
         "appel": [
           "Goedendag, ik had graag een afspraak deze week.",
-          "Ik kan u donderdag 19 november om 10 uur voorstellen.",
+          "Ik kan u morgen om 10 uur voorstellen.",
           "Perfect."
         ],
         "heures": [
@@ -1813,13 +1814,14 @@
           ],
           [
             "Moment",
-            "Do 19 nov. · 10.00 u"
+            "Morgen · 10.00 u"
           ]
         ],
-        "confirmation": "Goedendag mevr. Lambert, uw afspraak is genoteerd: donderdag 19 november om 10.00 u."
+        "confirmation": "Goedendag mevr. Lambert, uw afspraak is genoteerd: morgen om 10.00 u."
       }
     },
     "mbar_callback": "Bel mij terug",
+    "lp_reassure": "Gratis proef van {{offre.essai}} dagen · Zonder verbintenis · Maandelijks opzegbaar",
     "cases_generique": {
       "rdv_t": "Een afspraak",
       "rdv_p": "Het moment wordt tijdens het gesprek vastgelegd, in uw agenda.",
@@ -1839,7 +1841,7 @@
       ],
       [
         "Afspraak ingepland",
-        "donderdag 19 nov. · 10u"
+        "Morgen · 10:00"
       ],
       [
         "Samenvatting verstuurd",
@@ -2046,7 +2048,7 @@
       "Reschedule",
       "Cancel"
     ],
-    "confirm_reply": "Thanks, that's confirmed. See you Thursday!",
+    "confirm_reply": "Thanks, that's confirmed. See you tomorrow!",
     "confirm_chip": "Confirmed by the customer",
     "price_h2": "From {{offre.min_eur}} excl. VAT <em>a month.</em>",
     "price_start": "Request a demo",
@@ -2410,7 +2412,7 @@
         [
           [
             "her",
-            "Wednesday 18th at 9, does that suit you?"
+            "Wednesday at 9, does that suit you?"
           ],
           [
             "me",
@@ -2418,7 +2420,7 @@
           ],
           [
             "her",
-            "Thursday 19th at 10 is free. What name is it under?"
+            "Thursday at 10 is free. What name is it under?"
           ]
         ],
         [
@@ -2599,22 +2601,22 @@
         "Janet",
         "You"
       ],
-      "jour": "Thursday 19 November",
-      "jour_court": "Thu 19 Nov",
+      "jour": "Tomorrow",
+      "jour_court": "Tomorrow",
       "pris": "Busy",
       "libre": "Free",
       "resume_t": "Call summary",
       "confirme": "Confirmed",
       "rappel": "Reminder sent the day before.",
       "consigne": [
-        "Block out tomorrow for me.",
-        "Done. Nobody can book tomorrow."
+        "Block out next week for me.",
+        "Done. Nobody can book next week."
       ],
       "sous": "Celya",
       "generique": {
         "appel": [
           "Hello, I'd like an appointment this week.",
-          "I can offer you Thursday 19 November at 10 am.",
+          "I can offer you tomorrow at 10 am.",
           "Perfect."
         ],
         "heures": [
@@ -2634,10 +2636,10 @@
           ],
           [
             "Slot",
-            "Thu 19 Nov · 10:00"
+            "Tomorrow · 10:00"
           ]
         ],
-        "confirmation": "Hello Mrs Lambert, your appointment is booked: Thursday 19 November at 10:00."
+        "confirmation": "Hello Mrs Lambert, your appointment is booked: tomorrow at 10:00."
       }
     },
     "mbar_callback": "Call me back",
@@ -2660,7 +2662,7 @@
       ],
       [
         "Appointment booked",
-        "Thursday 19 Nov · 10am"
+        "Tomorrow · 10:00"
       ],
       [
         "Summary sent",

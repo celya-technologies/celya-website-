@@ -9,6 +9,7 @@ import path from 'node:path';
 import { esc, strip, eur, num, ROOT } from '../lib/core.mjs';
 import { ancre } from '../lib/jsonld.mjs';
 import { trialBtn } from './shell.mjs';
+import { iphone, confirmPhone, ordersPhone } from './iphone.mjs';
 
 const H = (lvl, html, attrs = '') => `<h${lvl}${attrs}>${html}</h${lvl}>`;
 
@@ -179,31 +180,26 @@ export function agenda(c, celyaText) {
 </div></section>`;
 }
 
-/* ---------- téléphone (cadre Celya) et vraies captures ----------
- * On ne dessine pas l'interface de WhatsApp ni celle de Google : le cadre de
- * téléphone est sobre, aux couleurs Celya, et attend une vraie capture. Tant
- * que assets/captures/<nom>.webp n'existe pas, l'illustration reste, marquée
- * « Exemple ». Déposer le fichier et relancer le générateur suffit. */
+/* ---------- téléphone et vraies captures ----------
+ * Décision de Bora du 02/12/2026 : un seul cadre de téléphone pour tout le
+ * site, l'iPhone de l'accueil (./iphone.mjs), sans mention « Exemple » ; la
+ * confirmation et les consignes y ont l'interface WhatsApp de l'accueil. Le
+ * cadre plat aux couleurs Celya (.phone, phone(), exTag) a disparu. Si une
+ * vraie capture existe (assets/captures/<nom>.webp), elle prend la place de
+ * l'écran dessiné, dans le même iPhone : déposer le fichier et relancer le
+ * générateur suffit. */
 const SHOTS = { confirmation: 'whatsapp-confirmation', consignes: 'whatsapp-consignes', agenda: 'google-agenda' };
 export function capture(c, key, cls = '') {
   const rel = `assets/captures/${SHOTS[key]}.webp`;
   if (!fs.existsSync(path.join(ROOT, rel))) return null;
-  return `<figure class="phone phone-shot ${cls}"><img src="${c.root}${rel}" alt="${esc(c.t.captures[key])}" loading="lazy" decoding="async"></figure>`;
+  return iphone(`<img class="iph-shot" src="${c.root}${rel}" alt="" loading="lazy" decoding="async">`, { cls: cls, label: esc(c.t.captures[key]) });
 }
-export const exTag = (c) => `<span class="ex-tag">${c.t.example}</span>`;
-
-function phone(head, body, cls = '', tag = '') {
-  return `<div class="phone ${cls}" aria-hidden="true">${tag}<div class="ph-scr"><div class="ph-head">${head}</div><div class="ph-body">${body}</div></div></div>`;
-}
-const bubble = (who, text, time, cls = '') => `<span class="bub bub-${who} ${cls}"><span>${text}</span><time>${time}</time></span>`;
 
 /* ---------- 9. consignes par WhatsApp ---------- */
 
 export function orders(c) {
   const { t } = c;
-  const chat = t.orders_chat.map(([w, x, h], i) => bubble(w, x, h, i >= 4 ? 'pop' : '')).join('');
-  const ph = capture(c, 'consignes') || phone(`<span class="ph-av">${cVoice('cv-xs', false)}</span><span><b>${t.orders_head}</b><small>${t.orders_sub}</small></span>`,
-    `<span class="ph-day">${t.today}</span>${chat}`, '', exTag(c));
+  const ph = capture(c, 'consignes') || ordersPhone(c);
   return `<section class="sec"><div class="w split">
 ${ph}
 <div class="split-t">
@@ -221,9 +217,8 @@ ${H(2, t.orders_h2)}
 export function confirm(c, k) {
   const { t, root } = c;
   const rows = t.confirm_rows.map(([b, p]) => `<div class="cf-row"><span class="cf-b">${b}</span><p>${p}</p></div>`).join('');
-  const body = `<span class="ph-day">${t.today}</span>${bubble('her', `${k.message}<br><b>${k.quand}</b><br>${k.quoi}<br>${k.ou}`, '14:06')}<span class="ph-btns">${t.confirm_btns.map((b) => `<span>${b}</span>`).join('')}</span>${bubble('me', t.confirm_btns[0], '14:07')}${bubble('her', k.reponse, '14:07', 'pop')}`;
   const shot = capture(c, 'confirmation');
-  const ph = shot || phone(`<span class="ph-av ph-av-ink">${k.initiales}</span><span><b>${k.entreprise}</b><small>${t.confirm_pro}</small></span>`, body, '', exTag(c));
+  const ph = shot || confirmPhone(c, k);
   return `<section class="sec bg-cream"><div class="w split split-r">
 <div class="split-t">
 <p class="label label-ic"><img src="${root}assets/brand/whatsapp.svg" width="22" height="22" alt="">${t.confirm_label}</p>
@@ -307,14 +302,15 @@ export function faq(c, block, { id = 'faq' } = {}) {
 }
 
 /** demoHref / demoLabel : cible et libellé de « Demander une démo » (pages d'atterrissage : « #lp » et
- *  « Être rappelé pour une démo », le bouton du formulaire ; décisions de Bora des 16 et 17/11/2026) */
-export function ctaFinal(c, block, { demoHref = '', demoLabel = '' } = {}) {
+ *  « Être rappelé pour une démo », le bouton du formulaire ; décisions de Bora des 16 et 17/11/2026).
+ *  after : une ligne sous les boutons (pages d'atterrissage : la réassurance, 02/12/2026) */
+export function ctaFinal(c, block, { demoHref = '', demoLabel = '', after = '' } = {}) {
   const { h2, body } = splitH2(block.html);
   return `<section class="sec-panel"><div class="panel bg-ink cta-final">
 ${cVoice('cv-bg')}
 <div class="cta-in">${h2.replace('<h2', '<h2 class="h-xl"')}
 ${body ? `<div class="cta-p">${body}</div>` : `<p class="cta-p">${c.t.cta_final_lead}</p>`}
-${ctaPairDark(c, demoHref, demoLabel)}
+${ctaPairDark(c, demoHref, demoLabel)}${after ? `\n${after}` : ''}
 </div>
 </div></section>`;
 }
@@ -373,6 +369,42 @@ export function heroMedia(c) {
 </div>`;
 }
 
+/* ---------- la ligne de réassurance des pages d'atterrissage (02/12/2026) ----------
+ * « Essai gratuit N jours · Sans engagement · Résiliable chaque mois » :
+ * texte dans data/i18n.json (lp_reassure), durée par le jeton {{offre.essai}}
+ * (data/offre.json, regles.essai_jours), jamais en dur. Sous les boutons du
+ * héros, sous le bouton du formulaire et sous l'appel final ; aucun lien. */
+export function reassure(c) {
+  return `<p class="lp-ok">${c.t.lp_reassure}</p>`;
+}
+
+/* ---------- l'image de fond des pages d'atterrissage d'un métier (02/12/2026) ----------
+ * Demande du 02/12/2026 (lot « prêt pour les pubs ») : sur les pages
+ * d'atterrissage garages, la vidéo générique (un atelier sans voiture) cède la
+ * place à la photo du métier (assets/metiers/<nom>-{800,1600}.{avif,webp} :
+ * pont élévateur, mécano, lumière chaude). <picture> avif puis webp, largeur
+ * et hauteur posées (aucun saut de mise en page), fetchpriority="high" et
+ * préchargée par heroPicturePreload() dans le <head> : c'est l'image du LCP.
+ * Même cadre (.hv-media) et même voile que la vidéo ; le recadrage portrait
+ * sur téléphone est dans celya.css (.hv-pic). Aucune animation. */
+const PIC_W = [800, 1600];
+const picSet = (c, name, ext) => PIC_W.map((w) => `${c.root}assets/metiers/${name}-${w}.${ext} ${w}w`).join(', ');
+/* sous 861 px la photo est sous le texte, recadrée en largeur : elle
+ * s'affiche jusqu'à ~1,7 × la largeur de l'écran ; au-dessus, pleine largeur */
+const PIC_SIZES = '(max-width: 860px) 170vw, 100vw';
+export function heroPicture(c, name) {
+  for (const w of PIC_W) for (const e of ['avif', 'webp']) {
+    if (!fs.existsSync(path.join(ROOT, `assets/metiers/${name}-${w}.${e}`))) throw new Error(`assets/metiers/${name}-${w}.${e} introuvable`);
+  }
+  return `<div class="hv-media hv-pic" aria-hidden="true">
+<picture><source type="image/avif" srcset="${picSet(c, name, 'avif')}" sizes="${PIC_SIZES}"><source type="image/webp" srcset="${picSet(c, name, 'webp')}" sizes="${PIC_SIZES}"><img src="${c.root}assets/metiers/${name}-1600.webp" srcset="${picSet(c, name, 'webp')}" sizes="${PIC_SIZES}" width="1600" height="900" alt="" fetchpriority="high"></picture>
+</div>`;
+}
+/** Le préchargement de cette image, pour le <head> (même srcset, même sizes : le navigateur ne la charge qu'une fois) */
+export function heroPicturePreload(c, name) {
+  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${picSet(c, name, 'avif')}" imagesizes="${PIC_SIZES}" fetchpriority="high">`;
+}
+
 /* ---------- « Comment ça marche » en quatre étapes (accueils, pages d'atterrissage) ---------- */
 
 /** block : section de la page source (H2 + <ol class="steps">), attrs.kick, attrs.sid */
@@ -385,8 +417,8 @@ ${body}
 }
 
 /* ---------- la scène « Un appel, de bout en bout » (lot conversion du 16/11/2026) ----------
- * Un téléphone aux couleurs Celya (on ne reproduit l'interface ni de WhatsApp
- * ni de Google), mention « Exemple » visible. Cinq étapes sur une boucle de
+ * Dans l'iPhone de l'accueil, partout depuis le 02/12/2026 (avant : un cadre
+ * plat aux couleurs Celya, mention « Exemple »). Cinq étapes sur une boucle de
  * 15 s : l'appel, le rendez-vous, le résumé au patron, la confirmation du
  * client, la consigne du patron. CSS seul (transform / opacity, quatre
  * @keyframes), aucun JS qui tourne ; toute la scène se met en pause d'un bloc
@@ -412,7 +444,8 @@ const STEP = 3; /* secondes par étape : 5 × 3 = 15 s */
  * qui reçoit l'écran (en-tête + corps) ; l'iPhone réaliste des accueils, sans
  * mention « Exemple » (décision 2). Avec un cadre, la liste reçoit sa barre de
  * cinq segments (nt-prog) : sous 720 px, les étapes défilent en bande au-dessus
- * du téléphone, en phase avec lui. Sans cadre : la scène d'avant, à l'octet. */
+ * du téléphone, en phase avec lui. Sans frame (toutes les autres pages, depuis
+ * le 02/12/2026) : le même iPhone, sans la barre de segments. */
 export function scene(c, ex, { compact = false, drive = false, frame = null } = {}) {
   const { t } = c;
   const sc = t.scene;
@@ -437,7 +470,8 @@ export function scene(c, ex, { compact = false, drive = false, frame = null } = 
 
   const screen = `<div class="ph-head"><span class="ph-av">${cVoice('cv-xs', false)}</span><span><b>Janet</b><small>${sc.sous}</small></span></div>
 <div class="ph-body scn-body">${s1}${s2}${s3}${s4}${s5}</div>`;
-  const phone = frame ? frame(screen) : `<div class="phone scn-ph" aria-hidden="true">${exTag(c)}<div class="ph-scr">${screen}</div></div>`;
+  /* le cadre : l'iPhone, partout (02/12/2026) ; frame (accueils) le donne aussi, et ajoute la barre de cinq segments */
+  const phone = frame ? frame(screen) : iphone(screen, { cls: 'phone scn-ph' });
   /* le téléphone est décoratif (aria-hidden) : les étapes se lisent dans la liste à côté */
 
   if (compact) {
