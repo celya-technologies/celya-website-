@@ -56,6 +56,9 @@ mais il ne couvre pas tout le tableau — la relecture reste obligatoire.
   liés à leur appel : confirmation, rappel, modification. **Outlook n'est pas
   relié** et ne s'annonce pas. Les maquettes de téléphone restent aux couleurs
   Celya : on ne reproduit pas l'interface de WhatsApp ni celle de Google.
+  (Remplacé le 02/12/2026, décision de Bora : l'iPhone de l'accueil et son
+  écran WhatsApp servent sur toutes les pages ; Google Agenda ne s'imite
+  toujours pas. Voir le lot « prêt pour les pubs Meta et Google ».)
 - aucune revendication multilingue au-delà de FR + NL **en promesse de service**
 - **aucun chiffre sans sa source et sa date**
 - **aucun tiret long « — » (U+2014), nulle part sur le site : décision de Bora
@@ -285,7 +288,9 @@ nouveau système comme référence.
   captures (`assets/captures/whatsapp-confirmation.webp`,
   `whatsapp-consignes.webp`, `google-agenda.webp`). Tant qu'un fichier manque,
   l'illustration reste, avec la mention « Exemple ». Dès qu'il est déposé,
-  relancer `node _src/build.mjs` suffit.
+  relancer `node _src/build.mjs` suffit. (Remplacé le 02/12/2026 : l'iPhone
+  et l'écran WhatsApp de l'accueil partout, plus de mention « Exemple » ; une
+  vraie capture déposée prend la place de l'écran dessiné, dans l'iPhone.)
 - **Une image ne paraît jamais deux fois sur une même page.** Si un métier
   manque d'images, rien n'est inventé : la carte reste sans visuel, et la liste
   de ce qu'il faut générer est dans la PR.
@@ -641,9 +646,11 @@ Les cinq décisions, et leur portée exacte :
    attendent de vraies captures » sont remplacés par des iPhone (`iphone()`,
    `waPhone()`). Cette décision remplace, **pour les accueils seulement**,
    « on ne reproduit pas l'interface de WhatsApp ». Elle ne permet pas
-   d'imiter Google Agenda. Les autres pages gardent leurs cadres Celya.
+   d'imiter Google Agenda. Les autres pages gardent leurs cadres Celya
+   (étendue à toutes les pages le 02/12/2026, décision de Bora).
 2. **Plus de mention « Exemple »** sur les illustrations des accueils (scène,
-   fiche, semaine d'agenda, téléphones). Elle reste partout ailleurs.
+   fiche, semaine d'agenda, téléphones). Elle reste partout ailleurs
+   (disparue de toutes les pages le 02/12/2026, décision de Bora).
 3. **Exception au héros « H1, une phrase et les deux boutons, rien de plus »,
    sur les trois accueils seulement** : le héros porte aussi la carte « L'appel
    / Le résumé » (deux onglets en boutons radio, aucun JS ; l'appel est une
@@ -783,6 +790,43 @@ Vérifié par `node tests/lp.mjs` (photo, préchargement, plus de vidéo sur les
 pages garages ; réassurance trois fois par page, et la page rendue avec une
 autre durée d'essai porte cette durée ; aucune page servie ne contient
 « 19 nov »). Captures de la prévisualisation : `docs/captures-02-12/`.
+
+**Même lot, même PR (#40), décision de Bora du 2 décembre 2026 : un seul
+cadre de téléphone pour tout le site.** L'iPhone de l'accueil (île, barre
+d'état, tranche) remplace partout l'ancien cadre plat aux couleurs Celya, et
+la mention « Exemple » disparaît partout ; ceci remplace la portée « accueils
+seulement » des décisions 1 et 2 du 28/11 et les cadres sobres du 15/11
+(Google Agenda ne s'imite toujours pas).
+
+- `iphone()`, `waPhone()`, `confirmPhone()`, `ordersPhone()` vivent dans
+  `_src/components/iphone.mjs`, écrits une fois ; `accueil.mjs` et
+  `blocks.mjs` les importent (les trois accueils sont restés identiques à
+  l'octet au déplacement). `scene()` prend l'iPhone par défaut (l'option
+  `frame` des accueils ajoute seulement la barre de cinq segments) ;
+  `confirm()` et `orders()` (pages métiers, articles) montrent le même écran
+  WhatsApp que l'accueil ; `capture()` pose une vraie capture dans l'iPhone.
+  `phone()`, `exTag` et le CSS du cadre plat (`.phone`, `.ph-scr`, `.ex-tag`,
+  `.phone-shot`) ont disparu.
+- **Mêmes tailles qu'à l'accueil** : 282 × 580, à 90 % sous 720 px (la règle
+  `.p-home .iph` vaut désormais pour tout `.iph`). Le redressement au
+  défilement (`iph-lift`) et la bande d'étapes restent propres aux accueils
+  (exception datée du 28/11).
+- Trois ajustements, pour que rien ne dépasse ni ne soit rogné : dans la scène
+  qui suit le doigt (pages d'atterrissage), l'iPhone prend sa hauteur de son
+  écran (`--bh`) : 580 px quand la place y est, moins sinon, et il tient sous
+  l'en-tête épinglé dès 600 px de haut ; en mouvement réduit, l'iPhone de la
+  scène prend la hauteur des cinq étapes empilées (sur l'accueil, depuis le
+  28/11, elles étaient rognées) ; la conversation WhatsApp est un peu plus
+  serrée (marges et interlignes, textes toujours à 14 px) : les consignes
+  débordaient de l'écran de 5 px en FR, 19 en EN et 50 en NL, accueils
+  compris.
+
+Vérifié par `node tests/telephones.mjs` (et `--mutants`) : aucune page avec un
+cadre plat (`.phone` sans `.iph`) ni l'étiquette `ex-tag`, tout iPhone complet,
+plus de CSS ni de source de l'ancien cadre ; dans Chromium à 360, 390, 768 et
+1440 px (pages métiers, pages d'atterrissage, articles, blog ; FR, NL, EN),
+chaque iPhone dans la largeur de l'écran, rien ne dépasse de la page, aucune
+étape ni aucun message coupé.
 
 **Exception datée — lot « design & proportions » du 11 septembre 2026, validé
 par Bora le même jour.** Ce lot est un brief CSS : `bento.css` y est modifié
@@ -1006,6 +1050,8 @@ node tests/migration.mjs             # toute page servie sur le nouveau gabarit 
 node tests/texte-conserve.mjs        # aucun paragraphe perdu par la migration
 node tests/outils.mjs                # modèles, check-lists, grilles, calculateurs répondent
 node tests/scene.mjs                 # la scène : placement, textes, pause, mouvement réduit, aucun chiffre, pilotée au défilement (23/11)
+node tests/telephones.mjs            # un seul cadre de téléphone (l'iPhone), aucun .phone plat ni « Exemple », rien de coupé (02/12)
+node tests/telephones.mjs --mutants  # chaque vérification ci-dessus crie sur une copie cassée
 node tests/lp.mjs                    # pages d'atterrissage : ordre (23/11), pastille, formulaire, carrousel des prix, barre mobile, photo garages, réassurance, aucune date figée (02/12)
 node tests/dates.mjs                 # chaque jour de la semaine correspond à sa date (2026 par défaut)
 node tests/attribution.mjs           # UTM / gclid / fbclid : session sans accord, 90 jours après « Accepter », rien après « Refuser »
