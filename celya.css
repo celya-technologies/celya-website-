@@ -1354,11 +1354,11 @@ fieldset.f-moment{border:0;padding:0;margin:0;display:flex;flex-direction:column
 /* ordinateur : un haut de page long, la vidéo à droite fondue à gauche et en
    bas, le fond peint derrière le texte, le titre éparpillé sur la hauteur */
 @media (min-width:1100px){
-  .nh{padding:84px 0 0;background:transparent}
-  .nh-frame{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);height:calc(100vh - 84px);min-height:760px;max-height:1040px;padding:0 0 0 max(56px,calc((100vw - 1240px)/2 + 24px));overflow:visible}
-  .nh-v{left:auto;right:0;width:62%;border-radius:40px;object-position:70% 50%;transform-origin:72% 45%;
+  .nh{--nh-top:84px;padding:var(--nh-top) 0 0;background:transparent} /* --nh-top : la place de l'en-tête flottant */
+  .nh-frame{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);height:calc(100vh - var(--nh-top));min-height:760px;max-height:1040px;padding:0 0 0 max(56px,calc((100vw - 1240px)/2 + 24px));overflow:visible}
+  .nh-v{top:calc(-1 * var(--nh-top));left:auto;right:0;width:62%;height:calc(100% + var(--nh-top));object-position:70% 50%;transform-origin:100% 45%;
     -webkit-mask-image:linear-gradient(90deg,transparent calc(13vw - 40px),#000 calc(13vw + 140px)),linear-gradient(180deg,#000 40%,transparent 100%);-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent calc(13vw - 40px),#000 calc(13vw + 140px)),linear-gradient(180deg,#000 40%,transparent 100%);mask-composite:intersect} /* le bord gauche reste transparent sous la fin de « à votre place. » (contraste) */
+    mask-image:linear-gradient(90deg,transparent calc(13vw - 40px),#000 calc(13vw + 140px)),linear-gradient(180deg,#000 40%,transparent 100%);mask-composite:intersect} /* la vidéo monte sous l'en-tête jusqu'en haut de la page, sans coin arrondi, et recule ancrée à droite : aucune bande du fond peint au-dessus ni à droite d'elle ; le bord gauche reste transparent sous la fin de « à votre place. » (contraste) */
   .nh-txt{grid-column:1;align-self:stretch;position:relative;z-index:1;display:flex;flex-direction:column;padding:clamp(48px,9vh,96px) 24px clamp(64px,11vh,120px) 0}
   .nh h1{font-size:clamp(58px,5.4vw,88px);line-height:1;letter-spacing:-.035em;text-shadow:0 0 14px rgba(250,241,228,.95),0 0 40px rgba(250,241,228,.85)}
   .nh h1 em{display:block;width:max-content;max-width:calc(100vw - 112px);margin:clamp(28px,6vh,72px) 0 0 clamp(80px,11vw,180px);font-size:.92em;line-height:1.02}
