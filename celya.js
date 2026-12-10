@@ -327,6 +327,7 @@
   });
   /* identifiant unique d'un envoi : le même part à web-lead et dans generate_lead
      (dédoublonnage futur du pixel Meta et des envois depuis le serveur) */
+  function cookie(n){var m=document.cookie.match(new RegExp('(?:^|;\\s*)'+n+'=([^;]*)'));return m?m[1]:'';}
   function eventId(){try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);}
 
   /* ---- attribution : UTM et identifiants de clic, lus à l'arrivée ----
@@ -337,7 +338,7 @@
      paramètres remplace l'ancienne. Après « Refuser », ou sans accord à
      l'ouverture d'une page (accord retiré en effaçant les données du site),
      localStorage ne garde rien. */
-  var ATTR_KEY='celya-attrib',ATTR_DAYS=90,PARAMS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'];
+  var ATTR_KEY='celya-attrib',ATTR_DAYS=90,PARAMS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid','placement']; /* placement : réseau et emplacement d'une pub Meta (fb_…, ig_…), 10/12/2026 */
   function readAttr(){try{return JSON.parse(sessionStorage.getItem(ATTR_KEY)||'{}')||{};}catch(e){return {};}}
   function readKept(){
     try{
@@ -395,6 +396,12 @@
         event_id:eventId()
       };
       PARAMS.forEach(function(k){body[k]=val(k);});
+      /* pour l'envoi de la demande à Meta depuis le serveur (lot du 10/12/2026) :
+         l'accord toujours, la page sans paramètres ni ancre ; les cookies du pixel
+         et la date d'arrivée seulement avec l'accord, sinon rien ne part */
+      body.consent_ads=consented();
+      body.page_url=location.origin+location.pathname;
+      if(body.consent_ads){var fbp=cookie('_fbp'),fbc=cookie('_fbc'),at=readAttr().t;if(fbp)body.fbp=fbp;if(fbc)body.fbc=fbc;if(at>0)body.attrib_t=at;}
       if(btn){btn.disabled=true;btn.textContent=f.getAttribute('data-sending')||'…';}
       fetch('https://piufpzeicmvgtieybgra.supabase.co/functions/v1/web-lead',{
         method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)

@@ -102,7 +102,7 @@ async function main() {
     {
       const { ctx, external, leads } = await context(browser, { consent: 'denied' });
       const p = await ctx.newPage();
-      await p.goto(base + rel + '?utm_source=google&utm_medium=cpc&utm_campaign=garages-bxl&utm_content=ad1&utm_term=secretariat&gclid=G-123&fbclid=F-456', { waitUntil: 'load' });
+      await p.goto(base + rel + '?utm_source=google&utm_medium=cpc&utm_campaign=garages-bxl&utm_content=ad1&utm_term=secretariat&gclid=G-123&fbclid=F-456&placement=fb_feed', { waitUntil: 'load' });
       /* 1. erreurs */
       await p.click('form[data-lead] button[type=submit]');
       ok(await p.locator('form[data-lead] .f-err.on').count() === 1, 'envoi à vide : message d\'erreur affiché');
@@ -113,7 +113,7 @@ async function main() {
       ok(hp.x < 0 && hp.tab === -1, 'honeypot « website » hors écran et hors tabulation');
       /* 3. champs cachés */
       const hid = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('form[data-lead] input[type=hidden]')].map((i) => [i.name, i.value])));
-      ok(hid.utm_source === 'google' && hid.utm_campaign === 'garages-bxl' && hid.utm_term === 'secretariat' && hid.gclid === 'G-123' && hid.fbclid === 'F-456', 'champs cachés remplis depuis l\'URL (utm_*, gclid, fbclid)');
+      ok(hid.utm_source === 'google' && hid.utm_campaign === 'garages-bxl' && hid.utm_term === 'secretariat' && hid.gclid === 'G-123' && hid.fbclid === 'F-456' && hid.placement === 'fb_feed', 'champs cachés remplis depuis l\'URL (utm_*, gclid, fbclid, placement)');
       ok(hid.landing_page === '/' + rel, 'page d\'origine = page d\'arrivée');
       /* les UTM survivent à une navigation sans paramètres */
       await p.goto(base + rel, { waitUntil: 'load' });
@@ -132,6 +132,7 @@ async function main() {
       ok(L.source === 'demo form' && L.metier === 'garages' && L.moment === 'matin' && L.consent_contact === true && L.website === '', 'corps : source « demo form », métier, moment, accord (consent_contact: true sans case), honeypot vide');
       ok(!('need' in L), 'corps : message vide → aucun champ need envoyé');
       ok(L.utm_campaign === 'garages-bxl' && L.gclid === 'G-123' && L.fbclid === 'F-456' && L.landing_page === '/' + rel && L.page === '/' + rel, 'corps : attribution et pages transmises');
+      ok(L.placement === 'fb_feed' && L.consent_ads === false && L.page_url === base.replace(/\/$/, '') + '/' + rel && !('fbp' in L) && !('fbc' in L) && !('attrib_t' in L), 'corps : placement transmis, consent_ads: false, page_url sans paramètres, ni fbp, ni fbc, ni attrib_t (10/12/2026)');
       ok(/merci\.html$/.test(p.url()), 'redirection vers merci.html');
       const dl = await p.evaluate(() => (window.dataLayer || []).filter((e) => e && e.event && e.event !== 'gtm.js').length);
       ok(dl === 0, 'sans accord : aucun événement dans dataLayer');

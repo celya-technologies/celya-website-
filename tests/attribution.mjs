@@ -17,7 +17,10 @@
  *   5. nouvelle arrivée avec d'autres paramètres → elle remplace l'ancienne ;
  *   6. « Refuser » → localStorage vide, même s'il gardait une attribution ;
  *   7. accord retiré (données du site effacées, attribution restée) → effacée à l'ouverture ;
- *   8. aucun écouteur nouveau (tests/budget-rendu.mjs le vérifie aussi).
+ *   8. aucun écouteur nouveau (tests/budget-rendu.mjs le vérifie aussi) ;
+ *   9. ce qui part pour l'envoi à Meta depuis le serveur (10/12/2026) : consent_ads
+ *      toujours, page_url sans ? ni #, placement avec ou sans accord ; fbp, fbc et
+ *      attrib_t seulement avec l'accord, jamais vides.
  *
  *   node tests/attribution.mjs */
 import fs from 'node:fs';
@@ -152,6 +155,61 @@ console.log('\n6. « Refuser »');
   const L = await send(p, leads);
   ok(L && L.gclid === '', '   et rien n\'est envoyé');
   await ctx.close();
+}
+
+console.log('\n9. ce que web-lead reçoit pour l\'envoi à Meta depuis le serveur (10/12/2026)');
+{
+  const origin = base.replace(/\/$/, '');
+  const COOKIES = [
+    { name: '_fbp', value: 'fb.1.1765353600000.1234567890', url: origin },
+    { name: '_fbc', value: 'fb.1.1765353600000.IwAR-test_fbclid', url: origin },
+  ];
+  const avec = (consent) => ({ cookies: [], origins: [{ origin, localStorage: [{ name: 'celya-consent', value: consent }] }] });
+  const FBP = ['fbp', 'fbc', 'attrib_t'];
+
+  /* refus : les cookies Meta sont là (déposés avant le refus), rien n'en part */
+  {
+    const { ctx, p, leads } = await tab({ state: avec('denied') });
+    await ctx.addCookies(COOKIES);
+    await p.goto(base + LP + '?fbclid=F-REFUS&placement=ig_reels', { waitUntil: 'load' });
+    const L = await send(p, leads);
+    ok(L && L.consent_ads === false, `refus : consent_ads === false (${L && JSON.stringify(L.consent_ads)})`);
+    ok(L && FBP.every((k) => !(k in L)), `refus : ni fbp, ni fbc, ni attrib_t dans le corps, même avec _fbp et _fbc présents (${L && FBP.filter((k) => k in L).join(', ')})`);
+    ok(L && L.placement === 'ig_reels', `refus : placement part quand même, comme les autres paramètres d'attribution (${L && L.placement})`);
+    await ctx.close();
+  }
+  /* aucun choix encore (bandeau ouvert) : même chose qu'un refus */
+  {
+    const { ctx, p, leads } = await tab();
+    await ctx.addCookies(COOKIES);
+    await p.goto(base + 'demo.html', { waitUntil: 'load' });
+    const L = await send(p, leads);
+    ok(L && L.consent_ads === false && FBP.every((k) => !(k in L)), 'sans choix : consent_ads === false, rien du pixel');
+    await ctx.close();
+  }
+  /* accord, cookies Meta posés */
+  {
+    const { ctx, p, leads } = await tab({ state: avec('granted'), at: T0 + 3 * DAY });
+    await ctx.addCookies(COOKIES);
+    await p.goto(base + LP + '?fbclid=F-ACCORD&placement=ig_reels#formulaire', { waitUntil: 'load' });
+    const L = await send(p, leads);
+    ok(L && L.consent_ads === true, 'accord : consent_ads === true');
+    ok(L && L.fbp === COOKIES[0].value && L.fbc === COOKIES[1].value, `accord : _fbp et _fbc partent à l'identique (${L && L.fbp} · ${L && L.fbc})`);
+    ok(L && typeof L.attrib_t === 'number' && L.attrib_t === T0 + 3 * DAY, `accord : attrib_t est la date d'arrivée de l'attribution (${L && L.attrib_t})`);
+    ok(L && L.placement === 'ig_reels' && L.fbclid === 'F-ACCORD', `accord : placement et fbclid partent (${L && L.placement})`);
+    ok(L && L.page_url === origin + '/' + LP && !/[?#]/.test(L.page_url), `page_url sans paramètres ni ancre, même arrivé avec ?fbclid=… (${L && L.page_url})`);
+    await ctx.close();
+  }
+  /* accord, sans cookie Meta (pixel bloqué) : les champs sont absents, la demande part */
+  {
+    const { ctx, p, leads } = await tab({ state: avec('granted') });
+    await p.goto(base + 'nl/demo.html?utm_source=meta', { waitUntil: 'load' });
+    const L = await send(p, leads);
+    ok(L && L.consent_ads === true && !('fbp' in L) && !('fbc' in L), `accord sans cookie Meta : ni fbp ni fbc, la demande part (${L ? 'envoyée' : 'rien'})`);
+    ok(L && typeof L.attrib_t === 'number', 'accord sans cookie Meta : attrib_t part');
+    ok(L && L.page_url === origin + '/nl/demo.html', `page_url (${L && L.page_url})`);
+    await ctx.close();
+  }
 }
 
 console.log('\n8. code');

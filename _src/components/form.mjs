@@ -19,7 +19,7 @@
  * collée au bouton (18/11/2026) ; rien ailleurs, demo.html ne change pas. */
 import { esc } from '../lib/core.mjs';
 
-export const HIDDEN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'landing_page', 'page'];
+export const HIDDEN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'placement', 'landing_page', 'page'];
 
 export function demoForm(c, { id = 'demo', kind = 'demo', metier = '', after = '' } = {}) {
   const f = c.t.form;

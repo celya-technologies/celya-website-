@@ -625,6 +625,19 @@ garde.
   pour dédoublonner plus tard le pixel Meta et les envois serveur. **Aucun nom
   de régie ni identifiant de compte dans le code du site** : tout se règle
   dans GTM.
+- **Ce que web-lead reçoit pour l'envoi à Meta depuis le serveur (lot du
+  10/12/2026, jumeau du prompt AK de `celya-sales-agent`).** Le corps gagne,
+  après les champs d'avant (mêmes noms, même ordre) : `consent_ads` (toujours,
+  un booléen : `consented()`), `page_url` (toujours, `location.origin +
+  location.pathname`, ni paramètres ni ancre) et, **seulement avec l'accord**,
+  `fbp` et `fbc` (les cookies `_fbp` et `_fbc` tels quels, s'ils existent) et
+  `attrib_t` (la date d'arrivée de l'attribution, `a.t`). Sans accord, aucun
+  des trois ne part, même vide. `placement` (le réseau et l'emplacement d'une
+  pub Meta, `fb_…`, `ig_…`) rejoint `PARAMS` et les champs cachés
+  (`HIDDEN`, `_src/components/form.mjs`) : il part avec ou sans accord, comme
+  les UTM. `generate_lead` ne change pas. Les notices cookies et vie privée
+  (FR, NL, EN) le disent dans la ligne du Meta Pixel. Vérifié par
+  `tests/attribution.mjs` (section 9) et `tests/formulaire.mjs`.
 
 **Lot « accueil du 28 novembre 2026 » (décisions de Bora du 28/11/2026).**
 Prototype validé par Bora le 28/11 au soir : `docs/maquettes-28-11/` (hors
@@ -1054,7 +1067,7 @@ node tests/telephones.mjs            # un seul cadre de téléphone (l'iPhone), 
 node tests/telephones.mjs --mutants  # chaque vérification ci-dessus crie sur une copie cassée
 node tests/lp.mjs                    # pages d'atterrissage : ordre (23/11), pastille, formulaire, carrousel des prix, barre mobile, photo garages, réassurance, aucune date figée (02/12)
 node tests/dates.mjs                 # chaque jour de la semaine correspond à sa date (2026 par défaut)
-node tests/attribution.mjs           # UTM / gclid / fbclid : session sans accord, 90 jours après « Accepter », rien après « Refuser »
+node tests/attribution.mjs           # UTM / gclid / fbclid / placement : session sans accord, 90 jours après « Accepter », rien après « Refuser » ; ce que web-lead reçoit pour Meta (10/12)
 node tests/tiret-long.mjs            # aucun tiret long dans les fichiers servis, _src/ et data/ (19/11/2026)
 node tests/acces-app.mjs             # Se connecter / Essai gratuit, menu mobile (23/11) : liens, ordre, cadre, fermeture, événements
 node tests/acces-app.mjs --mutants   # chaque vérification ci-dessus crie sur une copie cassée
