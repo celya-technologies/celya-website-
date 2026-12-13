@@ -239,6 +239,9 @@ async function browserChecks(root, browser, F, only) {
       /* la photo du métier affiché est là quand on arrive sur le bloc, même par #ecouter */
       if (!pics().some((u) => u.includes('/' + first + '-')) || !(await p.evaluate(() => document.querySelector('.ne-ph img').complete)))
         F.chargement.push(`@${w} : la photo ${first} n'est pas chargée avec la page (la carte resterait vide en arrivant sur le bloc)`);
+      /* Chromium charge tôt une image différée proche de l'écran, pas Safari sur iPhone : on lit l'attribut */
+      const lz = await p.evaluate(() => [...document.querySelectorAll('.ne-ph img')].map((i) => i.loading));
+      if (lz[0] === 'lazy' || lz.slice(1).some((x) => x !== 'lazy')) F.chargement.push(`@${w} : chargement des photos ${JSON.stringify(lz)} (la première sans « lazy », les trois autres en « lazy »)`);
       await toBlock(p); await p.waitForTimeout(600);
       const ph = await photos();
       if (ph.filter(Boolean).length !== 1 || !ph[0]) F.chargement.push(`@${w} : photos chargées ${JSON.stringify(ph)} (seule la première attendue)`);
