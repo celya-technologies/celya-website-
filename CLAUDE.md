@@ -841,6 +841,88 @@ plus de CSS ni de source de l'ancien cadre ; dans Chromium à 360, 390, 768 et
 chaque iPhone dans la largeur de l'écran, rien ne dépasse de la page, aucune
 étape ni aucun message coupé.
 
+**Lot « Écoutez-la » du 13 décembre 2026 (décisions de Bora, maquette
+validée le 13/12/2026 : `docs/maquettes-13-12/`, hors déploiement).** Le site
+disait que Janet répond bien, sans qu'on l'entende nulle part : un bloc fait
+écouter un appel de son métier, de la sonnerie au message que le patron reçoit
+sur WhatsApp.
+
+- **Sa place : l'accueil français seulement**, juste après le groupe du héros
+  (héros, barre d'accès rapide, badges) et avant « Un appel, de bout en
+  bout » (`section#ecouter`, `ecoute(c)` dans `_src/components/accueil.mjs`).
+  `nl/index.html`, `en/index.html` et les 298 autres pages restent identiques
+  à l'octet. Un lien « Écouter un appel » y ramène depuis l'appel final de
+  l'accueil français (seconde ligne `.cta-sub`, sous « Elle vous répond et vous
+  réserve une démo. »).
+- **Quatre appels d'exemple** (garage, kiné, salon, plombier), voix de
+  synthèse, commerces inventés : **aucune mention « Exemple »** (comme partout
+  depuis le 02/12/2026), et nulle part « vrai appel », « appel réel »,
+  « enregistrement » ni « client de Celya ». Peu de mots : le titre, un bouton,
+  le reste est l'appel ; pas d'étiquette, de pastille, de compteur, de cadre ni
+  de point décoratif.
+- **Le titre passe au bloc (option B du brief).** Le bloc porte le H2
+  « Écoutez-la, *plutôt que de nous croire.* », et l'appel final de l'accueil
+  français prend « À vous de *juger.* » (retour de Bora du 13/12/2026 : « Le
+  plus simple ? Appelez-la. » répétait « Appelez-la maintenant. Elle
+  décroche. » juste dessous). Écarts listés dans `tests/corrections-autorisees.json`
+  (`index.html`, `h2_ajouts` et `h2_modifies`). **Exception datée : dans ce bloc
+  seulement, l'italique du H2 est en `--o2`**, comme dans le H1.
+- **Exception datée au montant : « à partir de 85 € »**, le prix du balayage
+  du salon inventé, dit dans le son et repris dans le message final et la
+  transcription. Ce n'est pas un prix de Celya. `tests/prix-seo.mjs` l'accepte
+  sur `index.html` dans cette chaîne exacte et nulle part ailleurs
+  (`HORS_GRILLE` et `HORS_GRILLE_CHAINE`).
+- **Les photos du bloc lui sont propres** (`assets/ecoute/<id>-{800,1600}.{avif,webp}`,
+  converties des jpg 1920 × 1080 de `docs/maquettes-13-12/photos/`, arrivés
+  le 13/12/2026) : aucune ne paraît ailleurs sur l'accueil (`node
+  tests/ecoute.mjs`, section `images` ; `tests/accueil-28-11.mjs`, image en
+  double). La photo du métier affiché (le garage) se charge avec la page,
+  pour être là quand on arrive sur le bloc ; les trois autres, au choix du
+  métier. **Sous 720 px (retour de Bora du 13/12/2026), la photo n'est plus
+  sous le texte** : elle occupe le haut de la carte (250 px), derrière le
+  choix du métier, nette, et se fond dans le beige de la carte (transparente
+  jusqu'à 45 %, `--beige` à 100 %) ; le C, le texte, le bouton et la frise
+  sont sur le beige plein, leur contraste ne dépend plus de la photo. Le
+  sujet est à droite : `cadrage` (`data/ecoute.json`, « 83% 62% », posé en
+  `--nx` sur l'image, lu par `object-position` sous 720 px) le garde dans le
+  cadre ; au-dessus, la photo est centrée sous son voile, comme sur la
+  maquette. Changer une photo : déposer ses quatre fichiers, régler `photo`
+  et `cadrage`, relancer le générateur.
+- **Remplacer les appels, sans toucher au composant** : déposer les quatre
+  mp3 en `assets/ecoute/<id>.mp3` (ids de la liste fermée `garage`, `kine`,
+  `salon`, `plombier`, dans cet ordre : `celya.js` compose l'adresse du mp3 et
+  des instants à partir d'elle, jamais d'un texte lu dans la page), remplacer
+  `data/ecoute.json` (même forme : nom, lieu, appelant, durée, photo, trois
+  moments clés, message final, prises de parole, phrases avec l'instant de
+  chaque mot, enveloppe à 15 images par seconde), puis `node _src/build.mjs` :
+  il vérifie les données, réécrit l'accueil et `assets/ecoute/<id>.json`, et
+  `--check` compare ces fichiers comme une page. Les instants sont calés sur
+  les mp3 : on ne les coupe pas.
+- **Ce qui se charge** : au chargement, une seule photo (les trois autres
+  panneaux sont en `display:none`, leur photo ne se charge qu'au choix du
+  métier) ; rien d'autre. Au premier clic sur le bouton ou sur un point de la
+  frise, le mp3 du métier et ses instants. Jamais de lecture automatique. Un
+  seul son à la fois : changer de métier arrête l'appel et remet le panneau au
+  repos. Sans JS, un lecteur `<audio controls preload="none">` remplace le
+  bouton.
+- **Budget de rendu** : aucun `@keyframes` (le fondu de la photo est une
+  transition depuis `@starting-style`), aucun `requestAnimationFrame` direct
+  (le suivi passe par `RAF()`, seulement en lecture et bloc à l'écran), aucun
+  écouteur de défilement ; les clics passent par l'écouteur délégué commun.
+  **Exception datée dans `tests/attribution.mjs`** : deux écouteurs sur
+  l'élément audio du bloc, `ended` et `error`, pour arriver au bout et
+  signaler une erreur même hors écran. Dans la boucle : `transform` (barres du
+  C en `scaleY`, frise en `scaleX`), des classes, et les mots remplacés au
+  changement de phrase (`textContent`). Mouvement réduit : le C immobile, la
+  phrase entière d'un coup, la frise avance, aucun fondu.
+- **Hauteur fixe** : la zone de texte empile ses états dans la même case de
+  grille, avec deux gabarits invisibles (la plus longue phrase de Janet et
+  celle de la personne qui appelle, tirées des données) : la carte ne change
+  jamais de hauteur pendant l'appel.
+- **Mesure** : `ecoute_play` (premier lancement de chaque appel) et
+  `ecoute_fin` (au bout), avec `metier`, `page`, `lang`, par `track()`, donc
+  seulement avec l'accord. Le bloc consentement et GTM ne bougent pas.
+
 **Exception datée — lot « design & proportions » du 11 septembre 2026, validé
 par Bora le même jour.** Ce lot est un brief CSS : `bento.css` y est modifié
 (logo et bouton de nav, pied de page à colonnes titrées, `aside.t-answer` des
@@ -1075,6 +1157,8 @@ node tests/prix-seo.mjs              # aucun montant hors grille (texte, JSON-LD
 node tests/prix-seo.mjs --mutants    # chaque vérification ci-dessus crie sur une copie cassée
 node tests/accueil-28-11.mjs         # accueils du 28/11/2026 : carte du héros, métiers, onglets WhatsApp, barre d'accès rapide, bande des étapes, rien ne dépasse, H1/H2
 node tests/accueil-28-11.mjs --mutants  # chaque vérification ci-dessus crie sur une copie cassée
+node tests/ecoute.mjs                # bloc « Écoutez-la » (13/12/2026) : place, données et mp3, chargement au clic, bouton, métier, frise, hauteur fixe, cadre, clavier, mesure
+node tests/ecoute.mjs --mutants       # chaque vérification ci-dessus crie sur une copie cassée
 ```
 
 **Le générateur (lot du 14/11/2026).** Les pages migrées ne s'éditent plus à

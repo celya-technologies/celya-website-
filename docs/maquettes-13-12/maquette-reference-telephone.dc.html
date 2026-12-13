@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Écoutez Janet, téléphone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<style>
+body{margin:0;background:#FAF1E4}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #B5411B;outline-offset:3px}
+.bar{position:absolute;width:3.8%;border-radius:99px;background:#FF6A3D;transition:top .09s linear,height .09s linear}
+.mot{display:inline-block;margin-right:.26em;transition:opacity .22s ease}
+.jouer{transition:transform .15s ease}.jouer:hover{transform:scale(1.03)}
+.photo{transition:opacity .4s ease}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 390px; padding: 16px; background: #FAF1E4; font-family: Figtree, system-ui, sans-serif; font-weight: 500; color: #151515">
+<div style="position: relative; box-sizing: border-box; max-width: none; min-height: 540px; margin: 0 auto; padding: 18px 18px 22px; border-radius: 28px; overflow: hidden; background: #F4E4CE; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<img class="photo" src="{{ photo }}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(250,241,228,.8) 0%, rgba(250,241,228,.93) 40%, rgba(250,241,228,.97) 100%)"></div>
+
+<div style="position: relative; align-self: flex-start; display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: rgba(21,21,21,.84)">
+<sc-for list="{{ onglets }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.go }}" aria-pressed="{{ o.on }}" style="min-height: 44px; padding: 0 13px; border: 0; border-radius: 99px; background: {{ o.bg }}; color: {{ o.col }}; font-size: 15px; font-weight: 600">{{ o.x }}</button></sc-for>
+</div>
+
+<div style="position: relative; max-width: 100%; min-height: 280px; display: flex; flex-direction: column; gap: 12px">
+<div aria-hidden="true" style="position: relative; width: 52px; height: 52px; margin-left: -6px">
+<sc-for list="{{ barres }}" as="b" hint-placeholder-count="22"><span class="bar" style="left: {{ b.l }}; top: {{ b.t }}; height: {{ b.h }}"></span></sc-for>
+</div>
+<sc-if value="{{ vIdle }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.06; letter-spacing: -0.025em">Écoutez-la, <em style="color: #E5522A">plutôt que de nous croire.</em></h1>
+</sc-if>
+<sc-if value="{{ vRing }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 15px; font-weight: 600; color: #4A4540">{{ lieu }}</span>
+<p style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 28px; line-height: 1.06; letter-spacing: -0.025em; color: #4A4540">Ça sonne…</p>
+</sc-if>
+<sc-if value="{{ vPhrase }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 15px; font-weight: 600; color: {{ qui.lc }}">{{ qui.x }}</span>
+<p style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 28px; line-height: 1.1; letter-spacing: -0.025em; font-style: {{ qui.s }}; color: {{ qui.c }}"><sc-for list="{{ mots }}" as="w" hint-placeholder-count="8"><span class="mot" style="opacity: {{ w.o }}">{{ w.x }}</span></sc-for></p>
+</sc-if>
+<sc-if value="{{ vDone }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 15px; font-weight: 600; color: #B5411B">{{ fin.l }}</span>
+<p style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 28px; line-height: 1.06; letter-spacing: -0.025em">{{ fin.t }}</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4A4540">{{ fin.d }}</p>
+</sc-if>
+<sc-if value="{{ erreur }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #B5411B">Le son ne se lance pas dans cet aperçu. Ouvrez le fichier audio joint à la conversation.</p></sc-if>
+</div>
+
+<div style="position: relative; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px">
+<button class="jouer" onClick="{{ toggle }}" style="min-height: 48px; padding: 0 22px 0 18px; border: 0; border-radius: 99px; background: #151515; color: #FFF7F0; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px">
+<sc-if value="{{ enPause }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"></path></svg></sc-if>
+<sc-if value="{{ enLecture }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.5" height="14" rx="1.2"></rect><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"></rect></svg></sc-if>
+<span>{{ bouton }}</span>
+</button>
+<span style="min-height: 22px; font-size: 15px; font-weight: 600; color: #151515">{{ chapitre }}</span>
+</div>
+<div style="position: relative">
+<div aria-hidden="true" style="display: flex; gap: 3px; height: 6px">
+<sc-for list="{{ segs }}" as="g" hint-placeholder-count="13"><span style="flex: {{ g.f }} 1 0; position: relative; border-radius: 99px; background: {{ g.fond }}; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ g.w }}; background: {{ g.c }}"></span></span></sc-for>
+</div>
+<sc-for list="{{ reperes }}" as="r" hint-placeholder-count="3"><button onClick="{{ r.go }}" aria-label="{{ r.x }}" title="{{ r.x }}" style="position: absolute; left: {{ r.l }}; top: -19px; width: 44px; height: 44px; margin-left: -22px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{ r.c }}; border: 3px solid #FAF1E4"></span></button></sc-for>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":580}}'>
+class Component extends DCLogic {
+state = { i: 0, t: 0, playing: false, started: false, done: false, err: false };
+SONNE = 1.7;
+BARS = [[72.98,24.7,36.74],[67.91,14.29,37.58],[61.88,10.52,34.38],[55.21,8.39,32.53],[48.26,12.97,27.13],[41.4,15.71,26.81],[35,16.17,31.86],[29.41,12.12,44.24],[24.94,23.91,43.12],[21.81,33.73,45.75],[20.2,38.43,54.61],[20.2,42.37,64.6],[21.81,44.21,76.31],[24.94,55.33,77.64],[29.41,64.7,78.94],[35,70.2,81.76],[41.4,66.45,91.03],[48.26,63.62,96.28],[55.21,68.05,91.04],[61.88,70.15,84.94],[67.91,66.86,81.27],[72.98,61.07,77.49]];
+APPELS = [{"nom":"Garage","son":"/_blob/f108e265b4f8ba9bb0f1f90250abd303","duree":54.3,"qui":"Le client","lieu":"Garage Martin, mardi 12 h 47","chap":[["Il veut le patron",15.76],["Il demande le prix",30.05],["Le rendez-vous",41.89]],"fin":["Sur le WhatsApp du patron","RDV pris. M. Peeters, vendredi.","Dépôt à partir de 8 h. Bruit au freinage. Veut un prix avant toute réparation."],"env":"000011111111111110000000003989465186353554411001547946511167232252336948854400054234425310000368876588465465210001063347766346410005521597237737325635132641433541000000000000000000000024984552101122027443546843424699965443076333464531000035327941734741000000355543452315388762922455152000000003442311310001122136667598235346805423343214334753333412422211000000011101764465633545654740003574665464446644432012100000773389534169216123442100000011211000001344431000043459423273454861000000199201263425234525679526444635153222100012221368447430533357973244673423224274513310000018931004726516436610000000000033377265237774667100000000296583536967971000000352447655478998977786264433225543100002967624452281351000000026396594441000000001535941100000129672664242314421100135744639993455353534436226211000675544510000000000","segs":[["j",1.7,5.94],["c",6.16,11.91],["j",12.23,15.59],["c",15.81,19.32],["j",19.54,29.78],["c",30.1,32.1],["j",32.32,37.92],["c",38.24,41.72],["j",41.94,45.62],["c",45.84,47.17],["j",47.39,48.47],["c",48.69,49.31],["j",49.53,53.69]],"phrases":[["j",1.7,[["Garage",1.7],["Martin,",1.94],["bonjour !",2.36]]],["j",3.06,[["C'est",3.06],["Janet,",3.26],["l'assistante",3.78],["du",4.32],["garage.",4.46]]],["j",5.15,[["Je",5.15],["vous",5.29],["écoute.",5.47]]],["c",6.16,[["Euh,",6.16],["oui,",6.47],["bonjour…",6.73]]],["c",7.35,[["c'est",7.35],["pour",7.66],["ma",7.82],["voiture,",7.93],["elle",8.62],["fait",8.8],["un",9.02],["drôle",9.12],["de",9.42],["bruit",9.52],["depuis",9.76],["quelques",10.07],["jours.",10.39]]],["j",12.23,[["D'accord.",12.23]]],["j",12.99,[["C'est",12.99],["plutôt",13.35],["quand",13.58],["vous",13.75],["roulez,",13.91],["ou",14.43],["quand",14.63],["vous",14.87],["freinez ?",15.03]]],["c",15.81,[["Quand",15.81],["je",15.87],["freine,",15.96],["ça",16.27],["grince.",16.38]]],["c",16.88,[["Mais",16.88],["bon,",17.22],["je",17.39],["voulais",17.46],["surtout",17.64],["parler",17.96],["au",18.19],["patron,",18.29],["en",18.62],["fait.",18.71]]],["j",19.54,[["Je",19.54],["comprends.",19.64]]],["j",20.31,[["Il",20.31],["ne",20.69],["peut",20.83],["pas",20.97],["prendre",21.08],["l'appel",21.47],["pour",21.79],["l'instant,",21.95],["mais",22.41],["je",22.5],["lui",22.59],["transmets",22.77],["tout.",23.24]]],["j",23.81,[["Un",23.81],["bruit",24.45],["au",24.69],["freinage,",24.83],["mieux",25.63],["vaut",25.87],["le",26.02],["faire",26.1],["regarder",26.29],["vite.",26.79]]],["j",27.33,[["Je",27.33],["vous",27.63],["garde",27.77],["une",28.01],["place",28.11],["cette",28.35],["semaine ?",28.59]]],["c",30.1,[["Hmm…",30.1]]],["c",30.57,[["et",30.57],["ça",30.84],["va",30.97],["me",31.08],["coûter",31.21],["combien ?",31.47]]],["j",32.32,[["Ça,",32.32],["c'est",32.6],["lui",32.8],["qui",32.96],["vous",33.09],["le",33.21],["dira",33.38],["en",33.66],["voyant",33.76],["la",34.06],["voiture.",34.19]]],["j",35.0,[["Je",35.0],["note",35.54],["que",35.84],["vous",35.97],["voulez",36.08],["un",36.33],["prix",36.49],["avant",36.72],["toute",36.96],["réparation.",37.18]]],["c",38.24,[["Ah,",38.24],["ok,",38.73],["ça",39.0],["me",39.08],["va.",39.21]]],["c",39.69,[["Plutôt",39.69],["en",40.44],["fin",40.53],["de",40.68],["semaine,",40.77],["alors.",41.24]]],["j",41.94,[["Vendredi,",41.94],["ça",42.44],["irait ?",42.58]]],["j",42.98,[["Vous",42.98],["pouvez",43.46],["déposer",43.72],["la",44.02],["voiture",44.11],["à",44.43],["partir",44.53],["de",44.9],["huit",44.99],["heures.",45.24]]],["c",45.84,[["Vendredi,",45.84],["oui,",46.34],["parfait.",46.52]]],["j",47.39,[["C'est",47.39],["à",47.55],["quel",47.64],["nom ?",47.87]]],["c",48.69,[["Peeters.",48.69]]],["j",49.53,[["C'est",49.53],["noté,",49.68],["monsieur",49.98],["Peeters.",50.23]]],["j",50.75,[["Vous",50.75],["recevrez",51.05],["la",51.46],["confirmation",51.61],["sur",52.16],["WhatsApp.",52.34]]],["j",52.92,[["Bonne",52.92],["journée !",53.2]]]],"photo":"/_blob/1e18e767b37226a2ad9f54ae09926869"},{"nom":"Kiné","son":"/_blob/38a1859976cd52289dc22263a4609277","duree":37.69,"qui":"La patiente","lieu":"Cabinet Lemaire, lundi 10 h 12","chap":[["Elle ne sait pas comment faire",6.19],["Elle veut son kiné",15.03],["Le rendez-vous",20.07]],"fin":["Sur le WhatsApp du kiné","RDV pris. Mme Claes, jeudi 17 h 30.","Nouvelle patiente. Mal de dos, 9 séances prescrites. Avec M. Lemaire."],"env":"00001111111111111000000001199557875698335446762236596584122591321633348333662004423462440100001665777230067776445223669754667324553774252144425431000000002855277926265354641121000000000000991432320002339763669352432432423420000155310000489315320000000000842757545366346635327754311544357244433433100000036535532011112499327922555249822272622232111136333656000138733100000035417749428772453300000099436511122100253949833330000259941110000173322652110000010395516543522342111034542313245431233211227542325543333210012210174299424524342333422432321000397542330000000000","segs":[["j",1.7,6.02],["c",6.24,12.14],["j",12.46,14.86],["c",15.08,19.8],["j",20.12,23.72],["c",23.94,26.1],["j",26.32,28.08],["c",28.3,29.98],["j",30.2,37.08]],"phrases":[["j",1.7,[["Cabinet",1.7],["Lemaire,",2.1],["bonjour !",2.61]]],["j",3.06,[["C'est",3.06],["Janet,",3.26],["l'assistante",3.86],["du",4.35],["cabinet.",4.52]]],["j",5.2,[["Je",5.2],["vous",5.29],["écoute.",5.47]]],["c",6.24,[["Bonjour…",6.24]]],["c",6.94,[["euh,",6.94],["je",7.2],["me",7.33],["suis",7.42],["fait",7.56],["mal",7.68],["au",7.89],["dos,",8.0],["mon",8.3],["médecin",8.45],["m'a",8.68],["prescrit",8.79],["des",9.18],["séances.",9.33]]],["c",9.88,[["Mais",9.88],["je",10.29],["ne",10.37],["sais",10.44],["pas",10.54],["trop",10.7],["comment",10.85],["ça",11.09],["marche.",11.2]]],["j",12.46,[["Pas",12.46],["de",12.54],["souci.",12.63]]],["j",13.18,[["Vous",13.18],["avez",13.36],["déjà",13.6],["votre",13.84],["prescription ?",14.16]]],["c",15.08,[["Oui,",15.08],["neuf",15.66],["séances.",15.9]]],["c",16.49,[["Par",16.49],["contre,",16.99],["j'aimerais",17.17],["bien",17.4],["être",17.56],["avec",17.73],["monsieur",17.97],["Lemaire,",18.21],["c'est",18.57],["lui",18.69],["qui",18.83],["a",18.93],["soigné",19.02],["mon",19.31],["mari.",19.43]]],["j",20.12,[["Bien",20.12],["sûr.",20.33]]],["j",20.78,[["Il",20.78],["a",21.09],["une",21.17],["place",21.33],["jeudi",21.61],["à",21.97],["dix-sept",22.09],["heures",22.47],["trente.",22.61]]],["j",23.09,[["Ça",23.09],["vous",23.24],["irait ?",23.42]]],["c",23.94,[["Jeudi…",23.94]]],["c",24.73,[["oui,",24.73],["après",24.99],["le",25.21],["travail,",25.3],["c'est",25.61],["bien.",25.7]]],["j",26.32,[["Parfait.",26.32]]],["j",27.0,[["C'est",27.0],["à",27.44],["quel",27.51],["nom ?",27.7]]],["c",28.3,[["Claes.",28.3]]],["c",28.82,[["Sophie",28.82],["Claes.",29.36]]],["j",30.2,[["C'est",30.2],["noté,",30.38],["madame",30.74],["Claes.",30.94]]],["j",31.52,[["Jeudi,",31.52],["dix-sept",31.88],["heures",32.29],["trente,",32.44],["avec",32.96],["monsieur",33.16],["Lemaire.",33.48]]],["j",34.2,[["Pensez",34.2],["à",34.76],["prendre",34.85],["votre",35.24],["prescription.",35.49]]],["j",36.46,[["À",36.46],["jeudi !",36.58]]]],"photo":"/_blob/cc3e7d5d686ae94e757a5f15e0510b9d"},{"nom":"Salon","son":"/_blob/65748fd79b7fc4f49e6578b2822b300d","duree":41.17,"qui":"La cliente","lieu":"Salon Nadia, jeudi 15 h 30","chap":[["Elle demande le prix",5.87],["Elle trouve ça cher",14.15],["Le rendez-vous",25.25]],"fin":["Sur le WhatsApp de Nadia","RDV pris. Inès, samedi 14 h.","Balayage. Prix annoncé : à partir de 85 €. Rappel envoyé la veille."],"env":"000011111111111110000000013955496399423654432000177794862582221442332784310077422402300003577756735521003515574766666421000001474867751100444544425543000039798899855545225334623452343330542002436234743233221100000156525778776410005744403337405655422546332234231000244152143000112106635696299313252452689443664221026579235143543243333232211310000111106635777945434345645256530000005740355300000378544103415271175400001295445779683244726325642100001773556983120000056200561077200002252939954442000006854100000000018764264335311011221089322238566337753997467464524622420004464453675765534446145265443210184654340000000000","segs":[["j",1.7,5.7],["c",5.92,10.0],["j",10.22,13.98],["c",14.2,17.4],["j",17.62,24.98],["c",25.3,27.46],["j",27.68,30.56],["c",30.78,31.65],["j",31.87,32.83],["c",33.05,33.76],["j",33.98,40.55]],"phrases":[["j",1.7,[["Salon",1.7],["Nadia,",1.95],["bonjour !",2.35]]],["j",3.13,[["C'est",3.13],["Janet,",3.32],["l'assistante",3.71],["du",4.32],["salon.",4.44]]],["j",4.98,[["Je",4.98],["vous",5.12],["écoute.",5.3]]],["c",5.92,[["Oui,",5.92],["bonjour,",6.23],["c'est",6.79],["pour",6.94],["un",7.13],["balayage.",7.27]]],["c",8.3,[["Mais",8.3],["d'abord,",8.47],["c'est",8.99],["combien",9.2],["chez",9.52],["vous ?",9.74]]],["j",10.22,[["Le",10.22],["balayage",10.31],["est",10.79],["à",10.95],["partir",11.04],["de",11.34],["quatre-vingt-cinq",11.43],["euros,",12.1],["coupe",12.62],["et",12.81],["brushing",12.96],["compris.",13.35]]],["c",14.2,[["Ah,",14.2],["quand",14.36],["même…",14.62]]],["c",15.16,[["C'est",15.16],["un",15.31],["peu",15.4],["plus",15.55],["cher",15.73],["que",15.96],["là",16.13],["où",16.27],["je",16.35],["vais",16.43],["d'habitude.",16.6]]],["j",17.62,[["Je",17.62],["comprends.",17.71]]],["j",18.65,[["Le",18.65],["prix",18.76],["exact",19.04],["dépend",19.56],["de",19.85],["la",19.96],["longueur,",20.1],["Nadia",20.77],["vous",21.06],["le",21.21],["confirme",21.32],["avant",21.79],["de",22.01],["commencer.",22.1]]],["j",22.87,[["Je",22.87],["vous",23.36],["réserve",23.48],["un",23.85],["moment",23.95],["avec",24.29],["elle ?",24.6]]],["c",25.3,[["Bon,",25.3],["allez.",25.47]]],["c",26.05,[["Samedi,",26.05],["ce",26.6],["serait",26.73],["possible ?",26.91]]],["j",27.68,[["Samedi,",27.68],["il",28.14],["reste",28.26],["quatorze",28.62],["heures.",29.14]]],["j",29.63,[["Je",29.63],["vous",29.81],["le",29.9],["garde ?",30.01]]],["c",30.78,[["Oui,",30.78],["parfait.",31.25]]],["j",31.87,[["C'est",31.87],["à",32.12],["quel",32.21],["nom ?",32.46]]],["c",33.05,[["Inès.",33.05]]],["j",33.98,[["C'est",33.98],["noté,",34.16],["Inès.",34.53]]],["j",35.14,[["Samedi,",35.14],["quatorze",35.75],["heures,",36.13],["balayage",36.46],["avec",36.95],["Nadia.",37.2]]],["j",37.67,[["Vous",37.67],["recevrez",37.91],["un",38.37],["rappel",38.47],["sur",38.78],["WhatsApp",38.94],["la",39.33],["veille.",39.43]]],["j",39.9,[["À",39.9],["samedi !",40.02]]]],"photo":"/_blob/57db4b271ea1573e36911b63fc0b6af6"},{"nom":"Plombier","son":"/_blob/3286fdefdd384409a202e691c3e7cfb5","duree":43.49,"qui":"Le client","lieu":"Dubois Sanitaire, mercredi 7 h 52","chap":[["Il veut quelqu'un tout de suite",6.43],["Il menace d'appeler ailleurs",24.87],["Le patron est prévenu",30.55]],"fin":["Sur le WhatsApp du patron","Urgent. M. Lambert, fuite sous l'évier.","Rue des Tilleuls 12, Wavre. Eau coupée. Veut un passage aujourd'hui."],"env":"00001111111111111000000000365796554269824323321001110167995877433244243344231486103434452412100000454448646753347552223114742237634961421424622342102431556623324211000000099456232333244111000122955132122799442514200013677665444443454103354563175555335410000024924300000245532529731145522335663461994124554442353522224201102544375311000012221015684898546211100000000000000000024363135874310133453431000386752211000000000553366486567531000136565746445563110000003673522430000111107997539652435344896312410000678144384475121635234335332000011111255599799469345965354232221000126585953420000047747211000000000256655844475537753002546691854674320310000000000","segs":[["j",1.7,6.26],["c",6.48,11.01],["j",11.33,14.16],["c",14.38,16.94],["j",17.16,24.6],["c",24.92,30.28],["j",30.6,38.84],["c",39.16,40.02],["j",40.24,42.88]],"phrases":[["j",1.7,[["Dubois",1.7],["Sanitaire,",2.02],["bonjour !",2.58]]],["j",3.46,[["C'est",3.46],["Janet,",3.64],["l'assistante",3.94],["de",4.49],["monsieur",4.58],["Dubois.",4.84]]],["j",5.4,[["Je",5.4],["vous",5.53],["écoute.",5.72]]],["c",6.48,[["Oui,",6.48],["bonjour,",6.81],["j'ai",7.26],["une",7.44],["fuite",7.66],["sous",8.0],["l'évier,",8.34],["ça",8.79],["coule",8.94],["partout !",9.18]]],["c",9.83,[["Il",9.83],["peut",9.97],["venir",10.14],["tout",10.35],["de",10.44],["suite ?",10.54]]],["j",11.33,[["D'accord,",11.33],["on",11.66],["s'en",11.76],["occupe.",12.02]]],["j",12.63,[["Vous",12.63],["avez",12.82],["pu",13.1],["couper",13.2],["l'arrivée",13.5],["d'eau ?",13.92]]],["c",14.38,[["Euh…",14.38]]],["c",15.21,[["oui,",15.21],["je",15.55],["viens",15.77],["de",15.98],["fermer",16.05],["le",16.3],["robinet.",16.39]]],["j",17.16,[["Très",17.16],["bien.",17.32]]],["j",17.69,[["Je",17.69],["ne",18.06],["peux",18.2],["pas",18.35],["vous",18.44],["promettre",18.6],["une",19.01],["heure",19.16],["à",19.33],["sa",19.42],["place,",19.58],["mais",19.96],["je",20.14],["le",20.28],["préviens",20.37],["tout",20.74],["de",20.84],["suite,",20.94],["en",21.37],["urgence.",21.58]]],["j",22.45,[["C'est",22.45],["à",22.89],["quelle",22.98],["adresse ?",23.12]]],["c",24.92,[["Rue",24.92],["des",25.05],["Tilleuls,",25.19],["douze,",25.89],["à",26.51],["Wavre.",26.79]]],["c",27.38,[["Mais",27.38],["il",27.86],["vient",27.95],["aujourd'hui,",28.18],["hein ?",28.58]]],["c",28.81,[["Sinon",28.81],["j'appelle",29.23],["quelqu'un",29.53],["d'autre.",29.79]]],["j",30.6,[["Je",30.6],["comprends.",30.76]]],["j",31.41,[["Il",31.41],["reçoit",31.92],["votre",32.21],["demande",32.52],["à",32.84],["l'instant,",32.92],["avec",33.46],["votre",33.87],["adresse",34.06],["et",34.53],["votre",34.68],["numéro.",34.95]]],["j",35.73,[["Il",35.73],["vous",36.19],["rappelle",36.35],["dès",36.68],["qu'il",36.83],["a",37.0],["les",37.08],["mains",37.23],["libres.",37.42]]],["j",37.92,[["C'est",37.92],["à",38.28],["quel",38.35],["nom ?",38.54]]],["c",39.16,[["Lambert.",39.16]]],["j",40.24,[["C'est",40.24],["noté,",40.39],["monsieur",40.71],["Lambert.",40.96]]],["j",41.47,[["Il",41.47],["vous",41.66],["rappelle",41.82],["très",42.14],["vite.",42.35]]]],"photo":"/_blob/c72188024b95b68a1f21dc5fee41a8b6"}];
+A() { return this.APPELS[this.idx || 0]; }
+componentWillUnmount() { this.stopClock(); try { if (this.media) this.media.pause(); if (this.ctx) this.ctx.close(); } catch (e) {} }
+now() {
+  if (this.mode === 'ctx') { return (this.buf && this.t0 != null) ? Math.min(this.A().duree, this.offset + (this.ctx.currentTime - this.t0)) : 0; }
+  return this.media ? this.media.currentTime : 0;
+}
+startClock() { this.stopClock(); this.timer = setInterval(() => { const t = this.now(); if (this.mode === 'ctx' && t >= this.A().duree - 0.05) { this.finish(); return; } this.setState({ t: t }); }, 66); }
+stopClock() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+finish() { this.stopClock(); this.setState({ playing: false, done: true, t: this.A().duree }); }
+fail() { this.stopClock(); this.setState({ playing: false, err: true }); }
+choisir(i) {
+  if (i === (this.idx || 0)) return;
+  this.stopClock();
+  try { if (this.media) this.media.pause(); } catch (e) {}
+  try { if (this.src) this.src.stop(); } catch (e) {}
+  this.media = null; this.buf = null; this.src = null; this.attente = null; this.t0 = null;
+  this.idx = i; this.jeton = (this.jeton || 0) + 1;
+  this.setState({ i: i, t: 0, playing: false, started: false, done: false, err: false });
+}
+playEl(from) {
+  const j = this.jeton || 0; const ok = () => j === (this.jeton || 0);
+  if (!this.media) {
+    const m = new Audio(this.A().son); m.preload = 'auto';
+    m.addEventListener('ended', () => { if (ok()) this.finish(); });
+    m.addEventListener('error', () => { if (ok()) this.playCtx(); });
+    m.addEventListener('loadedmetadata', () => { if (ok() && this.attente != null) { try { m.currentTime = this.attente; } catch (e) {} this.attente = null; } });
+    this.media = m;
+  }
+  this.mode = 'el';
+  if (from != null) { this.attente = from; try { this.media.currentTime = from; this.attente = null; } catch (e) {} }
+  try { const p = this.media.play(); if (p && p.catch) p.catch(() => { if (ok()) this.playCtx(); }); } catch (e) { this.playCtx(); }
+}
+playCtx() {
+  const j = this.jeton || 0;
+  if (this.ctxPour === j) return; this.ctxPour = j; this.mode = 'ctx';
+  try {
+    if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); }
+    fetch(this.A().son).then((r) => r.arrayBuffer())
+      .then((b) => new Promise((ok, ko) => this.ctx.decodeAudioData(b, ok, ko)))
+      .then((buf) => { if (j !== (this.jeton || 0)) return; this.buf = buf; this.startCtx(this.attente || 0); this.attente = null; })
+      .catch(() => { if (j === (this.jeton || 0)) this.fail(); });
+  } catch (e) { this.fail(); }
+}
+startCtx(from) {
+  try { if (this.src) this.src.stop(); } catch (e) {}
+  const s = this.ctx.createBufferSource(); s.buffer = this.buf; s.connect(this.ctx.destination);
+  this.offset = from || 0; this.t0 = this.ctx.currentTime; s.start(0, this.offset); this.src = s;
+  if (this.ctx.state === 'suspended') this.ctx.resume();
+  this.setState({ playing: true, started: true, done: false, t: this.offset }); this.startClock();
+}
+toggle() {
+  const s = this.state;
+  if (s.playing) {
+    if (this.mode === 'ctx') { if (this.ctx) this.ctx.suspend(); } else if (this.media) { this.media.pause(); }
+    this.stopClock(); this.setState({ playing: false }); return;
+  }
+  if (this.mode === 'ctx' && this.buf) {
+    if (s.done) { this.startCtx(0); return; }
+    this.ctx.resume(); this.setState({ playing: true }); this.startClock(); return;
+  }
+  this.setState({ playing: true, started: true, done: false, err: false, t: s.done ? 0 : s.t });
+  this.playEl(s.done ? 0 : null); this.startClock();
+}
+seek(to) {
+  if (this.mode === 'ctx' && this.buf) { this.startCtx(to); return; }
+  this.setState({ playing: true, started: true, done: false, err: false, t: to });
+  this.playEl(to); this.startClock();
+}
+mmss(x) { const n = Math.floor(x); const m = Math.floor(n / 60); const r = n % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+renderVals() {
+  const s = this.state; const t = s.t || 0; const a = this.A();
+  const idx = Math.min(a.env.length - 1, Math.floor(t * 15));
+  const lvl = (k) => { const i = idx - k; return i >= 0 ? (+a.env[i]) / 9 : 0; };
+  const barres = this.BARS.map((b, i) => {
+    const mid = (b[1] + b[2]) / 2; let half = (b[2] - b[1]) / 2;
+    if (s.playing) half = half * (0.5 + 1.1 * lvl(i % 5));
+    const top = Math.max(0, mid - half); const bot = Math.min(100, mid + half);
+    return { l: (b[0] - 1.9).toFixed(2) + '%', t: top.toFixed(2) + '%', h: Math.max(3.8, bot - top).toFixed(2) + '%' };
+  });
+  let ph = null;
+  if (s.started && !s.done) { a.phrases.forEach((p) => { if (t >= p[1] - 0.12) ph = p; }); }
+  const client = ph && ph[0] === 'c';
+  const mots = ph ? ph[2].map((w) => ({ x: w[0], o: t >= w[1] - 0.08 ? '1' : '0.28' })) : [];
+  const segs = a.segs.map((g) => {
+    const d = g[2] - g[1]; const p = s.done ? 1 : Math.max(0, Math.min(1, (t - g[1]) / d));
+    return { f: d.toFixed(2), w: (p * 100).toFixed(1) + '%', c: g[0] === 'c' ? '#FF6A3D' : '#151515', fond: g[0] === 'c' ? 'rgba(255,106,61,.38)' : 'rgba(21,21,21,.2)' };
+  });
+  let chapitre = '';
+  const reperes = a.chap.map((c) => {
+    const vu = s.done || (s.started && t >= c[1]);
+    if (vu && !s.done) chapitre = c[0];
+    return { x: c[0], go: () => this.seek(c[1]), l: (c[1] / a.duree * 100).toFixed(2) + '%', c: vu ? '#151515' : '#6B635B' };
+  });
+  const cur = this.idx || 0;
+  const onglets = this.APPELS.map((p, i) => ({ x: p.nom, on: i === cur, go: () => this.choisir(i), bg: i === cur ? '#FFF7F0' : 'transparent', col: i === cur ? '#151515' : '#FFF7F0' }));
+  return {
+    toggle: () => this.toggle(),
+    enPause: !s.playing, enLecture: s.playing,
+    libelle: s.playing ? 'Mettre en pause' : (s.done ? 'Réécouter l\'appel' : 'Écouter l\'appel'),
+    temps: this.mmss(Math.min(t, a.duree)), total: this.mmss(a.duree),
+    barres: barres, mots: mots, segs: segs, reperes: reperes, chapitre: chapitre, onglets: onglets, photo: a.photo,
+    bouton: s.playing ? 'Pause' : (s.done ? 'Réécouter' : (s.started ? 'Reprendre' : 'Écouter l\'appel')),
+    lieu: a.lieu, fin: { l: a.fin[0], t: a.fin[1], d: a.fin[2] },
+    vIdle: !s.started && !s.done, vRing: s.started && !s.done && !ph, vPhrase: !!ph, vDone: s.done,
+    qui: { x: client ? a.qui : 'Janet', c: client ? '#E5522A' : '#151515', lc: client ? '#B5411B' : '#6B635B', s: client ? 'italic' : 'normal' },
+    erreur: s.err
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "_doc": "Textes des composants partagés, par langue. Aucun montant ni quota ici : ils viennent de data/offre.json par les jetons {{offre.…}}. Les liens sont relatifs à l'accueil de la langue (fr : racine, nl : nl/, en : en/). home.nh_* (lot du 28/11/2026) : la carte « L’appel / Le résumé » du héros des accueils ; home.fait_ex : l’exemple de chaque ligne de l’index « Ce que Janet fait pour vous » ; home.quick : la barre d’accès rapide.",
+  "_doc": "Textes des composants partagés, par langue. Aucun montant ni quota ici : ils viennent de data/offre.json par les jetons {{offre.…}}. Les liens sont relatifs à l'accueil de la langue (fr : racine, nl : nl/, en : en/). home.nh_* (lot du 28/11/2026) : la carte « L’appel / Le résumé » du héros des accueils ; home.fait_ex : l’exemple de chaque ligne de l’index « Ce que Janet fait pour vous » ; home.quick : la barre d’accès rapide. home.ecoute_* (13/12/2026, français seulement) : les textes d’interface du bloc « Écoutez-la » de l’accueil français ; les appels eux-mêmes sont dans data/ecoute.json.",
   "fr": {
     "base": "",
     "home_label": "Celya, accueil",
@@ -472,6 +472,13 @@
     },
     "merci_href": "merci.html",
     "home": {
+      "ecoute_h2": "Écoutez-la, <em>plutôt que de nous croire.</em>",
+      "ecoute_btn": ["Écouter l'appel", "Pause", "Reprendre", "Réécouter"],
+      "ecoute_ring": "Ça sonne…",
+      "ecoute_janet": "Janet",
+      "ecoute_err": "Le son ne se charge pas. Réessayez.",
+      "ecoute_sr": "Transcription de l'appel",
+      "ecoute_rappel": "Écouter un appel",
       "ruban": {
         "appelant": [
           "Bonjour, c'est pour un contrôle avant le contrôle technique, vous auriez une place cette semaine ?",

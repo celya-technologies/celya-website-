@@ -221,9 +221,15 @@ const before = strip(execFileSync('git', ['show', 'origin/main:celya.js'], { cwd
  * sans JS, sauf le mouseenter qui coche ») : un seul écouteur de survol, délégué,
  * sur l'index « Ce que Janet fait pour vous » des accueils ; aucun autre */
 const EXC = /\bf\.addEventListener\('mouseover'/g;
-const n = (s) => (s.match(/addEventListener\(/g) || []).length - Math.min(1, (s.match(EXC) || []).length);
+/* seconde exception datée (13/12/2026, décision de Bora) : le bloc « Écoutez-la »
+ * de l'accueil français écoute la fin et l'erreur de son élément audio
+ * (a.addEventListener('ended'…) et ('error'…)), pour arriver au bout même hors
+ * écran ; ces deux-là, sur l'audio du bloc, et aucun autre */
+const EXC_AUDIO = /\ba\.addEventListener\('(?:ended|error)'/g;
+const n = (s) => (s.match(/addEventListener\(/g) || []).length - Math.min(1, (s.match(EXC) || []).length) - Math.min(2, (s.match(EXC_AUDIO) || []).length);
 ok((js.match(EXC) || []).length <= 1, 'un seul écouteur de survol (index des accueils, 28/11/2026)');
-ok(n(js) === n(before), `aucun écouteur nouveau : ${n(js)} addEventListener (hors survol de l'index des accueils), comme sur origin/main (${n(before)})`);
+ok((js.match(EXC_AUDIO) || []).length <= 2, 'deux écouteurs sur l\'audio du bloc « Écoutez-la » au plus (ended, error ; 13/12/2026)');
+ok(n(js) === n(before), `aucun écouteur nouveau : ${n(js)} addEventListener (hors survol de l'index des accueils et audio du bloc « Écoutez-la »), comme sur origin/main (${n(before)})`);
 ok(!/AW-\d|fbq\(|connect\.facebook|googleadservices|\b\d{15,16}\b/.test(js), 'aucun nom de régie ni identifiant de compte dans celya.js : tout se règle dans GTM');
 
 await browser.close();

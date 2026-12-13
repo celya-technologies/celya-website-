@@ -12,7 +12,7 @@
 import { one, all } from '../lib/core.mjs';
 import { shell } from '../components/shell.mjs';
 import { prices, faq, splitH2, picture, capture, scene, sceneText } from '../components/blocks.mjs';
-import { heroHome, iphone, faitIndex, waTabs, confirmPane, ordersPane, metBand } from '../components/accueil.mjs';
+import { heroHome, iphone, faitIndex, waTabs, confirmPane, ordersPane, metBand, ecoute } from '../components/accueil.mjs';
 import { ico, cVoice } from '../components/icons.mjs';
 
 const sec = (page, role) => all(page, 'section').find((s) => s.attrs.role === role);
@@ -103,7 +103,8 @@ ${capture(c, 'agenda') || `<div class="week" aria-hidden="true"><p class="wk-top
   /* articles */
   const artHTML = `<section class="sec bg-cream"${sid(arts)}><div class="w-wide">${kick(arts)}${S(arts).h2}<div class="posts">${S(arts).body.replace(/<p class="backrow">[\s\S]*$/, '')}</div>${(/<p class="backrow">[\s\S]*$/.exec(S(arts).body) || [''])[0]}</div></section>`;
 
-  /* l'appel final, sur le fond peint (« Écoutez-la, plutôt que de nous croire ») */
+  /* l'appel final, sur le fond peint (FR : « À vous de juger. »
+   * depuis le 13/12/2026, le titre « Écoutez-la » est passé au bloc d'écoute) */
   const ctaB = all(page, 'cta')[0];
   const cS = S(ctaB);
   const cta = `<section class="sec-panel"><div class="panel cta-final cta-peint">
@@ -111,11 +112,14 @@ ${capture(c, 'agenda') || `<div class="week" aria-hidden="true"><p class="wk-top
 <p class="cta-p">${h.big_label}</p>
 <a class="big-tel" href="tel:${c.offre.telephone.e164}" data-call>${c.offre.telephone.affiche}</a>
 <div class="cta-p">${cS.body}</div>
-<div class="cta-pair"><div class="cta-btns"><a class="btn btn-orange" href="tel:${c.offre.telephone.e164}" data-call>${ico.phone}<span>${t.cta_call}</span></a><a class="btn btn-line" href="${c.L(t.demo_href)}" data-demo>${t.cta_demo}</a></div><p class="cta-sub">${t.cta_call_sub}</p></div>
+<div class="cta-pair"><div class="cta-btns"><a class="btn btn-orange" href="tel:${c.offre.telephone.e164}" data-call>${ico.phone}<span>${t.cta_call}</span></a><a class="btn btn-line" href="${c.L(t.demo_href)}" data-demo>${t.cta_demo}</a></div><p class="cta-sub">${t.cta_call_sub}</p>${lang === 'fr' ? `<p class="cta-sub"><a href="#ecouter">${h.ecoute_rappel}</a></p>` : ''}</div>
 </div></div></section>`;
 
+  /* « Écoutez-la » (13/12/2026) : accueil français seulement, juste après le
+   * groupe du héros et avant « Un appel, de bout en bout » ; un lien
+   * « Écouter un appel » y ramène depuis l'appel final */
   const main = `${heroHome(c, one(page, 'h1').trim(), one(page, 'lede').trim())}
-${scene(c, sceneText(c, null), { frame: (screen) => iphone(screen, { cls: 'phone scn-ph' }) })}
+${lang === 'fr' ? ecoute(c) + '\n' : ''}${scene(c, sceneText(c, null), { frame: (screen) => iphone(screen, { cls: 'phone scn-ph' }) })}
 ${grid}
 ${ends}
 ${stepsHTML}

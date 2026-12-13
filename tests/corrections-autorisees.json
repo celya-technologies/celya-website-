@@ -26,6 +26,10 @@
   },
   "pages": {
     "index.html": {
+      "h2_ajouts": ["Écoutez-la, plutôt que de nous croire."],
+      "_h2_ajouts": "13/12/2026, décision de Bora : le bloc « Écoutez-la » (écouter un appel d’exemple) sous le groupe du héros, accueil français seulement",
+      "h2_modifies": {"Écoutez-la, plutôt que de nous croire.": "À vous de juger."},
+      "_h2_modifies": "13/12/2026, décision de Bora (option B du brief) : le titre « Écoutez-la » passe au bloc d’écoute ; l’appel final, au-dessus du numéro, prend « À vous de juger. » (retour de Bora du 13/12/2026 : « Le plus simple ? Appelez-la. » répétait « Appelez-la maintenant. Elle décroche. » juste dessous)",
       "faq": {
         "Combien ça coûte ?": "grille du 14/11 : montants et minutes lus dans data/offre.json"
       },

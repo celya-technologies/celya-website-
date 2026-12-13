@@ -1,5 +1,5 @@
 /* Icônes et marque. Aucune icône gadget, aucun emoji : téléphone, coche,
- * chevron, plus, sceau de certification, et le C de voix de Celya. */
+ * chevron, plus, lecture et pause, sceau de certification, et le C de voix de Celya. */
 
 /** [x, y1, y2, durée s, délai s] dans un carré de 100 ; tracés du logo officiel */
 export const BARS = [[72.98, 24.7, 36.74, 0.67, -0.21], [67.91, 14.29, 37.58, 0.75, -0.31], [61.88, 10.52, 34.38, 0.58, -0.8], [55.21, 8.39, 32.53, 1.01, -1.6], [48.26, 12.97, 27.13, 0.93, -0.44], [41.4, 15.71, 26.81, 0.82, -0.55], [35.0, 16.17, 31.86, 0.64, -0.21], [29.41, 12.12, 44.24, 0.66, -1.85], [24.94, 23.91, 43.12, 0.96, -1.61], [21.81, 33.73, 45.75, 0.95, -0.39], [20.2, 38.43, 54.61, 0.7, -1.25], [20.2, 42.37, 64.6, 0.92, -1.71], [21.81, 44.21, 76.31, 0.99, -0.17], [24.94, 55.33, 77.64, 0.85, -1.34], [29.41, 64.7, 78.94, 0.8, -0.36], [35.0, 70.2, 81.76, 0.79, -0.18], [41.4, 66.45, 91.03, 1.02, -1.73], [48.26, 63.62, 96.28, 0.82, -0.6], [55.21, 68.05, 91.04, 1.0, -1.14], [61.88, 70.15, 84.94, 0.99, -1.7], [67.91, 66.86, 81.27, 0.8, -0.83], [72.98, 61.07, 77.49, 0.85, -0.86]];
@@ -24,5 +24,6 @@ export const ico = {
   chev: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   arrow: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   play: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+  pause: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2" fill="currentColor"/></svg>',
   seal: (color) => `<svg class="i seal" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-1.1 3 1.1 3-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8 1.1-3-1.1-3 2.7-1.8 1-3.1 3.2.2z" fill="${color}"/><path d="M7.8 12.3l2.8 2.8 5.6-5.7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 };

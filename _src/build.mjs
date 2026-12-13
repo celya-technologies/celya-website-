@@ -16,6 +16,7 @@ import { ROOT, SRC, loadData, parsePage, offreTokens, fill } from './lib/core.mj
 import { context } from './components/shell.mjs';
 import { enrichJsonLd } from './lib/jsonld.mjs';
 import { llms } from './lib/llms.mjs';
+import { ecouteFiles } from './lib/ecoute.mjs';
 
 const LAYOUTS = {};
 async function layout(name) {
@@ -76,6 +77,15 @@ async function main() {
     const cur = fs.existsSync(llmsOut) ? fs.readFileSync(llmsOut, 'utf8') : null;
     if (cur !== txt) { diff++; console.log('  diffère : llms.txt'); }
   } else fs.writeFileSync(llmsOut, txt);
+  /* assets/ecoute/<id>.json : les instants des mots et l'enveloppe de chaque
+   * appel du bloc « Écoutez-la » (13/12/2026), écrits depuis data/ecoute.json */
+  for (const [rel, txt2] of Object.entries(ecouteFiles(data.ecoute))) {
+    const out = path.join(ROOT, rel);
+    if (check) {
+      const cur = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
+      if (cur !== txt2) { diff++; console.log('  diffère : ' + rel); }
+    } else fs.writeFileSync(out, txt2);
+  }
   if (check) {
     console.log(diff ? `\n${diff} page(s) publiée(s) ne correspondent pas au générateur : lancer node _src/build.mjs` : `  ${todo.length} page(s) : conformes au générateur`);
     process.exit(diff ? 1 : 0);
