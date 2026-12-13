@@ -187,14 +187,16 @@ export function ecoute(c) {
   /* les deux gabarits : la plus longue phrase de chaque voix */
   const longest = (r) => A.flatMap((a) => a.phrases.filter((p) => p[0] === r).map((p) => [a, words(p[2])])).sort((x, y) => y[1].length - x[1].length)[0];
   const [aj, lj] = longest('j'), [ac, lc] = longest('c');
+  /* découpée mot par mot comme la phrase en lecture : elle passe à la ligne au même endroit */
+  const spans = (l) => l.split(' ').map((w) => `<span>${esc(w)}</span>`).join('');
   const fins = A.map((a, k) => `<div class="ne-st ne-fin ne-f${k}"><span class="ne-k">${esc(a.fin.libelle)}</span><p class="ne-big">${esc(a.fin.titre)}</p><p class="ne-d">${esc(a.fin.detail)}</p></div>`).join('');
   const zone = `<div class="ne-z">
 <div class="ne-st ne-st0"><h2>${h.ecoute_h2}</h2></div>
 <div class="ne-st ne-st1" aria-hidden="true">${A.map((a, k) => `<span class="ne-k ${ix(k)}">${esc(a.lieu)}</span>`).join('')}<p class="ne-big">${h.ecoute_ring}</p></div>
 <div class="ne-st ne-st2" aria-hidden="true"><span class="ne-k ne-who"><span class="ne-wj">${h.ecoute_janet}</span>${A.map((a, k) => `<span class="ne-wc ${ix(k)}">${esc(a.appelant)}</span>`).join('')}</span><p class="ne-big ne-say"></p></div>
 ${fins}
-<div class="ne-st ne-gh" aria-hidden="true"><span class="ne-k">${h.ecoute_janet}</span><p class="ne-big">${esc(lj)}</p></div>
-<div class="ne-st ne-gh ne-ghc" aria-hidden="true"><span class="ne-k">${esc(ac.appelant)}</span><p class="ne-big">${esc(lc)}</p></div>
+<div class="ne-st ne-gh" aria-hidden="true"><span class="ne-k">${h.ecoute_janet}</span><p class="ne-big">${spans(lj)}</p></div>
+<div class="ne-st ne-gh ne-ghc" aria-hidden="true"><span class="ne-k">${esc(ac.appelant)}</span><p class="ne-big">${spans(lc)}</p></div>
 </div>`;
   const frises = A.map((a, k) => {
     const segs = a.segments.map(([r, t0, t1]) => `<span class="ne-sg ne-s${r}" style="flex-grow:${(t1 - t0).toFixed(2)}"><i></i></span>`).join('');

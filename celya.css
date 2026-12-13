@@ -1706,7 +1706,8 @@ a.nt-mc:focus-visible{outline:2px solid var(--o-txt);outline-offset:-4px}
 .ne[data-who=c] .ne-who,.ne-ghc .ne-k{color:var(--o-txt)}
 .ne-say,.ne-gh .ne-big{line-height:1.1}
 .ne[data-who=c] .ne-say,.ne-ghc .ne-big{color:var(--o2);font-style:italic}
-.ne-say span{display:inline-block;margin-right:.26em;opacity:.28}
+.ne-say span,.ne-gh .ne-big span{display:inline-block;margin-right:.26em}
+.ne-say span{opacity:.28}
 .ne-say span.on{opacity:1}
 /* 5. le bouton, et le moment clé en cours à sa droite */
 .ne-bot{display:flex;flex-direction:column;gap:16px}
