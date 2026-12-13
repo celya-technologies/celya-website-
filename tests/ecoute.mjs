@@ -229,12 +229,18 @@ async function browserChecks(root, browser, F, only) {
     for (const w of [1440, 390]) {
       const { ctx, p, reqs } = await open({ w });
       const photos = () => p.evaluate(() => [...document.querySelectorAll('.ne-ph img')].map((i) => !!i.currentSrc));
-      const media = () => reqs.filter((u) => /\.mp3|\/assets\/ecoute\//.test(u));
+      /* le son et les instants : rien avant un clic ; les photos : une seule, celle du métier choisi */
+      const PIC = /\/assets\/ecoute\/[a-z]+-(?:800|1600)\.(?:avif|webp)$/;
+      const media = () => reqs.filter((u) => /\.mp3|\/assets\/ecoute\//.test(u) && !PIC.test(u));
+      const pics = () => reqs.filter((u) => PIC.test(u));
+      const first = E.appels[0].photo.split('/').pop();
+      const badPics = () => { const q = pics(); return q.length > 1 || q.some((u) => !u.includes('/' + first + '-')) ? q : []; };
       if (media().length) F.chargement.push(`@${w} : requête(s) au chargement : ${media().join(', ')}`);
       await toBlock(p); await p.waitForTimeout(600);
       const ph = await photos();
       if (ph.filter(Boolean).length !== 1 || !ph[0]) F.chargement.push(`@${w} : photos chargées ${JSON.stringify(ph)} (seule la première attendue)`);
       if (media().length) F.chargement.push(`@${w} : requête(s), bloc à l'écran, avant tout clic : ${media().join(', ')}`);
+      if (badPics().length) F.chargement.push(`@${w} : photos demandées avant tout clic : ${badPics().join(', ')} (une seule attendue, ${first})`);
       if (w === 1440) await shot(p, 'ecoute-1440-repos');
       if (w === 390) await shot(p, 'ecoute-390-repos');
       await ctx.close();
