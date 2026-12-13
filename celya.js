@@ -310,8 +310,140 @@
      ils portent form (le data-lead du formulaire : demo, contact, lp-garages…),
      page et lang. Aucun nom de régie ni identifiant de compte ici : tout se
      règle dans GTM. */
+  /* ---- « Écoutez-la » : écouter un appel (accueil français, 13/12/2026) ----
+     Ne fait rien si #ecouter n'est pas dans la page. Le HTML porte déjà tout
+     (photos, lieux, frises, moments clés, messages finaux, transcriptions) ;
+     ici, on ne construit que les mots de la phrase en cours (textContent).
+     Rien ne se charge avant un clic : au premier clic sur le bouton ou sur un
+     point de la frise, le mp3 du métier choisi et ses instants
+     (/assets/ecoute/<id>.json), dont l'adresse se compose à partir de la liste
+     fermée IDS, jamais d'un texte lu dans la page. Un seul son à la fois :
+     changer de métier arrête l'appel et remet le panneau au repos.
+     Budget : pas de seconde boucle. Le suivi passe par RAF() et ne se
+     réinscrit qu'en lecture, bloc à l'écran ; il s'arrête à la pause, à la fin
+     et hors écran (le son continue ; au retour, l'affichage se recale sur
+     currentTime). Dans la boucle : aucune mesure de mise en page, seulement
+     des transform, des classes et le remplacement des mots au changement de
+     phrase. Les clics passent par l'écouteur délégué commun ; deux écouteurs
+     sur l'audio (ended, error : exception datée du 13/12/2026), pour la fin
+     et l'erreur même hors écran. */
+  var ecouteClick=null;
+  (function(){
+    var root=document.getElementById('ecouter');if(!root)return;
+    var IDS=['garage','kine','salon','plombier'];
+    var card=root.querySelector('.ne'),radios=card.querySelectorAll('input[name=ne]'),go=card.querySelector('.ne-go'),
+      say=card.querySelector('.ne-say'),chapEl=card.querySelector('.ne-chap'),err=card.querySelector('.ne-err'),
+      bars=card.querySelectorAll('.ne-cv i'),frises=card.querySelectorAll('.ne-fr');
+    var cur=-1,audio=null,data=null,pending=null,vis=true,played={},S={};
+    go.hidden=false;
+    function idx(){for(var i=0;i<radios.length;i++)if(radios[i].checked)return i;return 0;}
+    function attr(k,v){if(v==null)card.removeAttribute(k);else card.setAttribute(k,v);}
+    function bars0(){for(var i=0;i<bars.length;i++)bars[i].style.transform='';}
+    /* l'état d'un appel au repos ; segs : les traits et les points du panneau choisi */
+    function reset(){
+      if(audio){audio.pause();audio=null;}
+      data=null;pending=null;cur=idx();
+      var fr=frises[cur];
+      S={ph:-2,lit:0,env:-1,chap:-1,fill:fr.querySelectorAll('.ne-sg i'),dots:fr.querySelectorAll('.ne-dot'),p:[]};
+      for(var i=0;i<S.fill.length;i++)S.fill[i].style.transform='';
+      for(i=0;i<S.dots.length;i++)S.dots[i].classList.remove('on');
+      attr('data-st',null);attr('data-b',null);attr('data-who',null);
+      say.textContent='';chapEl.textContent='';err.textContent='';bars0();
+    }
+    reset();
+    function render(t){
+      if(!data)return;
+      var i,k;
+      /* le C : le volume de la voix, une image sur quinze par seconde */
+      var e=Math.min(data.env.length-1,Math.floor(t*data.ips));
+      if(!REDUCE&&e!==S.env){
+        S.env=e;
+        for(i=0;i<bars.length;i++){var j=e-i%5,l=j>=0?(+data.env.charAt(j))/9:0;bars[i].style.transform='scaleY('+(0.5+1.1*l).toFixed(3)+')';}
+      }
+      /* la phrase en cours : affichée 0,12 s avant son premier mot */
+      var ph=-1;for(i=0;i<data.phrases.length;i++){if(t>=data.phrases[i][1]-0.12)ph=i;else break;}
+      if(ph!==S.ph){
+        S.ph=ph;S.lit=0;say.textContent='';
+        if(ph<0){attr('data-st','ring');attr('data-who',null);}
+        else{
+          var P=data.phrases[ph];
+          for(k=0;k<P[2].length;k++){var sp=document.createElement('span');sp.textContent=P[2][k][0];say.appendChild(sp);}
+          attr('data-who',P[0]==='c'?'c':null);attr('data-st','say');
+        }
+      }
+      /* les mots s'allument quand ils sont prononcés ; en mouvement réduit, la phrase entière */
+      if(ph>=0){
+        var W=data.phrases[ph][2],n=0;
+        if(REDUCE)n=W.length;else while(n<W.length&&t>=W[n][1]-0.08)n++;
+        if(n!==S.lit){var sps=say.children;for(k=0;k<sps.length;k++)sps[k].classList.toggle('on',k<n);S.lit=n;}
+      }
+      /* la frise : chaque trait se remplit pendant sa prise de parole */
+      var segs=data.segs;
+      for(i=0;i<S.fill.length&&i<segs.length;i++){
+        var g=segs[i],p=Math.max(0,Math.min(1,(t-g[1])/(g[2]-g[1])));p=Math.round(p*200)/200;
+        if(S.p[i]!==p){S.p[i]=p;S.fill[i].style.transform='scaleX('+p+')';}
+      }
+      /* le moment clé atteint */
+      var c=-1;for(i=0;i<S.dots.length;i++){var on=t>=parseFloat(S.dots[i].getAttribute('data-t'));S.dots[i].classList.toggle('on',on);if(on)c=i;}
+      if(c!==S.chap){S.chap=c;chapEl.textContent=c>=0?S.dots[c].getAttribute('aria-label'):'';}
+    }
+    function tick(){
+      if(!audio)return;
+      if(idx()!==cur){reset();return;}
+      if(audio.ended)return; /* fin() a déjà posé l'état final */
+      render(audio.currentTime);
+      if(!audio.paused&&vis)RAF(tick);
+    }
+    function fin(){
+      if(!audio)return;
+      attr('data-st','fin');attr('data-b','3');attr('data-who',null);
+      say.textContent='';chapEl.textContent='';bars0();S.ph=-2;
+      for(var i=0;i<S.fill.length;i++){S.p[i]=1;S.fill[i].style.transform='scaleX(1)';}
+      for(i=0;i<S.dots.length;i++)S.dots[i].classList.add('on');
+      track({event:'ecoute_fin',metier:IDS[cur],page:location.pathname,lang:LANG});
+    }
+    function fail(){
+      if(audio){audio.pause();}
+      audio=null;data=null;pending=null;
+      attr('data-st',null);attr('data-b',null);attr('data-who',null);say.textContent='';chapEl.textContent='';bars0();
+      err.textContent=err.getAttribute('data-msg');
+    }
+    function play(from){
+      if(idx()!==cur)reset();
+      err.textContent='';
+      if(!audio){
+        var id=IDS[cur],a=new Audio('/assets/ecoute/'+id+'.mp3'),my=a;
+        a.preload='auto';
+        a.addEventListener('ended',function(){if(audio===my)fin();});
+        a.addEventListener('error',function(){if(audio===my)fail();});
+        audio=a;
+        fetch('/assets/ecoute/'+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+          if(audio!==my)return;
+          data=d;RAF(tick);
+        }).catch(function(){if(audio===my)fail();});
+      }
+      if(!played[cur]){played[cur]=true;track({event:'ecoute_play',metier:IDS[cur],page:location.pathname,lang:LANG});}
+      if(from!=null){pending=from;try{audio.currentTime=from;}catch(x){}}
+      if(card.getAttribute('data-st')==='fin'||!card.hasAttribute('data-st')){attr('data-st','ring');S.ph=-2;}
+      attr('data-b','1');
+      var me=audio,pr=audio.play();
+      if(pr&&pr.then)pr.then(function(){if(audio!==me)return;if(pending!=null&&Math.abs(audio.currentTime-pending)>0.3){audio.currentTime=pending;}pending=null;RAF(tick);},function(){if(audio===me)fail();});
+      else RAF(tick);
+    }
+    function pause(){if(!audio)return;audio.pause();attr('data-b','2');RAF(tick);}
+    if(HAS_IO)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&audio)RAF(tick);}).observe(card);
+    ecouteClick=function(e){
+      var t=e.target;if(!t.closest||!root.contains(t))return;
+      if(t.closest('input[name=ne]')){if(idx()!==cur)reset();return;}
+      if(t.closest('.ne-go')){if(audio&&!audio.paused)pause();else play(null);return;}
+      var d=t.closest('.ne-dot');
+      if(d){var v=parseFloat(d.getAttribute('data-t'));if(v>=0)play(v);}
+    };
+  })();
+
   var leadForm=document.querySelector('form[data-lead]');
   document.addEventListener('click',function(e){
+    if(ecouteClick)ecouteClick(e);
     /* puces des prix des accueils : la carte de la formule vient au début du carrousel */
     var chip=e.target.closest&&e.target.closest('.pc-chips button');
     if(chip){var sw=chip.parentNode.nextElementSibling,cs=sw?sw.querySelectorAll('.pc'):[],cd=cs[+chip.getAttribute('data-i')];if(cd)sw.scrollTo({left:cd.offsetLeft-cs[0].offsetLeft,behavior:REDUCE?'auto':'smooth'});}

@@ -29,6 +29,7 @@ export function loadData() {
     offre: readJSON('data/offre.json'),
     i18n: readJSON('data/i18n.json'),
     metiers: readJSON('data/metiers.json'),
+    ecoute: readJSON('data/ecoute.json'),
   };
 }
 

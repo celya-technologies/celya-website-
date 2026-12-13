@@ -1269,11 +1269,13 @@ fieldset.f-moment{border:0;padding:0;margin:0;display:flex;flex-direction:column
 .nh-cta{justify-content:flex-start}
 .nh-cta .btn svg{flex:none}
 .nh-side{position:relative;display:flex;flex-direction:column;align-items:flex-start}
-.nh-side input,.nt-wa input,.nt-fait input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.nh-seg{display:flex;gap:4px;border-radius:999px;padding:4px;background:rgba(21,21,21,.72)}
-.nh-seg label{font-size:14px;font-weight:600;color:var(--cream);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
-#nh1:checked~.nh-seg [for=nh1],#nh2:checked~.nh-seg [for=nh2]{background:var(--cream);color:var(--ink)}
-#nh1:focus-visible~.nh-seg [for=nh1],#nh2:focus-visible~.nh-seg [for=nh2]{outline:2px solid var(--cream);outline-offset:2px}
+.nh-side input,.nt-wa input,.nt-fait input,.ne>input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* le sélecteur noir : le héros (deux entrées) et « Écoutez-la » (quatre, .ne-seg, 13/12/2026) */
+.nh-seg,.ne-seg{display:flex;gap:4px;border-radius:999px;padding:4px;background:rgba(21,21,21,.72)}
+.nh-seg label,.ne-seg label{font-size:14px;font-weight:600;color:var(--cream);border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.nh-seg label{padding:8px 16px}
+#nh1:checked~.nh-seg [for=nh1],#nh2:checked~.nh-seg [for=nh2],#ne0:checked~.ne-seg [for=ne0],#ne1:checked~.ne-seg [for=ne1],#ne2:checked~.ne-seg [for=ne2],#ne3:checked~.ne-seg [for=ne3]{background:var(--cream);color:var(--ink)}
+#nh1:focus-visible~.nh-seg [for=nh1],#nh2:focus-visible~.nh-seg [for=nh2],#ne0:focus-visible~.ne-seg [for=ne0],#ne1:focus-visible~.ne-seg [for=ne1],#ne2:focus-visible~.ne-seg [for=ne2],#ne3:focus-visible~.ne-seg [for=ne3]{outline:2px solid var(--cream);outline-offset:2px}
 .nh-card{width:100%;margin-top:12px;background:rgba(255,253,249,.97);border-radius:24px;padding:14px;box-shadow:0 30px 60px -30px rgba(40,20,10,.6)}
 .nh-p1,.nh-p2{display:flex;flex-direction:column;gap:8px;min-height:196px}
 .nh-p2,#nh2:checked~.nh-card .nh-p1{display:none}
@@ -1655,3 +1657,87 @@ a.nt-mc:focus-visible{outline:2px solid var(--o-txt);outline-offset:-4px}
 .cta-peint .h-xl em{color:var(--o-txt)}
 .cta-peint .big-tel{color:var(--ink)}
 .cta-peint .cta-p,.cta-peint .cta-sub{color:var(--g2)}
+
+
+/* ---------- « Écoutez-la » : écouter un appel (accueil français, 13/12/2026) ----------
+   Maquette validée par Bora le 13/12/2026 (docs/maquettes-13-12/). Une carte,
+   trois étages : le choix du métier, le texte, le bouton et la frise. Rien ne
+   s'anime en boucle : celya.js pose data-st (sonnerie, phrase, fin), data-b
+   (texte du bouton), data-who (qui parle) et les transform des barres du C et
+   de la frise, seulement pendant la lecture. Aucun @keyframes : le fondu de la
+   photo est une transition depuis @starting-style. */
+.ne{position:relative;overflow:hidden;border-radius:var(--r-l);background:var(--beige);min-height:570px;padding:32px 40px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.ne>*{position:relative}
+.ne label,.ne button{-webkit-tap-highlight-color:transparent}
+/* un seul métier à la fois : les trois autres panneaux ne sont pas rendus */
+#ne0:not(:checked)~* .ne-i0,#ne1:not(:checked)~* .ne-i1,#ne2:not(:checked)~* .ne-i2,#ne3:not(:checked)~* .ne-i3{display:none}
+/* 1. la photo, sous le voile crème : presque plein à gauche, la photo à droite, la frise lisible en bas */
+.ne>.ne-ph{position:absolute;inset:0}
+.ne-ph picture,.ne-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ne-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,241,228,.97) 0%,rgba(250,241,228,.92) 44%,rgba(250,241,228,.4) 72%,rgba(250,241,228,.1) 100%),linear-gradient(0deg,rgba(250,241,228,.94) 0%,rgba(250,241,228,0) 32%)}
+@media (prefers-reduced-motion:no-preference){
+  .ne-ph picture{transition:opacity .4s ease}
+  @starting-style{.ne-ph picture{opacity:0}}
+  .ne-cv i{transition:transform .09s linear}
+  .ne-say span{transition:opacity .22s ease}
+}
+/* 2. le choix du métier */
+.ne-seg{align-self:flex-start;max-width:100%}
+.ne-seg label{display:flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px}
+/* 3. le C, immobile au repos ; pendant l'appel, ses barres suivent la voix (scaleY, celya.js) */
+.ne-mid{max-width:58%;display:flex;flex-direction:column;gap:12px}
+.ne-cv{width:64px;height:64px;margin-left:-6px}
+/* 4. le texte : tous les états dans la même case ; la plus haute fixe la hauteur */
+.ne-z{display:grid}
+.ne-st{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;visibility:hidden;min-width:0}
+.ne-st0{visibility:visible}
+.ne[data-st] .ne-st0{opacity:0}
+.ne[data-st=ring] .ne-st1,.ne[data-st=say] .ne-st2,
+.ne[data-st=fin]>#ne0:checked~.ne-mid .ne-f0,.ne[data-st=fin]>#ne1:checked~.ne-mid .ne-f1,.ne[data-st=fin]>#ne2:checked~.ne-mid .ne-f2,.ne[data-st=fin]>#ne3:checked~.ne-mid .ne-f3{visibility:visible}
+.ne-st0 h2 em{color:var(--o2)}
+.ne-k{font-size:15px;font-weight:600;line-height:1.4;color:var(--g2)}
+.ne-big{margin:0;font-family:var(--serif);font-weight:400;font-size:var(--fs-h2);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+.ne-st1 .ne-big{color:var(--g2)}
+.ne-fin .ne-k{color:var(--o-txt)}
+.ne-d{margin:0;font-size:var(--fs-body);line-height:1.5;color:var(--g2)}
+.ne-who{color:var(--g1)}
+.ne-wc,.ne[data-who=c] .ne-wj{display:none}
+.ne[data-who=c] .ne-wc{display:inline}
+.ne[data-who=c] .ne-who,.ne-ghc .ne-k{color:var(--o-txt)}
+.ne-say,.ne-gh .ne-big{line-height:1.1}
+.ne[data-who=c] .ne-say,.ne-ghc .ne-big{color:var(--o2);font-style:italic}
+.ne-say span{display:inline-block;margin-right:.26em;opacity:.28}
+.ne-say span.on{opacity:1}
+/* 5. le bouton, et le moment clé en cours à sa droite */
+.ne-bot{display:flex;flex-direction:column;gap:16px}
+.ne-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.ne-go[hidden],.ne-go>span{display:none}
+.ne:not([data-b]) .ne-b0,.ne[data-b="1"] .ne-b1,.ne[data-b="2"] .ne-b2,.ne[data-b="3"] .ne-b3,.ne-go>.ne-ipl,.ne[data-b="1"] .ne-go>.ne-ipa{display:inline}
+.ne[data-b="1"] .ne-go>.ne-ipl{display:none}
+.ne-go .i{display:block}
+.ne-chap{min-height:22px;font-size:15px;font-weight:600;line-height:1.4}
+.ne-nojs audio{width:100%;max-width:360px}
+.ne-nojs{flex:1 1 100%}
+/* 6. la frise : un trait par prise de parole, plein au fur et à mesure (scaleX) */
+.ne-fr{position:relative}
+.ne-sgs{display:flex;gap:3px;height:6px}
+.ne-sg{flex:1 1 0;position:relative;border-radius:99px;overflow:hidden;color:var(--ink)}
+.ne-sc{color:var(--o)}
+.ne-sg::before,.ne-sg i{content:"";position:absolute;inset:0;background:currentColor}
+.ne-sg::before{opacity:.2}
+.ne-sc::before{opacity:.38}
+.ne-sg i{transform:scaleX(0);transform-origin:0 50%}
+.ne-dot{position:absolute;top:-19px;width:44px;height:44px;margin-left:-22px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ne-dot span{width:18px;height:18px;border-radius:50%;background:var(--g1);border:3px solid var(--page)}
+.ne-dot.on span{background:var(--ink)}
+.ne-err{margin:0;font-size:15px;color:var(--o-txt)}
+.ne-err:empty{display:none}
+@media (max-width:720px){
+  .ne{min-height:540px;padding:18px 18px 22px;gap:20px}
+  .ne-ph::after{background:linear-gradient(180deg,rgba(250,241,228,.8) 0%,rgba(250,241,228,.93) 40%,rgba(250,241,228,.97) 100%)}
+  .ne-seg{gap:2px}
+  .ne-seg label{padding:0 12px}
+  .ne-mid{max-width:100%}
+  .ne-cv{width:52px;height:52px}
+  .ne-big{font-size:28px}
+}

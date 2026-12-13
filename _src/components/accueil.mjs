@@ -7,7 +7,8 @@
  * Décisions de Bora du 28/11/2026 (CLAUDE.md) : les téléphones sont des iPhone
  * réalistes, l'écran WhatsApp en a l'interface (mode sombre) ; plus de mention
  * « Exemple » ; le héros porte la carte « L'appel / Le résumé ». */
-import { ico } from './icons.mjs';
+import { ico, cVoice } from './icons.mjs';
+import { esc } from '../lib/core.mjs';
 import { badges, splitH2, heroFile } from './blocks.mjs';
 import { iphone, waPhone, orbe, confirmPhone, ordersPhone } from './iphone.mjs';
 
@@ -150,3 +151,80 @@ export function ordersPane(c) {
   };
 }
 
+
+
+/* ---------- 3 bis. « Écoutez-la » : écouter un appel (13/12/2026) ----------
+ * Accueil français seulement (décision de Bora, maquette du 13/12/2026,
+ * docs/maquettes-13-12/). Quatre appels d'exemple (data/ecoute.json), sans
+ * mention « Exemple ». Tout est écrit ici, dans le HTML : les quatre photos,
+ * lieux, frises, moments clés, messages finaux et transcriptions. celya.js ne
+ * construit que les mots de la phrase en cours.
+ *
+ *  - le choix du métier : des radios et des label (sélecteur du héros, .nh-seg),
+ *    le changement de panneau en CSS seul ; un panneau inactif est en
+ *    display:none (sa photo ne se charge pas, ses points ne prennent pas le
+ *    focus) ;
+ *  - la zone de texte empile ses états dans la même case de grille (repos,
+ *    sonnerie, phrase, les quatre messages finaux, et deux gabarits invisibles :
+ *    la plus longue phrase de Janet et la plus longue de la personne qui
+ *    appelle) : elle prend la hauteur du plus haut, et la carte ne change jamais
+ *    de hauteur pendant l'appel ;
+ *  - le bouton est caché sans JS ; à sa place, un lecteur <audio> par métier
+ *    dans un <noscript> (rien ne se charge avant un clic) ;
+ *  - les instants des mots sont dans assets/ecoute/<id>.json, chargés au clic. */
+export function ecoute(c) {
+  const { t, root, data } = c;
+  const h = t.home, E = data.ecoute, A = E.appels;
+  const ix = (k) => `ne-i ne-i${k}`;
+  const radios = A.map((a, k) => `<input type="radio" name="ne" id="ne${k}"${k ? '' : ' checked'}>`).join('');
+  const labels = A.map((a, k) => `<label for="ne${k}">${esc(a.nom)}</label>`).join('');
+  const sizes = '(max-width: 720px) 100vw, 1000px';
+  const pics = A.map((a, k) => {
+    const r = root + a.photo;
+    return `<picture class="${ix(k)}"><source type="image/avif" srcset="${r}-800.avif 800w, ${r}-1600.avif 1600w" sizes="${sizes}"><source type="image/webp" srcset="${r}-800.webp 800w, ${r}-1600.webp 1600w" sizes="${sizes}"><img src="${r}-800.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>`;
+  }).join('');
+  const words = (ws) => ws.map(([w]) => w).join(' ');
+  /* les deux gabarits : la plus longue phrase de chaque voix */
+  const longest = (r) => A.flatMap((a) => a.phrases.filter((p) => p[0] === r).map((p) => [a, words(p[2])])).sort((x, y) => y[1].length - x[1].length)[0];
+  const [aj, lj] = longest('j'), [ac, lc] = longest('c');
+  const fins = A.map((a, k) => `<div class="ne-st ne-fin ne-f${k}"><span class="ne-k">${esc(a.fin.libelle)}</span><p class="ne-big">${esc(a.fin.titre)}</p><p class="ne-d">${esc(a.fin.detail)}</p></div>`).join('');
+  const zone = `<div class="ne-z">
+<div class="ne-st ne-st0"><h2>${h.ecoute_h2}</h2></div>
+<div class="ne-st ne-st1" aria-hidden="true">${A.map((a, k) => `<span class="ne-k ${ix(k)}">${esc(a.lieu)}</span>`).join('')}<p class="ne-big">${h.ecoute_ring}</p></div>
+<div class="ne-st ne-st2" aria-hidden="true"><span class="ne-k ne-who"><span class="ne-wj">${h.ecoute_janet}</span>${A.map((a, k) => `<span class="ne-wc ${ix(k)}">${esc(a.appelant)}</span>`).join('')}</span><p class="ne-big ne-say"></p></div>
+${fins}
+<div class="ne-st ne-gh" aria-hidden="true"><span class="ne-k">${h.ecoute_janet}</span><p class="ne-big">${esc(lj)}</p></div>
+<div class="ne-st ne-gh ne-ghc" aria-hidden="true"><span class="ne-k">${esc(ac.appelant)}</span><p class="ne-big">${esc(lc)}</p></div>
+</div>`;
+  const frises = A.map((a, k) => {
+    const segs = a.segments.map(([r, t0, t1]) => `<span class="ne-sg ne-s${r}" style="flex-grow:${(t1 - t0).toFixed(2)}"><i></i></span>`).join('');
+    const dots = a.chapitres.map((ch) => `<button class="ne-dot" type="button" style="left:${(ch.t / a.duree * 100).toFixed(2)}%" data-t="${ch.t}" aria-label="${esc(ch.libelle)}"><span></span></button>`).join('');
+    return `<div class="ne-fr ${ix(k)}"><div class="ne-sgs" aria-hidden="true">${segs}</div>${dots}</div>`;
+  }).join('');
+  const nojs = A.map((a, k) => `<noscript><div class="ne-nojs ${ix(k)}"><audio controls preload="none" src="${root}assets/ecoute/${a.id}.mp3" aria-label="${esc(h.ecoute_btn[0])} : ${esc(a.nom)}"></audio></div></noscript>`).join('');
+  /* la transcription, pour un lecteur d'écran : une ligne par prise de parole */
+  const sr = A.map((a, k) => {
+    const turns = [];
+    for (const [r, , ws] of a.phrases) {
+      const last = turns[turns.length - 1];
+      if (last && last[0] === r) last[1].push(words(ws)); else turns.push([r, [words(ws)]]);
+    }
+    return `<div class="sr ${ix(k)}"><p>${h.ecoute_sr}. ${esc(a.lieu)}.</p>${turns.map(([r, ps]) => `<p>${r === 'j' ? h.ecoute_janet : esc(a.appelant)} : ${esc(ps.join(' '))}</p>`).join('')}<p>${esc(a.fin.libelle)} : ${esc(a.fin.titre)} ${esc(a.fin.detail)}</p></div>`;
+  }).join('');
+  const btn = `<button class="btn btn-ink ne-go" type="button" hidden><span class="ne-ipl">${ico.play}</span><span class="ne-ipa">${ico.pause}</span>${h.ecoute_btn.map((l, k) => `<span class="ne-b ne-b${k}">${l}</span>`).join('')}</button>`;
+  return `<section class="sec-tight" id="ecouter"><div class="w">
+<div class="ne">${radios}
+<div class="ne-ph" aria-hidden="true">${pics}</div>
+<div class="ne-seg">${labels}</div>
+<div class="ne-mid">${cVoice('ne-cv', false)}
+${zone}
+</div>
+<div class="ne-bot">
+<div class="ne-row">${btn}${nojs}<span class="ne-chap" aria-hidden="true"></span></div>
+${frises}
+<p class="ne-err" role="status" data-msg="${esc(h.ecoute_err)}"></p>
+</div>
+${sr}
+</div>
+</div></section>`;
+}

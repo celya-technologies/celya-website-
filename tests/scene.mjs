@@ -70,7 +70,9 @@ for (const rel of rels) {
   ok(n === want, `${rel} (${L}) : ${want} scène attendue, ${n} trouvée(s)`);
   if (!n) continue;
   const place = {
-    accueil: /<section class="hv-next">[\s\S]*?<\/section>\s*<section class="sec scn-sec">/,
+    /* index.html : le bloc « Écoutez-la » (13/12/2026, décision de Bora) se pose entre
+     * les badges et la scène, sur l'accueil français seulement */
+    accueil: rel === 'index.html' ? /<section class="hv-next">[\s\S]*?<\/section>\s*<section class="sec-tight" id="ecouter">[\s\S]*?<\/div><\/section>\s*<section class="sec scn-sec">/ : /<section class="hv-next">[\s\S]*?<\/section>\s*<section class="sec scn-sec">/,
     metier: /<section class="hero-badges">[\s\S]*?<\/section>\s*<section class="sec scn-sec">/,
     lp: /<section class="hero-badges">[\s\S]*?<\/section>\s*<section class="sec scn-sec scn-drive"[\s\S]*?<\/section>\s*<section class="lpf"/,
   }[L];

@@ -122,6 +122,18 @@ function staticChecks(root, F) {
     try { before = execFileSync('git', ['show', `origin/main:${rel}`], { cwd: REPO, encoding: 'utf8' }); } catch { F.titres.push(`${rel} : origin/main introuvable`); continue; }
     const tit = (s) => { const m = s.slice(s.indexOf('<main'), s.indexOf('</main>')); return { h1: [...m.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((x) => dec(x[1].replace(/<br\b[^<>]*>/g, ' '))), h2: [...m.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((x) => dec(x[1])) }; };
     const a = tit(before), b = tit(html);
+    /* changements de titres datés et voulus, lus dans tests/corrections-autorisees.json
+     * (13/12/2026, décision de Bora : sur index.html, le H2 du bloc « Écoutez-la »
+     * ajouté, et l'ancien H2 de l'appel final renommé) : origin/main, une fois ces
+     * changements appliqués, doit rendre exactement la liste de la page ; une fois
+     * la PR fusionnée, ils ne changent plus rien */
+    const CA = JSON.parse(fs.readFileSync(path.join(REPO, 'tests/corrections-autorisees.json'), 'utf8')).pages[rel] || {};
+    const ren = Object.fromEntries(Object.entries(CA.h2_modifies || {}).map(([o, x]) => [dec(o), dec(x)]));
+    const add = (CA.h2_ajouts || []).map(dec);
+    if ((add.length || Object.keys(ren).length) && !Object.values(ren).some((x) => a.h2.includes(x))) {
+      a.h2 = a.h2.map((x) => ren[x] || x);
+      b.h2 = b.h2.filter((x, i) => !(add.includes(x) && b.h2.indexOf(x) === i && !a.h2.includes(x)));
+    }
     if (JSON.stringify(a.h1) !== JSON.stringify(b.h1)) F.titres.push(`${rel} : H1 ${JSON.stringify(b.h1)} au lieu de ${JSON.stringify(a.h1)}`);
     if (JSON.stringify(a.h2) !== JSON.stringify(b.h2)) F.titres.push(`${rel} : H2\n      main : ${a.h2.join(' / ')}\n      ici  : ${b.h2.join(' / ')}`);
   }

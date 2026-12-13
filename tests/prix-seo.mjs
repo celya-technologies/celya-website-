@@ -52,7 +52,15 @@ const HORS_GRILLE = {
   'combien-coute-une-secretaire-en-belgique.html': { 2200: 'hypothèse de salaire brut (source Securex, CP 200)', 550: 'part de cette hypothèse', 2024: 'pécule de vacances de cette hypothèse', 168: 'idem, par mois', 183: 'prime de fin d’année de cette hypothèse, par mois' },
   'nl/wat-kost-een-secretaresse-in-belgie.html': { 2200: 'hypothèse de salaire brut (source Securex, PC 200)', 550: 'part de cette hypothèse', 2024: 'vakantiegeld de cette hypothèse', 168: 'idem, par mois', 183: 'eindejaarspremie de cette hypothèse, par mois' },
   'si-je-suis-souvent-en-deplacement.html': { 174: 'amende pour distraction au volant (source mobilit.belgium.be)' },
+  /* 13/12/2026, décision de Bora : le prix du balayage du salon inventé de
+   * l'appel d'exemple du bloc « Écoutez-la » (dit dans le son, repris dans le
+   * message final et la transcription). Pas un prix de Celya. Limitée à la
+   * chaîne exacte « à partir de 85 € » (HORS_GRILLE_CHAINE) : 85 € ailleurs
+   * sur la page reste un écart. */
+  'index.html': { 85: 'prix du balayage du salon inventé (appel d’exemple du bloc « Écoutez-la », 13/12/2026)' },
 };
+/* une exception qui ne vaut que dans une chaîne exacte : { page : { montant : chaîne } } */
+const HORS_GRILLE_CHAINE = { 'index.html': { 85: 'à partir de 85 €' } };
 
 const UTILISEES = new Set();   /* exceptions rencontrées : une exception qui ne sert plus est un écart */
 
@@ -86,7 +94,8 @@ function texteMontants(rel, txt, err) {
   for (const { v, i, ctx } of montants(txt)) {
     if (PRIX.includes(v)) continue;
     if (v === META && /Meta/.test(txt.slice(Math.max(0, i - 250), i))) continue;
-    if (v in hors) { UTILISEES.add(`${rel} ${v}`); continue; }
+    const ch = (HORS_GRILLE_CHAINE[rel] || {})[v];
+    if (v in hors && (!ch || txt.slice(Math.max(0, i - ch.length), i + ch.length).includes(ch))) { UTILISEES.add(`${rel} ${v}`); continue; }
     err.push(`montant hors grille « ${v} » : …${ctx.replace(/\s+/g, ' ')}…`);
   }
 }
@@ -202,6 +211,7 @@ function mutants() {
     ['availableLanguage revenu sur un Service', () => checkPage('index.html', sub(P['index.html'].html, '"@id": "https://celya.be/#service"', '"availableLanguage": ["fr", "nl"], "@id": "https://celya.be/#service"'), 'fr')],
     ['inLanguage revenu sur un Service', () => checkPage('prix.html', sub(P['prix.html'].html, '"@id": "https://celya.be/prix.html#service"', '"@id": "https://celya.be/prix.html#service", "inLanguage": "fr-BE"'), 'fr')],
     ['availableLanguage perdu dans le contactPoint', () => checkPage('a-propos.html', P['a-propos.html'].html.replace(/("contactType": "customer service", "email": "sales@celya\.be", "areaServed": "BE"), "availableLanguage": \[[^\]]*\]/, '$1'), 'fr')],
+    ['85 € hors de « à partir de 85 € » sur l\'accueil (13/12/2026)', () => checkPage('index.html', sub(P['index.html'].html, 'Rappel envoyé la veille.</p>', 'Rappel envoyé la veille. Brushing seul : 85 €.</p>'), 'fr')],
     ['llms.txt : prix faux', () => checkLlms(fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8').replace('99 € HT', '89 € HT'))],
   ];
   let bad = 0;
