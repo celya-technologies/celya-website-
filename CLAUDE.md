@@ -862,8 +862,9 @@ sur WhatsApp.
   de point décoratif.
 - **Le titre passe au bloc (option B du brief).** Le bloc porte le H2
   « Écoutez-la, *plutôt que de nous croire.* », et l'appel final de l'accueil
-  français prend « Le plus simple ? *Appelez-la.* » (formulation des pages
-  d'atterrissage). Écarts listés dans `tests/corrections-autorisees.json`
+  français prend « À vous de *juger.* » (retour de Bora du 13/12/2026 : « Le
+  plus simple ? Appelez-la. » répétait « Appelez-la maintenant. Elle
+  décroche. » juste dessous). Écarts listés dans `tests/corrections-autorisees.json`
   (`index.html`, `h2_ajouts` et `h2_modifies`). **Exception datée : dans ce bloc
   seulement, l'italique du H2 est en `--o2`**, comme dans le H1.
 - **Exception datée au montant : « à partir de 85 € »**, le prix du balayage
@@ -875,11 +876,18 @@ sur WhatsApp.
   converties des jpg 1920 × 1080 de `docs/maquettes-13-12/photos/`, arrivés
   le 13/12/2026) : aucune ne paraît ailleurs sur l'accueil (`node
   tests/ecoute.mjs`, section `images` ; `tests/accueil-28-11.mjs`, image en
-  double). Le sujet est à droite : sous 720 px, où la carte ne montre qu'une
-  tranche de la photo, `cadrage` (`data/ecoute.json`, de 0 % à 100 %, posé en
-  `--nx` sur l'image, lu par `object-position`) garde le sujet dans cette
-  tranche ; au-dessus, la photo est centrée. Changer une photo : déposer ses
-  quatre fichiers, régler `photo` et `cadrage`, relancer le générateur.
+  double). La photo du métier affiché (le garage) se charge avec la page,
+  pour être là quand on arrive sur le bloc ; les trois autres, au choix du
+  métier. **Sous 720 px (retour de Bora du 13/12/2026), la photo n'est plus
+  sous le texte** : elle occupe le haut de la carte (250 px), derrière le
+  choix du métier, nette, et se fond dans le beige de la carte (transparente
+  jusqu'à 45 %, `--beige` à 100 %) ; le C, le texte, le bouton et la frise
+  sont sur le beige plein, leur contraste ne dépend plus de la photo. Le
+  sujet est à droite : `cadrage` (`data/ecoute.json`, « 83% 62% », posé en
+  `--nx` sur l'image, lu par `object-position` sous 720 px) le garde dans le
+  cadre ; au-dessus, la photo est centrée sous son voile, comme sur la
+  maquette. Changer une photo : déposer ses quatre fichiers, régler `photo`
+  et `cadrage`, relancer le générateur.
 - **Remplacer les appels, sans toucher au composant** : déposer les quatre
   mp3 en `assets/ecoute/<id>.mp3` (ids de la liste fermée `garage`, `kine`,
   `salon`, `plombier`, dans cet ordre : `celya.js` compose l'adresse du mp3 et

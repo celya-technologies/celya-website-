@@ -236,6 +236,9 @@ async function browserChecks(root, browser, F, only) {
       const first = E.appels[0].photo.split('/').pop();
       const badPics = () => { const q = pics(); return q.length > 1 || q.some((u) => !u.includes('/' + first + '-')) ? q : []; };
       if (media().length) F.chargement.push(`@${w} : requête(s) au chargement : ${media().join(', ')}`);
+      /* la photo du métier affiché est là quand on arrive sur le bloc, même par #ecouter */
+      if (!pics().some((u) => u.includes('/' + first + '-')) || !(await p.evaluate(() => document.querySelector('.ne-ph img').complete)))
+        F.chargement.push(`@${w} : la photo ${first} n'est pas chargée avec la page (la carte resterait vide en arrivant sur le bloc)`);
       await toBlock(p); await p.waitForTimeout(600);
       const ph = await photos();
       if (ph.filter(Boolean).length !== 1 || !ph[0]) F.chargement.push(`@${w} : photos chargées ${JSON.stringify(ph)} (seule la première attendue)`);
@@ -363,7 +366,9 @@ async function browserChecks(root, browser, F, only) {
           if (own && cs.opacity !== '0' && parseFloat(cs.fontSize) < 14) small.push(`${el.tagName.toLowerCase()}.${el.className} ${cs.fontSize} « ${el.textContent.trim().slice(0, 30)} »`);
         }
         const labs = [...card.querySelectorAll('.ne-seg label')].map((l) => l.getBoundingClientRect());
-        return { sw: document.documentElement.scrollWidth, vw: innerWidth, bad: [...new Set(bad)].slice(0, 5), small: [...new Set(small)], tops: [...new Set(labs.map((b) => Math.round(b.top)))], hmin: Math.min(...labs.map((b) => b.height)) };
+        const ph = card.querySelector('.ne-ph').getBoundingClientRect(), mid = card.querySelector('.ne-mid').getBoundingClientRect();
+        const geo = { cardH: Math.round(cb.height), phTop: Math.round(ph.top - cb.top), phH: Math.round(ph.height), midTop: Math.round(mid.top - cb.top) };
+        return { geo, sw: document.documentElement.scrollWidth, vw: innerWidth, bad: [...new Set(bad)].slice(0, 5), small: [...new Set(small)], tops: [...new Set(labs.map((b) => Math.round(b.top)))], hmin: Math.min(...labs.map((b) => b.height)) };
       });
       const check = (r, when) => {
         if (want('cadre')) {
@@ -371,6 +376,13 @@ async function browserChecks(root, browser, F, only) {
           if (r.bad.length) F.cadre.push(`@${w} ${when} : hors de la carte : ${r.bad.join(', ')}`);
           if (r.tops.length !== 1) F.cadre.push(`@${w} : les quatre métiers sur ${r.tops.length} lignes`);
           if (r.hmin < 44) F.cadre.push(`@${w} : entrée du choix du métier de ${r.hmin} px de haut (44 au moins)`);
+          /* sous 720 px : la photo en haut de la carte (250 px), le C et le texte dessous, sur le beige plein ;
+             au-dessus : la photo sous toute la carte */
+          const g = r.geo;
+          if (r.vw <= 720) {
+            if (g.phTop !== 0 || Math.abs(g.phH - 250) > 2) F.cadre.push(`@${w} ${when} : photo de ${g.phH} px à ${g.phTop} px du haut (250 px en haut de la carte attendus)`);
+            if (g.midTop < g.phTop + g.phH - 1) F.cadre.push(`@${w} ${when} : le C commence à ${g.midTop} px, sur la photo (qui finit à ${g.phTop + g.phH} px)`);
+          } else if (g.phTop !== 0 || Math.abs(g.phH - g.cardH) > 2) F.cadre.push(`@${w} ${when} : photo de ${g.phH} px pour une carte de ${g.cardH} px (toute la carte attendue)`);
         }
         if (want('tailles') && r.small.length) F.tailles.push(`@${w} ${when} : ${r.small.join(', ')}`);
       };
@@ -473,12 +485,13 @@ const MUTANTS = [
   ['place', 'le bloc sur l\'accueil néerlandais', (r) => edit(r, 'nl/index.html', '<section class="sec scn-sec">', '<section class="sec-tight" id="ecouter"></section><section class="sec scn-sec">')],
   ['donnees', 'une durée fausse', (r) => edit(r, 'data/ecoute.json', '"duree": 54.33', '"duree": 50.33')],
   ['donnees', 'un mot hors d\'ordre', (r) => edit(r, 'data/ecoute.json', '"Martin,",\n       1.94', '"Martin,",\n       1.5')],
-  ['donnees', 'un cadrage hors de 0 à 100 %', (r) => edit(r, 'data/ecoute.json', '"cadrage": "80%"', '"cadrage": "120%"')],
+  ['donnees', 'un cadrage hors de 0 à 100 %', (r) => edit(r, 'data/ecoute.json', '"cadrage": "80% 60%"', '"cadrage": "120% 60%"')],
   ['donnees', 'un fichier d\'instants périmé', (r) => edit(r, 'assets/ecoute/kine.json', '"duree":37.72', '"duree":37.7')],
   ['transcr', 'une phrase perdue', (r) => edit(r, 'index.html', /(<div class="sr ne-i ne-i2">[\s\S]*?) Je vous écoute\./, '$1')],
   ['textes', 'une mention « Exemple »', (r) => edit(r, 'index.html', '>Garage Martin, mardi', '>Exemple : Garage Martin, mardi')],
   ['textes', 'un tiret long', (r) => edit(r, 'index.html', '<p class="ne-big">RDV pris. M.', '<p class="ne-big">RDV pris \u2014 M.')],
   ['chargement', 'le mp3 préchargé', (r) => edit(r, 'celya.js', 'go.hidden=false;', "go.hidden=false;new Audio('/assets/ecoute/garage.mp3');")],
+  ['chargement', 'la photo du garage chargée en différé', (r) => edit(r, 'index.html', 'style="--nx:83% 62%" alt="" decoding="async"', 'style="--nx:83% 62%" alt="" loading="lazy" decoding="async"')],
   ['chargement', 'les quatre photos rendues', (r) => edit(r, 'celya.css', '#ne0:not(:checked)~* .ne-i0,#ne1:not(:checked)~* .ne-i1,#ne2:not(:checked)~* .ne-i2,#ne3:not(:checked)~* .ne-i3{display:none}', '.ne-sr0{display:none}')],
   ['bouton', '« Pause » jamais affiché', (r) => edit(r, 'celya.css', '.ne[data-b="1"] .ne-b1,', '')],
   ['bouton', '« Réécouter » jamais affiché', (r) => edit(r, 'celya.css', ',.ne[data-b="3"] .ne-b3', '')],
@@ -486,6 +499,9 @@ const MUTANTS = [
   ['metier', 'le son continue après un changement de métier', (r) => { edit(r, 'celya.js', "if(t.closest('input[name=ne]')){if(idx()!==cur)reset();return;}", "if(t.closest('input[name=ne]'))return;"); edit(r, 'celya.js', 'if(idx()!==cur){reset();return;}', ''); }],
   ['point', 'un point au mauvais instant', (r) => edit(r, 'index.html', 'data-t="30.05"', 'data-t="20.05"')],
   ['hauteur', 'sans les gabarits de hauteur', (r) => edit(r, 'index.html', /<div class="ne-st ne-gh"[\s\S]*?<\/div>\n<div class="ne-st ne-gh ne-ghc"[\s\S]*?<\/div>\n/, '')],
+  ['cadre', 'la photo sous le texte sur téléphone', (r) => edit(r, 'celya.css', '  .ne>.ne-ph{bottom:auto;height:250px}\n', '')],
+  ['hauteur', 'le moment clé qui pousse la frise sur téléphone', (r) => edit(r, 'celya.css', '  .ne-chap{flex-basis:100%}\n', '')],
+  ['cadre', 'le C posé sur la photo', (r) => edit(r, 'celya.css', '  .ne-mid{margin-top:160px}\n', '')],
   ['cadre', 'des entrées trop larges', (r) => edit(r, 'celya.css', '  .ne-seg label{padding:0 12px}', '  .ne-seg label{padding:0 30px}')],
   ['tailles', 'le lieu en 12 px', (r) => edit(r, 'celya.css', '.ne-k{font-size:15px;', '.ne-k{font-size:12px;')],
   ['reduit', 'le C bouge en mouvement réduit', (r) => edit(r, 'celya.js', 'if(!REDUCE&&e!==S.env){', 'if(e!==S.env){')],

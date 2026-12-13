@@ -179,9 +179,11 @@ export function ecoute(c) {
   const radios = A.map((a, k) => `<input type="radio" name="ne" id="ne${k}"${k ? '' : ' checked'}>`).join('');
   const labels = A.map((a, k) => `<label for="ne${k}">${esc(a.nom)}</label>`).join('');
   const sizes = '(max-width: 720px) 100vw, 1000px';
+  /* la photo du métier affiché se charge avec la page (elle est là quand on arrive sur le bloc) ;
+     les trois autres, cachées, attendent le choix du métier */
   const pics = A.map((a, k) => {
     const r = root + a.photo;
-    return `<picture class="${ix(k)}"><source type="image/avif" srcset="${r}-800.avif 800w, ${r}-1600.avif 1600w" sizes="${sizes}"><source type="image/webp" srcset="${r}-800.webp 800w, ${r}-1600.webp 1600w" sizes="${sizes}"><img src="${r}-800.webp" width="1600" height="900" style="--nx:${a.cadrage}" alt="" loading="lazy" decoding="async"></picture>`;
+    return `<picture class="${ix(k)}"><source type="image/avif" srcset="${r}-800.avif 800w, ${r}-1600.avif 1600w" sizes="${sizes}"><source type="image/webp" srcset="${r}-800.webp 800w, ${r}-1600.webp 1600w" sizes="${sizes}"><img src="${r}-800.webp" width="1600" height="900" style="--nx:${a.cadrage}" alt=""${k ? ' loading="lazy"' : ''} decoding="async"></picture>`;
   }).join('');
   const words = (ws) => ws.map(([w]) => w).join(' ');
   /* les deux gabarits : la plus longue phrase de chaque voix */

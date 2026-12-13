@@ -103,7 +103,7 @@ ${capture(c, 'agenda') || `<div class="week" aria-hidden="true"><p class="wk-top
   /* articles */
   const artHTML = `<section class="sec bg-cream"${sid(arts)}><div class="w-wide">${kick(arts)}${S(arts).h2}<div class="posts">${S(arts).body.replace(/<p class="backrow">[\s\S]*$/, '')}</div>${(/<p class="backrow">[\s\S]*$/.exec(S(arts).body) || [''])[0]}</div></section>`;
 
-  /* l'appel final, sur le fond peint (FR : « Le plus simple ? Appelez-la. »
+  /* l'appel final, sur le fond peint (FR : « À vous de juger. »
    * depuis le 13/12/2026, le titre « Écoutez-la » est passé au bloc d'écoute) */
   const ctaB = all(page, 'cta')[0];
   const cS = S(ctaB);
