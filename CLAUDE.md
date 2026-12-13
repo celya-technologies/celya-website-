@@ -871,15 +871,15 @@ sur WhatsApp.
   transcription. Ce n'est pas un prix de Celya. `tests/prix-seo.mjs` l'accepte
   sur `index.html` dans cette chaîne exacte et nulle part ailleurs
   (`HORS_GRILLE` et `HORS_GRILLE_CHAINE`).
-- **Les photos actuelles sont provisoires** (`assets/metiers/garages`,
-  `cabinets`, `flou-salon`, `plombiers`) : ce sont les images de la bande des
-  métiers et de « Vos mains sont prises », donc déjà sur la page. **Pas
-  d'exception** : quatre nouvelles photos arrivent en jpg dans
-  `docs/maquettes-13-12/photos/`, à convertir en 800 et 1600, avif et webp,
-  dans `assets/ecoute/`, puis changer `photo` dans `data/ecoute.json`.
-  `node tests/ecoute.mjs` (section `images`) et `tests/accueil-28-11.mjs`
-  (`metiers`, image en double) échouent jusque-là, et la PR reste en
-  brouillon.
+- **Les photos du bloc lui sont propres** (`assets/ecoute/<id>-{800,1600}.{avif,webp}`,
+  converties des jpg 1920 × 1080 de `docs/maquettes-13-12/photos/`, arrivés
+  le 13/12/2026) : aucune ne paraît ailleurs sur l'accueil (`node
+  tests/ecoute.mjs`, section `images` ; `tests/accueil-28-11.mjs`, image en
+  double). Le sujet est à droite : sous 720 px, où la carte ne montre qu'une
+  tranche de la photo, `cadrage` (`data/ecoute.json`, de 0 % à 100 %, posé en
+  `--nx` sur l'image, lu par `object-position`) garde le sujet dans cette
+  tranche ; au-dessus, la photo est centrée. Changer une photo : déposer ses
+  quatre fichiers, régler `photo` et `cadrage`, relancer le générateur.
 - **Remplacer les appels, sans toucher au composant** : déposer les quatre
   mp3 en `assets/ecoute/<id>.mp3` (ids de la liste fermée `garage`, `kine`,
   `salon`, `plombier`, dans cet ordre : `celya.js` compose l'adresse du mp3 et

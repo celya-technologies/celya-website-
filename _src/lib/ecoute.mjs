@@ -24,6 +24,7 @@ export function checkEcoute(E) {
     for (const k of ['nom', 'lieu', 'appelant', 'photo']) if (!a[k]) err.push(`${p} : ${k} manquant`);
     if (!(a.duree > 0)) err.push(`${p} : durée`);
     if (!fs.existsSync(path.join(ROOT, `assets/ecoute/${a.id}.mp3`))) err.push(`${p} : assets/ecoute/${a.id}.mp3 introuvable`);
+    if (!/^(?:100|[1-9]?\d)%$/.test(a.cadrage || '')) err.push(`${p} : cadrage « ${a.cadrage} » (attendu : de 0% à 100%)`);
     for (const x of ['-800.webp', '-1600.webp', '-800.avif', '-1600.avif']) if (!fs.existsSync(path.join(ROOT, a.photo + x))) err.push(`${p} : ${a.photo}${x} introuvable`);
     let last = -1;
     for (const [r, t, ws] of a.phrases) {

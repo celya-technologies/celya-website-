@@ -1735,6 +1735,7 @@ a.nt-mc:focus-visible{outline:2px solid var(--o-txt);outline-offset:-4px}
 .ne-err:empty{display:none}
 @media (max-width:720px){
   .ne{min-height:540px;padding:18px 18px 22px;gap:20px}
+  .ne-ph img{object-position:var(--nx,50%) 50%}
   .ne-ph::after{background:linear-gradient(180deg,rgba(250,241,228,.8) 0%,rgba(250,241,228,.93) 40%,rgba(250,241,228,.97) 100%)}
   .ne-seg{gap:2px}
   .ne-seg label{padding:0 12px}

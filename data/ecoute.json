@@ -1,5 +1,5 @@
 {
- "_doc": "Bloc « Écoutez-la » de l'accueil français (maquette validée par Bora le 13/12/2026, docs/maquettes-13-12/). Quatre appels d'exemple, voix de synthèse, commerces inventés : aucune mention « Exemple », et jamais « vrai appel », « appel réel », « enregistrement » ni « client de Celya ». Pour remplacer un appel : déposer son mp3 en assets/ecoute/<id>.mp3 (id dans la liste fermée garage, kine, salon, plombier : celya.js compose l'adresse à partir d'elle) et remplacer son entrée ici, puis node _src/build.mjs, qui réécrit l'accueil et assets/ecoute/<id>.json (instants des mots et enveloppe). photo : préfixe de la photo, sans taille ni extension (le générateur écrit <préfixe>-800/-1600 .avif/.webp) ; les photos actuelles sont provisoires (déjà ailleurs sur l'accueil), les nouvelles iront dans assets/ecoute/. Temps en secondes depuis le début du mp3. j = Janet, c = la personne qui appelle. segments : [rôle, début, fin] d'une prise de parole. phrases : [rôle, début, [[mot, instant], …]]. enveloppe : volume de la voix, un chiffre de 0 à 9 par image, images_par_seconde images par seconde.",
+ "_doc": "Bloc « Écoutez-la » de l'accueil français (maquette validée par Bora le 13/12/2026, docs/maquettes-13-12/). Quatre appels d'exemple, voix de synthèse, commerces inventés : aucune mention « Exemple », et jamais « vrai appel », « appel réel », « enregistrement » ni « client de Celya ». Pour remplacer un appel : déposer son mp3 en assets/ecoute/<id>.mp3 (id dans la liste fermée garage, kine, salon, plombier : celya.js compose l'adresse à partir d'elle) et remplacer son entrée ici, puis node _src/build.mjs, qui réécrit l'accueil et assets/ecoute/<id>.json (instants des mots et enveloppe). photo : préfixe de la photo, sans taille ni extension (le générateur écrit <préfixe>-800/-1600 .avif/.webp) ; photos 1920 × 1080 converties en 800 et 1600 px dans assets/ecoute/ (sources : docs/maquettes-13-12/photos/), propres au bloc : aucune ne doit paraître ailleurs sur l'accueil. cadrage : position horizontale de la photo sous 720 px (object-position, de 0% à 100%), où la carte ne montre qu'une tranche de la photo : elle garde le sujet, à droite, dans cette tranche. Temps en secondes depuis le début du mp3. j = Janet, c = la personne qui appelle. segments : [rôle, début, fin] d'une prise de parole. phrases : [rôle, début, [[mot, instant], …]]. enveloppe : volume de la voix, un chiffre de 0 à 9 par image, images_par_seconde images par seconde.",
  "images_par_seconde": 15,
  "appels": [
   {
@@ -8,7 +8,8 @@
    "lieu": "Garage Martin, mardi 12 h 47",
    "appelant": "Le client",
    "duree": 54.33,
-   "photo": "assets/metiers/garages",
+   "photo": "assets/ecoute/garage",
+   "cadrage": "83%",
    "chapitres": [
     {
      "libelle": "Il veut le patron",
@@ -891,7 +892,8 @@
    "lieu": "Cabinet Lemaire, lundi 10 h 12",
    "appelant": "La patiente",
    "duree": 37.72,
-   "photo": "assets/metiers/cabinets",
+   "photo": "assets/ecoute/kine",
+   "cadrage": "80%",
    "chapitres": [
     {
      "libelle": "Elle ne sait pas comment faire",
@@ -1538,7 +1540,8 @@
    "lieu": "Salon Nadia, jeudi 15 h 30",
    "appelant": "La cliente",
    "duree": 41.2,
-   "photo": "assets/metiers/flou-salon",
+   "photo": "assets/ecoute/salon",
+   "cadrage": "82%",
    "chapitres": [
     {
      "libelle": "Elle demande le prix",
@@ -2209,7 +2212,8 @@
    "lieu": "Dubois Sanitaire, mercredi 7 h 52",
    "appelant": "Le client",
    "duree": 43.52,
-   "photo": "assets/metiers/plombiers",
+   "photo": "assets/ecoute/plombier",
+   "cadrage": "58%",
    "chapitres": [
     {
      "libelle": "Il veut quelqu'un tout de suite",

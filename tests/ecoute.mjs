@@ -467,6 +467,7 @@ const MUTANTS = [
   ['place', 'le bloc sur l\'accueil néerlandais', (r) => edit(r, 'nl/index.html', '<section class="sec scn-sec">', '<section class="sec-tight" id="ecouter"></section><section class="sec scn-sec">')],
   ['donnees', 'une durée fausse', (r) => edit(r, 'data/ecoute.json', '"duree": 54.33', '"duree": 50.33')],
   ['donnees', 'un mot hors d\'ordre', (r) => edit(r, 'data/ecoute.json', '"Martin,",\n       1.94', '"Martin,",\n       1.5')],
+  ['donnees', 'un cadrage hors de 0 à 100 %', (r) => edit(r, 'data/ecoute.json', '"cadrage": "80%"', '"cadrage": "120%"')],
   ['donnees', 'un fichier d\'instants périmé', (r) => edit(r, 'assets/ecoute/kine.json', '"duree":37.72', '"duree":37.7')],
   ['transcr', 'une phrase perdue', (r) => edit(r, 'index.html', /(<div class="sr ne-i ne-i2">[\s\S]*?) Je vous écoute\./, '$1')],
   ['textes', 'une mention « Exemple »', (r) => edit(r, 'index.html', '>Garage Martin, mardi', '>Exemple : Garage Martin, mardi')],
