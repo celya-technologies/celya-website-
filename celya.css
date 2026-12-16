@@ -635,7 +635,6 @@ fieldset.f-moment{border:0;padding:0;margin:0;display:flex;flex-direction:column
 .merci .cta-pair{margin-top:10px}
 .merci-c{width:120px;margin:0 auto 28px}
 .merci .lead{margin:24px auto}
-.hdr-bare .hdr-in{justify-content:space-between}
 
 /* ---------- animations : pause hors écran, rien sous mouvement réduit ---------- */
 .anim-off,.anim-off::before,.anim-off::after{animation-play-state:paused!important}
