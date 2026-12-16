@@ -350,7 +350,7 @@ atterrissage). Aucune page ne charge plus `bento.css`, `bento.js` ni
   honeypot, nom + téléphone ou e-mail), plus le métier et l'attribution.
 - **Pages d'atterrissage** : `lp/ne-plus-rater-d-appels.html`,
   `lp/garages.html`, `nl/lp/geen-oproepen-meer-missen.html`,
-  `nl/lp/garages.html` — noindex, hors sitemap, sans menu.
+  `nl/lp/garages.html` — noindex, hors sitemap ; même menu que l'accueil depuis le 16/12/2026 (décision de Bora), bouton d'appel à droite, aucun lien vers l'application.
 
 **Lot « conversion Google Ads » du 16 novembre 2026 (décisions de Bora).**
 Brief : `docs/maquettes-16-11/PROMPT-conversion-16-11.md`, aperçu validé

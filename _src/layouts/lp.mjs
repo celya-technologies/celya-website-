@@ -1,6 +1,7 @@
 /* Pages d'atterrissage (lp/, nl/lp/) : un seul objectif, la démo (ou
- * l'appel). noindex, hors sitemap, sans menu (en-tête « bare » : logo et
- * bouton d'appel).
+ * l'appel). noindex, hors sitemap. En-tête « bare » : depuis le 16/12/2026
+ * (décision de Bora), le même menu que l'accueil (logo vers l'accueil, métiers,
+ * prix…) avec le bouton d'appel à droite, sans lien vers l'application.
  *
  * Lot conversion Google Ads du 16/11/2026 (décision de Bora, exception datée
  * de CLAUDE.md) : le héros porte la vidéo de fond de l'accueil, et le

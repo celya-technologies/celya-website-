@@ -104,13 +104,6 @@ function langDrop(c) {
 
 function header(c, { bare = false } = {}) {
   const { t, L } = c;
-  if (bare) {
-    /* pages d'atterrissage : logo et bouton d'appel, aucun menu */
-    return `<header class="hdr hdr-bare"><div class="hdr-in">
-<span class="hdr-logo">${logo()}</span>
-${callBtn(c, 'btn-orange btn-sm hdr-call')}
-</div></header>`;
-  }
   const drop = t.metiers_nav.map(([h, l]) => `<a href="${L(h)}">${l}</a>`).join('') +
     (t.metiers_all ? `<a class="drop-all" href="${L(t.metiers_all[0])}">${t.metiers_all[1]} ${ico.arrow}</a>` : '');
   const nav = t.nav.map((n) => n.drop
@@ -125,8 +118,16 @@ ${callBtn(c, 'btn-orange btn-sm hdr-call')}
     ? `<details class="mnav-met"><summary>${n.label}${ico.chev}</summary><div class="mnav-grid">${t.metiers_nav.map(([h, l]) => `<a href="${L(h)}">${l}</a>`).join('')}</div>` +
       (t.metiers_all ? `<a class="mnav-all" href="${L(t.metiers_all[0])}">${t.metiers_all[1]} ${ico.arrow}</a>` : '') + '</details>'
     : `<a href="${L(n.href)}">${n.label}</a>`).join('');
-  const mnav = `<div class="mnav-list">${mlist}</div>` +
-    `<div class="mnav-app">${trialBtn(c, 'btn-orange', 'menu', t.trial_menu)}<div class="mnav-foot">${loginLink(c, 'mnav-login', 'menu')}${langSwitch(c, 'mnav-lang')}</div></div>`;
+  /* pages d'atterrissage (16/12/2026, décision de Bora) : le même menu que
+   * l'accueil, pour que le visiteur venu d'une pub puisse aller voir son
+   * métier, les prix ou l'accueil. Elles restent à la seule démo : à droite,
+   * le bouton d'appel (comme avant) au lieu de « Se connecter » et de la démo ;
+   * dans le menu mobile, le bouton d'appel au lieu de l'essai et de la
+   * connexion. Aucun lien vers l'application (tests/acces-app.mjs). */
+  const mapp = bare
+    ? `<div class="mnav-app">${callBtn(c, 'btn-orange')}<div class="mnav-foot">${langSwitch(c, 'mnav-lang')}</div></div>`
+    : `<div class="mnav-app">${trialBtn(c, 'btn-orange', 'menu', t.trial_menu)}<div class="mnav-foot">${loginLink(c, 'mnav-login', 'menu')}${langSwitch(c, 'mnav-lang')}</div></div>`;
+  const mnav = `<div class="mnav-list">${mlist}</div>` + mapp;
   /* en-tête (19/11/2026, décision de Bora) : « Se connecter » en lien texte et un
    * seul bouton, « Demander une démo » en orange (la conversion principale).
    * « Essai gratuit » vit sous les grilles de prix et dans le menu mobile ;
@@ -134,11 +135,14 @@ ${callBtn(c, 'btn-orange btn-sm hdr-call')}
    * 24/11/2026 (décision de Bora) : le lien de démo porte deux libellés, le
    * complet (.hd-l) et le court (.hd-s, « Démo »), affiché sous 720 px ; son
    * nom accessible reste le libellé complet (aria-label). demoBtn() ne change pas. */
-  return `<header class="hdr"><div class="hdr-in">
+  const cta = bare
+    ? `<div class="hdr-cta">${callBtn(c, 'btn-orange btn-sm hdr-call')}</div>`
+    : `<div class="hdr-cta">${loginLink(c, 'hdr-login', 'header')}<a class="btn btn-orange btn-sm hdr-demo" href="${c.L(c.t.demo_href)}" data-demo aria-label="${esc(c.t.cta_demo)}"><span class="hd-l">${c.t.cta_demo}</span><span class="hd-s">${c.t.demo_short}</span></a></div>`;
+  return `<header class="hdr${bare ? ' hdr-bare' : ''}"><div class="hdr-in">
 <a class="hdr-logo" href="${c.home}" aria-label="${esc(t.home_label)}">${logo()}</a>
 <nav class="hdr-nav" aria-label="Navigation">${nav}</nav>
 ${langDrop(c)}
-<div class="hdr-cta">${loginLink(c, 'hdr-login', 'header')}<a class="btn btn-orange btn-sm hdr-demo" href="${c.L(c.t.demo_href)}" data-demo aria-label="${esc(c.t.cta_demo)}"><span class="hd-l">${c.t.cta_demo}</span><span class="hd-s">${c.t.demo_short}</span></a></div>
+${cta}
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="${esc(t.menu)}" data-open="${esc(t.menu)}" data-close="${esc(t.close)}"><span class="burger-l" aria-hidden="true">${t.menu}</span><i></i><i></i></button>
 </div>
 <nav class="mnav" id="mnav" aria-label="${esc(t.menu)}">${mnav}</nav>
