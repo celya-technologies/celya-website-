@@ -23,10 +23,11 @@
 Politique de confidentialité.
 <!--@body-->
 <p>Simplement : nous ne collectons que le nécessaire, nous ne vendons jamais vos données, et vous en gardez le contrôle.</p>
-<p>Dernière mise à jour : 18 novembre 2026</p>
+<p>Dernière mise à jour : 27 décembre 2026</p>
 
 <h2>1. Qui est responsable de vos données</h2>
 <p>Le responsable du traitement de vos données personnelles est <strong>Celya Technologies SRL</strong> (opérant sous le nom de Celya), numéro d’entreprise 1042.115.837, dont le siège social figure dans les <a href="legal.html">mentions légales</a>. Vous pouvez nous joindre à <a href="mailto:sales@celya.be">sales@celya.be</a> pour tout ce qui concerne vos données.</p>
+<p>Cette politique couvre le site celya.be, la console Celya et l’application mobile Celya. Pour les données des personnes qui appellent une entreprise cliente, le responsable du traitement est cette entreprise : Celya agit pour elle, comme sous-traitant (voir section 11).</p>
 
 <h2>2. Quelles données nous collectons</h2>
 <p>Nous ne collectons que les données personnelles que vous choisissez de nous donner, et le minimum de données techniques nécessaires au fonctionnement du site.</p>
@@ -54,7 +55,24 @@ Politique de confidentialité.
 <p>Nous conservons les données de demande aussi longtemps que nécessaire pour traiter votre demande et, si vous devenez client, pendant la durée de notre relation plus les délais légaux de conservation (p. ex. 7 ans pour les pièces comptables en Belgique). Sinon, nous les supprimons ou les anonymisons sous 24 mois. Les champs complémentaires (métier, moment de rappel, accord de recontact) et les données de provenance jointes à une demande suivent la même durée que la demande elle-même. Sur votre appareil, l’identifiant de clic et les autres données de provenance gardés après votre accord sont effacés au bout de 90 jours, ou dès que vous cliquez sur « Refuser ».</p>
 
 <h2>5. Qui peut y accéder</h2>
-<p>Vos données sont traitées par Celya Technologies SRL et par un petit nombre de sous-traitants de confiance agissant sur nos instructions, comme notre fournisseur de messagerie (Zoho Mail) et notre hébergeur web. Après votre accord dans la bannière de cookies, Google et Meta reçoivent les mesures de leurs outils (voir section 2). Nous ne transférons pas vos données hors de l’EEE sans garantie adéquate (p. ex. clauses contractuelles types de l’UE).</p>
+<p>Vos données sont traitées par Celya Technologies SRL et par les prestataires ci-dessous, qui agissent sur nos instructions. Chacun ne reçoit que ce dont il a besoin pour sa tâche.</p>
+<table>
+  <tr><th>Prestataire</th><th>Ce qu’il fait pour nous</th></tr>
+  <tr><td>Supabase</td><td>Base de données et connexion à votre compte (Irlande, Union européenne).</td></tr>
+  <tr><td>Vercel</td><td>Hébergement du site, de la console et des pages de l’application.</td></tr>
+  <tr><td>Render</td><td>Serveur qui fait passer les appels (Francfort, Union européenne).</td></tr>
+  <tr><td>Telnyx et Twilio</td><td>Téléphonie : numéros, appels et SMS.</td></tr>
+  <tr><td>OpenAI</td><td>La voix de la réceptionniste IA pendant l’appel, la mise en texte de votre voix quand vous parlez à Janet, et un modèle de secours.</td></tr>
+  <tr><td>MiniMax</td><td>La compréhension de l’appel et la rédaction de son résumé ; en dernier secours, l’assistant.</td></tr>
+  <tr><td>Anthropic (Claude)</td><td>L’assistant à qui vous écrivez ou parlez dans la console, l’application ou sur WhatsApp, et les réponses écrites de Janet sur WhatsApp.</td></tr>
+  <tr><td>Google</td><td>Firebase Cloud Messaging (notifications de l’application), Google Agenda si vous le connectez (section 8), connexion avec Google si vous la choisissez.</td></tr>
+  <tr><td>Apple</td><td>Notifications sur iPhone, connexion avec Apple si vous la choisissez.</td></tr>
+  <tr><td>Meta (WhatsApp Business)</td><td>Messages WhatsApp (section 9).</td></tr>
+  <tr><td>Stripe</td><td>Paiement de votre abonnement, sur notre site. Nous ne voyons jamais votre numéro de carte.</td></tr>
+  <tr><td>Zoho Mail et Resend</td><td>Nos e-mails et les e-mails automatiques de votre compte.</td></tr>
+  <tr><td>Odoo</td><td>Nos factures.</td></tr>
+</table>
+<p>Après votre accord dans la bannière de cookies, Google et Meta reçoivent aussi les mesures de leurs outils publicitaires (voir section 2). Certains de ces prestataires, dont OpenAI, Anthropic et MiniMax, peuvent traiter des données hors de l’Espace économique européen. Nous ne transférons pas vos données hors de l’EEE sans garantie adéquate (p. ex. clauses contractuelles types de l’UE).</p>
 
 <h2>6. Vos droits</h2>
 <p>En vertu du RGPD, vous pouvez à tout moment demander : l’accès à vos données ; leur rectification ; leur effacement ; la limitation ; l’opposition au traitement ; et la portabilité. Pour exercer ces droits, écrivez à <a href="mailto:sales@celya.be">sales@celya.be</a>. Vous avez aussi le droit d’introduire une réclamation auprès de l’Autorité de protection des données (Gegevensbeschermingsautoriteit), <a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>.</p>
@@ -63,7 +81,7 @@ Politique de confidentialité.
 <p>Nous appliquons des mesures techniques et organisationnelles raisonnables pour protéger vos données contre la perte, l’usage abusif et l’accès non autorisé. Aucune méthode n’est sûre à 100 %, mais nous œuvrons à maintenir le risque au plus bas.</p>
 
 <h2 id="google-agenda">8. Google Agenda</h2>
-<p>Si vous connectez votre compte Google Agenda à Celya (Réglages → Intégrations), Celya Technologies SRL accède à certaines données de votre agenda via les API Google. Cette connexion est facultative ; vous pouvez la retirer à tout moment.</p>
+<p>Si vous connectez votre compte Google Agenda à Celya (Accueil → Vos branchements → Agenda), Celya Technologies SRL accède à certaines données de votre agenda via les API Google. Cette connexion est facultative ; vous pouvez la retirer à tout moment.</p>
 <p><strong>Ce que nous lisons, et pourquoi</strong></p>
 <table>
   <tr><th>Donnée de votre agenda</th><th>Ce que nous en faisons</th></tr>
@@ -101,48 +119,72 @@ Politique de confidentialité.
 </table>
 <p><strong>Retirer l’accès</strong></p>
 <ul>
-  <li>Dans Celya : Réglages → Intégrations → Déconnecter.</li>
+  <li>Dans Celya : Accueil → Vos branchements → Agenda → Déconnecter.</li>
   <li>Depuis votre compte Google : <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">myaccount.google.com/connections</a>.</li>
 </ul>
 <p><strong>Utilisation limitée.</strong> L’utilisation et le transfert, par Celya, des informations reçues des API Google respectent les <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Règles relatives aux données utilisateur des services d’API Google</a>, y compris les exigences d’utilisation limitée (<em>Limited Use</em>). Celya ne conserve pas et n’utilise pas les données obtenues par les API Google Workspace (dont Google Agenda) pour développer, améliorer ou entraîner des modèles d’intelligence artificielle ou d’apprentissage automatique généralisés, et ne les transfère à personne à cette fin.</p>
 <p>Une question : <a href="mailto:sales@celya.be">sales@celya.be</a>.</p>
 
-<h2 id="whatsapp">9. Notifications WhatsApp</h2>
-<p>Celya peut vous envoyer des notifications sur WhatsApp. C’est facultatif et désactivé par défaut : vous l’activez vous-même dans votre console Celya (Réglages → « Notifications WhatsApp »), en indiquant votre numéro WhatsApp.</p>
-<p><strong>Ce que nous envoyons</strong></p>
+<h2 id="whatsapp">9. WhatsApp</h2>
+<p>WhatsApp sert à trois choses dans Celya : vous prévenir, prévenir vos clients si vous le décidez, et répondre par écrit aux personnes qui vous écrivent si cette fonction est ouverte pour votre compte. Tout est facultatif, et rien n’est publicitaire.</p>
+<p><strong>Ce que nous vous envoyons</strong></p>
+<p>Vous reliez vous-même votre téléphone dans la console ou l’application (Accueil → Vos branchements → Vos alertes). Deux téléphones au plus par compte.</p>
 <table>
   <tr><th>Message</th><th>Quand, et ce qu’il contient</th></tr>
-  <tr><td>Confirmation</td><td>Une seule fois, quand vous enregistrez votre numéro : « Votre numéro est enregistré pour recevoir les notifications de vos rendez-vous. »</td></tr>
-  <tr><td>Résumé du matin</td><td>Chaque jour à l’heure que vous choisissez, si vous l’activez : le nom de votre entreprise, le nombre de rendez-vous du jour et, pour chacun (cinq au plus), l’heure et le nom de la personne. Un créneau importé de Google Agenda y apparaît seulement comme « Occupé ». Un jour sans rendez-vous, rien n’est envoyé.</td></tr>
+  <tr><td>Bienvenue</td><td>Une fois, quand vous reliez un téléphone.</td></tr>
+  <tr><td>Alerte après un appel</td><td>Le nom de la personne qui a appelé, son numéro de téléphone, sa demande et, s’il y en a un, son rendez-vous. Vous choisissez les types d’alertes.</td></tr>
+  <tr><td>Résumé du matin</td><td>Si vous l’activez : le nombre de rendez-vous du jour et, pour les premiers, l’heure et le nom de la personne. Un créneau importé de Google Agenda y apparaît seulement comme « Occupé ».</td></tr>
 </table>
-<ul>
-  <li>Ces messages partent uniquement vers le numéro que vous avez enregistré.</li>
-  <li>Nous n’y mettons jamais le numéro de téléphone de vos clients.</li>
-  <li>Celya n’écrit jamais à vos clients sur WhatsApp et n’envoie aucun message publicitaire.</li>
-</ul>
+<p>Vous pouvez aussi écrire ou parler à Janet depuis ce téléphone : vos messages sont lus par l’assistant (section 11).</p>
+<p><strong>Ce que nous envoyons à vos clients</strong></p>
+<p>Seulement si vous connectez le WhatsApp Business de votre entreprise et si vous activez ces messages. Ils partent de votre numéro, à votre nom, vers la personne qui a pris un rendez-vous : confirmation, rappel, autre créneau proposé ou refus. Ils contiennent son nom, le moment et l’objet de son rendez-vous. Pour ces messages, vous êtes responsable du traitement et Celya est votre sous-traitant.</p>
+<p><strong>Quand on écrit à votre numéro</strong></p>
+<p>Janet ne répond par écrit que si cette fonction est ouverte pour votre compte. Dans ce cas, le numéro de la personne et le texte de la conversation sont gardés 90 jours, puis effacés. Les photos et les messages vocaux ne sont pas gardés.</p>
 <p><strong>Ce que nous conservons</strong></p>
 <ul>
-  <li>Votre numéro WhatsApp et l’heure choisie pour le résumé.</li>
-  <li>Une copie de chaque message envoyé (visible dans votre console) et son identifiant de remise.</li>
-  <li>Les messages que vous écrivez au numéro WhatsApp de Celya.</li>
+  <li>Les numéros que vous reliez et les alertes que vous choisissez.</li>
+  <li>Une copie de chaque message que nous vous envoyons, et son identifiant de remise.</li>
+  <li>Les messages que vous écrivez à Janet.</li>
 </ul>
 <p><strong>Qui traite ces messages</strong></p>
 <p>La plateforme WhatsApp Business de Meta (Meta Platforms Ireland Limited) envoie les messages et les traite pour notre compte, conformément à ses conditions de traitement des données WhatsApp Business. Ce traitement peut impliquer un transfert de données hors de l’Espace économique européen, encadré par les garanties prévues par Meta (clauses contractuelles types de l’UE, cadre de protection des données UE–États-Unis).</p>
 <p><strong>Pourquoi, et sur quelle base</strong></p>
 <ul>
-  <li>But : vous prévenir, sur votre téléphone, des rendez-vous que Celya a pris pour vous.</li>
-  <li>Base légale : votre consentement, donné en activant les notifications, et l’exécution de notre contrat.</li>
+  <li>But : vous prévenir de vos appels et de vos rendez-vous, et tenir vos clients informés du leur.</li>
+  <li>Base légale : votre consentement, donné en reliant votre téléphone, et l’exécution de notre contrat.</li>
 </ul>
 <p><strong>Combien de temps</strong></p>
 <p>Pendant la durée de votre abonnement, puis suppression ou anonymisation dans les conditions de la section 4. Vous pouvez demander leur effacement à tout moment (section 6).</p>
 <p><strong>Arrêter</strong></p>
 <ul>
-  <li>Désactivez le résumé du matin dans votre console : il n’est plus envoyé.</li>
-  <li>Ou cliquez sur « Retirer mon numéro » : les envois s’arrêtent immédiatement et votre numéro est effacé de vos réglages.</li>
+  <li>Vos alertes : Accueil → Vos branchements → Vos alertes. Décochez un type d’alerte, ou touchez « Retirer » à côté du téléphone.</li>
+  <li>Les messages à vos clients : Accueil → Vos branchements → Messages clients → Déconnecter.</li>
   <li>Ou écrivez-nous à <a href="mailto:sales@celya.be">sales@celya.be</a>.</li>
 </ul>
 
-<h2>10. Modifications</h2>
+<h2 id="application">10. L’application mobile Celya</h2>
+<p>L’application Celya (iPhone et Android) montre la même console que app.celya.be. Elle s’adresse aux entreprises clientes : on s’y connecte avec un compte existant, on n’en crée pas.</p>
+<p><strong>Ce que l’application utilise, et pourquoi</strong></p>
+<ul>
+  <li><strong>Votre adresse e-mail et votre mot de passe, ou la connexion Apple ou Google :</strong> vous connecter à votre compte.</li>
+  <li><strong>Le micro :</strong> seulement quand vous touchez le bouton pour parler à Janet. Votre voix est mise en texte par OpenAI ; l’enregistrement n’est pas gardé.</li>
+  <li><strong>Les notifications :</strong> seulement si vous les autorisez. Un identifiant de votre téléphone est gardé pour les envoyer ; il est retiré quand vous vous déconnectez. La notification montre un prénom et le type d’événement, jamais un numéro ni le détail d’un appel. Elle passe par Firebase Cloud Messaging (Google) et, sur iPhone, par Apple.</li>
+  <li><strong>Une photo ou un document :</strong> seulement si vous en joignez un vous-même.</li>
+</ul>
+<p><strong>Ce qu’elle ne fait pas</strong></p>
+<ul>
+  <li>L’application ne lit ni votre position, ni vos contacts, ni vos appels personnels, ni vos SMS.</li>
+  <li>Elle ne contient ni publicité ni outil de suivi publicitaire.</li>
+  <li>Rien ne s’y achète.</li>
+</ul>
+<p><strong>Supprimer votre compte.</strong> Écrivez à <a href="mailto:sales@celya.be?subject=Supprimer%20mon%20compte">sales@celya.be</a> depuis l’adresse de votre compte, ou touchez « Contacter Celya » dans les réglages de l’application. Nous effaçons le compte et ses données (appels, rendez-vous, clients, messages) dans les 30 jours, sauf les factures, que la loi nous oblige à garder.</p>
+
+<h2 id="appels">11. Les appels et l’assistant</h2>
+<p><strong>Les appels.</strong> Quand une personne appelle une entreprise cliente, la réceptionniste IA dit qu’elle est une assistante virtuelle, puis traite la demande. Celya garde le numéro qui appelle, le texte de la conversation, son résumé, le message ou le rendez-vous pris. L’audio de l’appel n’est pas gardé. L’entreprise appelée voit ces données ; Celya les traite pour elle et ne les utilise ni pour de la publicité, ni pour entraîner un modèle d’intelligence artificielle.</p>
+<p>Ces données sont gardées pendant la durée de l’abonnement de l’entreprise, puis effacées ou anonymisées (section 4). Vous avez appelé une entreprise et vous voulez accéder à vos données ou les faire effacer ? Adressez-vous à cette entreprise, ou écrivez-nous : nous lui transmettons votre demande.</p>
+<p><strong>L’assistant.</strong> Quand vous écrivez ou parlez à Janet, elle lit votre demande et ce qu’il faut de votre compte pour y répondre : vos horaires, vos services, vos rendez-vous, vos clients et vos appels. Cette demande est traitée par Anthropic (Claude) et, en secours, par OpenAI puis MiniMax. Les événements de votre Google Agenda n’y sont jamais joints (section 8).</p>
+
+<h2>12. Modifications</h2>
 <p>Nous pouvons mettre à jour cette politique à mesure que notre service évolue. La version en vigueur est toujours celle publiée sur cette page, avec sa date de « dernière mise à jour ».</p>
 
 <p>Voir aussi notre <a href="cookies.html">Notice cookies</a> et nos <a href="legal.html">Mentions légales</a>.</p>
